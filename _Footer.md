@@ -1,1 +1,1 @@
-[HypTPC Wiki](https://lambda.phys.tohoku.ac.jp/hyptpc-wiki/doku.php?id=start)
+[HypTPC Wiki](https://lambda.phys.tohoku.ac.jp/hyptpc-wiki/doku.php?id=start) is also helpful.
