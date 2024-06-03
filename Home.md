@@ -5,4 +5,4 @@ Welcome to the k18-analyzer wiki!
   * [[Status]]
   * [[BeamFlag]]
 * [[Hodoscope]]
-  * [HDPRM](Hodoscope_HDPRM)
+  * [[HDPRM]]
