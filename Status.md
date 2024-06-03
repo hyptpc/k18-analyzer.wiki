@@ -1,5 +1,3 @@
-## Status
-
 In user programs, a histogram called `Status` is defined. 
 This represents the progress of the event routine of the analysis.
 A number from 0 to 20 is filled, and an event that fills 20 means that the analysis has progressed to the end.
