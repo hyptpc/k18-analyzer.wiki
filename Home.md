@@ -1,7 +1,7 @@
 Welcome to the k18-analyzer wiki!
 
 * [[README]]
-* [Common](Common_Information)
+* [[Common]]
   * [[Status]]
   * [[BeamFlag]]
 * [[Hodoscope]]
