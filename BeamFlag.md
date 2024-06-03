@@ -1,5 +1,3 @@
-## BeamFlag
-
 BeamFlag is defined to identify beam particles.
 Basically, we use TriggerFlag, which is a coincidence flag created by hardware such as NIM or HUL.  
 However, since the beam time of flight (BTOF) should be also used, a beam flag is additionally provided.
