@@ -1,8 +1,7 @@
 Welcome to the k18-analyzer wiki!
 
-* Common
-  * [[README]]
+* [[README]]
+* [Common](Common_Information)
   * [[BeamFlag]]
-  * [Common](Common_Information)
 * [[Hodoscope]]
   * [HDPRM](Hodoscope_HDPRM)
