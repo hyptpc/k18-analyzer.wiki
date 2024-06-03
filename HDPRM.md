@@ -1,5 +1,3 @@
-## HDPRM
-
 HDPRM parameters are used to convert ADC and TDC to DeltaE and Time, respectively.
 DeltaE is in units of MIP and Time is in nanoseconds.
 
