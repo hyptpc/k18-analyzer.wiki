@@ -1,8 +1,11 @@
 ## BeamFlag
 
 BeamFlag is defined to identify beam particles.
-Basically, we use TriggerFlag, which is a coincidence flag created by hardware (such as NIM or HUL).
+Basically, we use TriggerFlag, which is a coincidence flag created by hardware such as NIM or HUL.  
 However, since the beam time of flight (BTOF) should be also used, a beam flag is additionally provided.
+
+The flags are classified as *All*, *Pion*, *Kaon*, and *Unknown*.
+A proton or p-bar beam is defined as *Kaon*.
 
 ```cpp
 namespace beam
@@ -13,6 +16,15 @@ enum EBeamFlag {
 const std::vector<TString> BeamFlagList{"", "_Pi", "_K", /* "_P" */};
 }
 ```
+
+BeamFlag uses the AC and BHT TDCs.
+When the AC TDC is within the `AC_TDC` range of UserParam, `ac_hit` is set to true.  
+There are two types of ranges, `BHT_TDC_Pi` and `BHT_TDC_K`. 
+When the BHT TDC is within the ranges, set `btof_pi` and `btof_k` to true in the same way, respectively.
+
+Then, when `ac_hit && btof_pi`, it is identified as *Pion*.
+When `!ac_hit && btof_k`, it is identified as *Kaon*.
+Otherwise, it is set to *Unknown*.
 
 ```cpp
 beam::EBeamFlag
