@@ -1,8 +1,13 @@
+## HodoRawHit
+
+HodoRawHit has ADC and TDC information for hodoscope.
+
+![](https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_ADC_seg2U_Pi.png)
+
 ## HDPRM
 
 HDPRM parameters are used to convert ADC and TDC to DeltaE and Time, respectively.
 DeltaE is in units of MIP and Time is in nanoseconds.
-
 
 ```sh
 #CId    PlId    SegId   AorT    UorD    p0                      p1
