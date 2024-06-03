@@ -2,7 +2,8 @@
 
 HodoRawHit has ADC and TDC information for hodoscope.
 
-![](https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_ADC_seg2U_Pi.png)
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_ADC_seg2U_Pi.png" width="40%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_TDC_seg2U_Pi.png" width="40%"/>
 
 ## HDPRM
 
