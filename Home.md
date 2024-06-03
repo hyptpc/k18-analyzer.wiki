@@ -4,4 +4,4 @@ Welcome to the k18-analyzer wiki!
   * [[README]]
   * [[BeamFlag]]
 * Hodoscope
-  * [[Hodoscope-HDPRM]]
+  * [HDPRM](Hodoscope_HDPRM)
