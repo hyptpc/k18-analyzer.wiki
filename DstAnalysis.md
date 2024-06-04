@@ -1,0 +1,1 @@
+This analyzer is based on the policy of DST analysis.
