@@ -50,11 +50,12 @@ In addition, it calculates *MeanTime* and *DeltaE* of the average of up and down
 While arithmetic mean is used for *Time*, geometric mean for *DeltaE*.
 This is to cancel out the effect of light attenuation depending on the distance of light transmission.
 
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_DeltaE_seg2_Pi.png" width="45%"/>
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_MeanTime_seg2_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0M_DeltaE.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0M_Time.png" width="45%"/>
 
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_MeanTime_seg30_Pi.png" width="45%"/>
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_DeltaE_seg30_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_BHTM_DeltaE.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_BHTM_Time.png" width="45%"/>
+
 
 ### HitPattern, Multiplicity
 
