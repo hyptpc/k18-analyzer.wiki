@@ -7,8 +7,8 @@ and these histograms are all recorded for each BeamFlag.
 
 `HodoRawHit` has ADC and TDC information for hodoscope.
 
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_ADC_seg2U_Pi.png" width="45%"/>
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_TDC_seg2U_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_ADC.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_TDC.png" width="45%"/>
 
 For BHT, Time Over Threshold (TOT) is recorded using the comparator output instead of ADC.
 The unit of Raw TOT is also channel.
