@@ -4,6 +4,8 @@ HDPRM parameters are used to convert ADC and TDC to DeltaE and Time, respectivel
 DeltaE is in units of MIP and Time is in nanoseconds.
 The first five columns are keys, and the "AorT" field represents 0 for ADC and 1 for TDC.
 
+These, ADC and TDC parameters can be adjusted independently and simultaneously.
+
 ## ADC to DeltaE
 
 First, from the ADC, the characteristic quantities in the ADC are the pedestal and MIP-equivalent gain.
@@ -15,15 +17,46 @@ These are the parameters p0 (pedestal channel) and p1 (MIP channel), and are pre
 2       0       1       0       0       151.3547213355994       202.45557653774193
 ```
 
-The conversion from ADC to DeltaE is shown in the following equation.
+The conversion from ADC to *DeltaE* is shown in the following equation.
 $$DeltaE = (ADC - p0) / (p1 - p0)$$
 This normalizes the pedestal to 0 and the MIP to 1.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/hdprm-t0-adc.png" width="44%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/hdprm-t0-deltae.png" width="45.7%"/>
 
+## TOT to DeltaE
+
+Only for BHT, *TOT* is used for *DeltaE* instead of ADC.
+*TOT* in HodoHit is converted to nanoseconds, and is used to calculate *DeltaE*.
+Since there is no pedestal in *TOT*, the p0 should be always set 0.
+
+```sh
+#CId    PlId    SegId   AorT    UorD    p0                      p1
+1       0       0       0       0       0       9.132001757116548
+1       0       1       0       0       0       8.894700797326974
+```
+
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_TOT_seg30U_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_DeltaE_seg30U_Pi.png" width="45%"/>
+
+## TDC to Time
+
+Secondly, for TDC, the timing of certain particles you want to select is a characteristic quantity.
+The scale factor of channels to nanosecond is fixed by the readout circuit.
+So there is only one parameter p0 to be adjusted in the analysis.
+
 ```sh
 #CId    PlId    SegId   AorT    UorD    p0                      p1
 1       0       0       1       0       1232344.4109631162      -0.000939002
 1       0       1       1       0       1234029.0286881467      -0.000939002
 ```
+
+The conversion from TDC to *Time* is shown in the following equation.
+$$Time = (TDC - p0) / p1$$
+This normalizes the peak timing to 0 and the unit to nanoseconds.
+Since we use a common-stop TDC, the sign is reversed with p1.  
+For HRTDC, p1 is fixed to -0.000939002.
+For MHTDC, p1 is fixed to -0.83333333.
+
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_TDC_seg2U_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_Time_seg2U_Pi.png" width="45%"/>
