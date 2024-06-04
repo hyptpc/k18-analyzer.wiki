@@ -30,6 +30,8 @@ Also for BHT, TDC is converted to Time. TOT is converted from channel to nanosec
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_DeltaE_seg30U_Pi.png" width="45%"/>
 
 In addition, it calculates *MeanTime* and *DeltaE* of the average of up and down.
+While arithmetic mean is used for *Time*, geometric mean for *DeltaE*.
+This is to cancel out the effect of light attenuation depending on the distance of light transmission.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_DeltaE_seg2_Pi.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_MeanTime_seg2_Pi.png" width="45%"/>
