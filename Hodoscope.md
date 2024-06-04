@@ -65,4 +65,6 @@ In UserHodoscope, no cut is applied for *Time* and *DeltaE*.
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_HitPat_Pi.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_Multi_Pi.png" width="45%"/>
 
+## Parameter tuning
+
 First step is [[HDPRM]].
