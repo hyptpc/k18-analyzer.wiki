@@ -19,3 +19,4 @@ The unit of Raw TOT is also channel.
 `HodoHit` has *DeltaE* and *Time* information converted from ADC and TDC using HDPRM parameters.
 A hit, i.e., a TDC, is required, and in the case of both-sided readout detector,
 the upper and lower coincidence is considered in the segment.
+In addition, it calculates *MeanTime* and *DeltaE* of the average of up and down.
