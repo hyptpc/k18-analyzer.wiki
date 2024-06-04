@@ -21,8 +21,8 @@ The conversion from ADC to *DeltaE* is shown in the following equation.
 $$DeltaE = (ADC - p0) / (p1 - p0)$$
 This normalizes the pedestal to 0 and the MIP to 1.
 
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/hdprm-t0-adc.png" width="44%"/>
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/hdprm-t0-deltae.png" width="45.7%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_ADC_seg2U_Pi_HDPRM.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_DeltaE_seg2U_Pi_HDPRM.png" width="45%"/>
 
 ## TOT to DeltaE
 
