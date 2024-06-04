@@ -60,3 +60,16 @@ For MHTDC, p1 is fixed to -0.83333333.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_TDC_HDPRM.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_Time.png" width="45%"/>
+
+### T0 Offset (Cable Offset)
+
+Subtracting BHT and T0 times and calculating BTOF, the distribution of time difference is not so narrow.
+This is due to different offsets for different combinations of BHT and T0 segments. (In K1.8 it is called cable offset.)
+It has a plus or minus offset depending on the T0 segment.
+For each T0 segment, the offset is given so that the BTOF is zero.
+This is a special parameter, `AorT=1` and `UorD=2`, given only for T0,
+where p0 is the offset in nanosecond and p1 is fixed at 1.
+After this adjustment, again, run Hodoscope.
+
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_seg1_TimeOffset_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_seg2_TimeOffset_Pi.png" width="45%"/>
