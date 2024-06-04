@@ -3,6 +3,8 @@ and these histograms are all recorded for each BeamFlag.
 
 ## HodoRawHit
 
+### ADC, TDC, and TOT
+
 `HodoRawHit` has ADC and TDC information for hodoscope.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_ADC_seg2U_Pi.png" width="45%"/>
@@ -13,6 +15,12 @@ The unit of Raw TOT is also channel.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_TDC_seg30U_Pi.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_TOT_seg30U_Pi.png" width="45%"/>
+
+### HitPattern, Multiplicity
+
+In HodoRawHit, when TDC is in the range, it means a hit.
+*HitPattern* is a distribution of hit segments and *Multiplicity* is the hit multiplicity in a event.
+For both *HitPat* and *Multi*, *OR* and *AND* of up/down are prepared.
 
 ## HodoHit
 
