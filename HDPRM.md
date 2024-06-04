@@ -36,8 +36,8 @@ Since there is no pedestal in *TOT*, the p0 should be always set 0.
 1       0       1       0       0       0       8.894700797326974
 ```
 
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_TOT_seg30U_Pi.png" width="45%"/>
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_DeltaE_seg30U_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_BHT_TOT_HDPRM.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_BHT_DeltaE.png" width="45%"/>
 
 ## TDC to Time
 
