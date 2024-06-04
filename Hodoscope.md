@@ -53,3 +53,12 @@ This is to cancel out the effect of light attenuation depending on the distance 
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_MeanTime_seg30_Pi.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_DeltaE_seg30_Pi.png" width="45%"/>
+
+### HitPattern, Multiplicity
+
+Also in HodoHit, there are *HitPat* and *Multi*.
+The coincidence of up/down is taken into account.
+In UserHodoscope, no cut is applied for *Time* and *DeltaE*.
+
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_HitPat_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_Multi_Pi.png" width="45%"/>
