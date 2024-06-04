@@ -33,3 +33,6 @@ In addition, it calculates *MeanTime* and *DeltaE* of the average of up and down
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_ADC_seg2U_Pi.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_TDC_seg2U_Pi.png" width="45%"/>
+
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_Time_seg30_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/BHT_Hit_DeltaE_seg30_Pi.png" width="45%"/>
