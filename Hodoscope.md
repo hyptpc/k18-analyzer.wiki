@@ -31,6 +31,8 @@ They can be different if there are hot or dead channels.
 
 ## HodoHit
 
+### DeltaE, Time
+
 `HodoHit` has *DeltaE* and *Time* information converted from ADC and TDC using HDPRM parameters.
 A hit, i.e., a TDC, is required, and in the case of both-sided readout detector,
 the upper and lower coincidence is considered in the segment.
