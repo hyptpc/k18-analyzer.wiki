@@ -22,6 +22,11 @@ In HodoRawHit, when TDC is in the range, it means a hit.
 *HitPattern* is a distribution of hit segments and *Multiplicity* is the hit multiplicity in a event.
 For both *HitPat* and *Multi*, *OR* and *AND* of up/down are prepared.
 
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_HitPat_OR_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_HitPat_AND_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Multi_OR_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Multi_AND_Pi.png" width="45%"/>
+
 ## HodoHit
 
 `HodoHit` has *DeltaE* and *Time* information converted from ADC and TDC using HDPRM parameters.
