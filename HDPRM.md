@@ -22,7 +22,7 @@ $$DeltaE = (ADC - p0) / (p1 - p0)$$
 This normalizes the pedestal to 0 and the MIP to 1.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_ADC_HDPRM.png" width="45%"/>
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_DeltaE_HDPRM.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_DeltaE.png" width="45%"/>
 
 ## TOT to DeltaE
 
@@ -58,5 +58,5 @@ Since we use a common-stop TDC, the sign is reversed with p1.
 For HRTDC, p1 is fixed to -0.000939002.
 For MHTDC, p1 is fixed to -0.83333333.
 
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_TDC_seg2U_Pi.png" width="45%"/>
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_Hit_Time_seg2U_Pi.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_TDC_HDPRM.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_Time.png" width="45%"/>
