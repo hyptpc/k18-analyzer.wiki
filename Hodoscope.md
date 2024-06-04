@@ -20,7 +20,7 @@ The unit of Raw TOT is also channel.
 
 In HodoRawHit, when TDC is in the range, it means a hit.
 *HitPattern* is a distribution of hit segments and *Multiplicity* is the hit multiplicity in a event.
-For both *HitPat* and *Multi*, *OR* and *AND* of up/down are prepared.  
+For both *HitPat* and *Multi*, *OR* and *AND* of up/down are prepared. However, coinsidence timing is not checked.  
 Basically, these are almost the same distribution.
 They can be different if there are hot or dead channels.
 
