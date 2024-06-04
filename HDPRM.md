@@ -1,3 +1,5 @@
+General information is [[Hodoscope]].
+
 HDPRM parameters are used to convert ADC and TDC to DeltaE and Time, respectively.
 DeltaE is in units of MIP and Time is in nanoseconds.
 The first five columns are keys, and the "AorT" field represents 0 for ADC and 1 for TDC.
