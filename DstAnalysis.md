@@ -6,5 +6,8 @@ The main purpose is to perform parameter adjustment and tracking analysis, and t
 In `dst` part, the root file created by `usr` is used as input for analysis.
 In this way, parameter adjustment and analysis time is reduced.
 
+Basically, the histograms are used to adjust the parameters, and the tree is carried over to the next `dst`.
+Cut conditions for hits and events are in `dst`. It is not recommended to use trees in macros except for simple checks.
+
 Below is the conceptual flowchart in mind at E42.
 ![](https://github.com/hyptpc/k18-analyzer/wiki/fig/flowchart.png)
