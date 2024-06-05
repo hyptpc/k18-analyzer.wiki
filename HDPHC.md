@@ -1,5 +1,11 @@
-Next, do the slewing correction using *Time* and *DeltaE*, which in K1.8 we call Pulse Height Correction.
-So it is done with **HDPHC** parameters.
+Previous is [[HDPRM]].
+
+HDPHC parameters are used for slewing correction using DeltaE and Time. In K1.8 we call Pulse Height Correction.
+The first six columns are keys. The correction function changes depending on the `Type`.
+`Type=0` is used when no correction is made, and `Type=1` is usually used when correction is made.
+In that case, `nParam` is fixed to 3 and the correction function is as follows.
+
+$$CTime = Time - p0/\sqrt{\mathrm{abs}(DeltaE - p1)} + p2$$
 
 ```sh
 #CId    PlId    SegId   UorD    Type    nParam  p0      p1      p2
