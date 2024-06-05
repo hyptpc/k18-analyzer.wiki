@@ -1,4 +1,4 @@
-This analyzer is based on the policy of DST analysis.
+This analyzer is based on the policy of DST analysis. (Data Summary Table)
 
 In `usr` part, decoding is performed from the raw data to extract information of each detector.
 The main purpose is to perform parameter adjustment and tracking analysis, and the final physical analysis is not reached here.
