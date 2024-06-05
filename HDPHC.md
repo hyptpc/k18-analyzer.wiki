@@ -12,3 +12,6 @@ $$CTime = Time - p0/\sqrt{\mathrm{abs}(DeltaE - p1)} + p2$$
 1       0       0       0       1       3       4.78096004721321        -0.28327748297254396    4.36047172551987
 1       0       1       0       1       3       5.078273178014267       -0.12750662567490745    4.932970299368273
 ```
+
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_Cor.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_Cor_HDPHC.png" width="45%"/>
