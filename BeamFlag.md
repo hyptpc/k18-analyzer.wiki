@@ -20,8 +20,8 @@ When the AC TDC is within the `AC_TDC` range of UserParam, `ac_hit` is set to tr
 There are two types of ranges, `BHT_TDC_Pi` and `BHT_TDC_K`. 
 When the BHT TDC is within the ranges, set `btof_pi` and `btof_k` to true in the same way, respectively.
 
-Then, when `ac_hit && btof_pi`, it is identified as *Pion*.
-When `!ac_hit && btof_k`, it is identified as *Kaon*.
+Then, if `ac_hit && btof_pi`, it is identified as *Pion*.
+If `!ac_hit && btof_k`, it is identified as *Kaon*.
 Otherwise, it is set to *Unknown*.
 
 ```cpp
