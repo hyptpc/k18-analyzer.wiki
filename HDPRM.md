@@ -71,5 +71,11 @@ This is a special parameter, `AorT=1` and `UorD=2`, given only for T0,
 where p0 is the offset in nanosecond and p1 is fixed at 1.
 After this adjustment, again, run Hodoscope.
 
+```sh
+#CId    PlId    SegId   AorT    UorD    p0                      p1
+2       0       0       1       2       -0.7770496641793613     1.000000
+2       0       1       1       2       -0.2424985830878047     1.000000
+```
+
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_seg1_TimeOffset_Pi.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_seg2_TimeOffset_Pi.png" width="45%"/>
