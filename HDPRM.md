@@ -80,5 +80,26 @@ After this adjustment, again, run Hodoscope.
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_seg1_TimeOffset_Pi.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/T0_seg2_TimeOffset_Pi.png" width="45%"/>
 
+## Macros
+
+Macros are provided to do the processes above. It is executed as follows with the run list yaml used for analysis as an argument.
+
+```sh
+$ python3 macro/hodo-bht-tdc.py runlist/foobar.yml (-u)
+```
+
+The histogram figure is placed in the directory of `fig` field in the runlist. The output parameter file is placed in `macro/tmp`. The option `--update, -u` updates the file in param.
+
+In the end, the following is a list of things to do.
+
+```sh
+$ ./runmanager/run.py runlist/foobar.yml # First, create a root file.
+$ ./macro/hodo-bht-tdc.py runlist/foobar.yml -u
+$ ./macro/hodo-bht-tot.py runlist/foobar.yml -u
+$ ./macro/hodo-t0-adc.py runlist/foobar.yml -u
+$ ./macro/hodo-t0-tdc.py runlist/foobar.yml -u
+$ ./runmanager/run.py runlist/foobar.yml # Recreate root file for DeltaE and Time.
+$ ./macro/hodo-t0-offset.py runlist/foobar.yml -u
+```
 
 Next is [[HDPHC]].
