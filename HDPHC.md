@@ -38,3 +38,10 @@ Finally, check CBTOF.
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_CBtof0_deT0.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_CBtof0_deBtof0.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_CBtof0.png" width="45%"/>
+
+$$$$
+
+Similarly, the flight time between T0 and CVC is called Forward Time Of Flight, FTOF.
+Parameters are also created for CVC to confirm FTOF.
+
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_CFtof0.png" width="45%"/>
