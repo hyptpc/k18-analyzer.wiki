@@ -21,6 +21,14 @@ Do not Fit TH2 directly.
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_Cor_HDPHC.png" width="45%"/>
 
 See the CBTOF histogram to check the correlation is corrected.
+A “C” at the beginning of CTime and CBTOF means that the slewing correction has been completed.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_Cor.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_T0_CCor.png" width="45%"/>
+
+Slewing correction using DeltaE is completed by doing this for both BHT and T0.
+Finally, check CBTOF.
+
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_CBtof0_deT0.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_CBtof0_deBtof0.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_CBtof0.png" width="45%"/>
