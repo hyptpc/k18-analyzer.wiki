@@ -7,7 +7,7 @@ Welcome to the k18-analyzer wiki!
   * [[BeamFlag]]
 * [[Hodoscope]]
   * [[HDPRM]]
-  * [[HDPHC]]
+  * [[HDPHC]] ([[TimeWalk]])
 * [[DCTracking]]
   * [[DCTDC]]
   * [[DCDRFT]]
