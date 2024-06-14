@@ -39,7 +39,7 @@ $$$$
 One of the fitting functions often used to find the edges of the *T0* is a step function.
 Of course, the rise time is distorted by the time resolution, not the exact step.
 So it can be assumed to be a sigmoidal function formed by integrating a Gaussian function.
-This is known as the error function, and by ROOT we can easily use `TMath::Erf()`, `TMath::Eric()`, and `TMath::Freq()`.
+This is known as the error function, and by ROOT we can easily use `TMath::Erf()`, `TMath::Erfc()`, and `TMath::Freq()`.
 
 $$
 erf(x) = \frac{2}{\sqrt\pi}\int^{x}_{0}e^{-t^2}dt
