@@ -33,3 +33,16 @@ This normalizes the rise time to 0 in nanoseconds.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_TDC.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_Hit_DriftTime.png" width="45%"/>
+
+$$$$
+
+One of the fitting functions often used to find the edges of the *T0* is a step function.
+Of course, the rise time is distorted by the time resolution, not the exact step.
+So it can be assumed to be a sigmoidal function formed by integrating a Gaussian function.
+This is known as the error function, and using ROOT we can write `TMath::Erf()`.
+
+$$
+erf(x) = \frac{2}{\sqrt\pi}\int^{x}_{0}e^{-t^2}dt
+$$
+
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_CTDCFit.png" width="45%"/>
