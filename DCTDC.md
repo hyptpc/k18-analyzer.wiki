@@ -45,4 +45,7 @@ $$
 erf(x) = \frac{2}{\sqrt\pi}\int^{x}_{0}e^{-t^2}dt
 $$
 
+The middle of the rise time can be *T0*, but since we do not want to accept too much negative drift time,
+it would be better to shift it a little from there, like $2\sigma$.
+
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_CTDCFit.png" width="45%"/>
