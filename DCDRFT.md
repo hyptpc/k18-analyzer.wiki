@@ -1,0 +1,2 @@
+To determine the position, consider the relationship between the drift time and the detection position.
+If the beam profile is sufficiently wider than the wire pitch, the probability distribution of the position will be uniform.
