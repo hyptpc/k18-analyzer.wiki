@@ -1,4 +1,5 @@
-Welcome to the k18-analyzer wiki!
+Welcome to the k18-analyzer wiki!  
+Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) version.
 
 * [[README]]
 * [[DstAnalysis]]
