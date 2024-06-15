@@ -4,7 +4,7 @@ Simply if the signal shape follows
 $$V(t) = At\exp(-t/\tau).$$
 Here $A = V_{max} \cdot e/\tau$.
 
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/timewalk.png" width="45%"/>
+![](https://github.com/hyptpc/k18-analyzer/wiki/fig/timewalk.png)
 
 ## Correction function
 
