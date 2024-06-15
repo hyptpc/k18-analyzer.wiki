@@ -35,7 +35,7 @@ pdf_options:
 </script>
 # k18-analyzer wiki 
 
-<div style="text-align: right;">2024-06-15 4642b07</div>
+<div style="text-align: right;">2024-06-15 87f7ff9</div>
 
 ## Home
 <a id=Home></a>
@@ -519,12 +519,12 @@ In UserHodoscope, no cut is applied for *Time* and *DeltaE*.
 
 ## Parameter tuning
 
-First step is [[HDPRM]].
+First step is [HDPRM](#HDPRM).
 
 
 # 4.1 Hodoscope-HDPRM
 <a id=HDPRM></a>
-General information is [[Hodoscope]].
+General information is [Hodoscope](#Hodoscope).
 
 HDPRM parameters are used to convert ADC and TDC to DeltaE and Time, respectively.
 DeltaE is in units of MIP and Time is in nanoseconds.
@@ -628,7 +628,7 @@ $ ./runmanager/run.py runlist/foobar.yml # Recreate root file for DeltaE and Tim
 $ ./macro/hodo-t0-offset.py runlist/foobar.yml -u
 ```
 
-Next is [[HDPHC]].
+Next is [HDPHC](#HDPHC).
 
 
 # 4.2 Hodoscope-TimeWalk
@@ -664,7 +664,7 @@ The time walk is inversely proportional to the square root of the pulse height. 
 
 # 4.3 Hodoscope-HDPHC
 <a id=HDPHC></a>
-Previous is [[HDPRM]].
+Previous is [HDPRM](#HDPRM).
 
 HDPHC parameters are used for slewing correction using DeltaE and Time. In K1.8 we call Pulse Height Correction.
 The first six columns are keys. The correction function changes depending on the `Type`.
@@ -674,9 +674,9 @@ In that case, `nParam` is fixed to 3 and the correction function is as follows.
 $$CTime = Time - p0/\sqrt{\mathrm{abs}(DeltaE - p1)} + p2$$
 
 ```sh
-#CId    PlId    SegId   UorD    Type    nParam  p0      p1      p2
-1       0       0       0       1       3       4.78096004721321        -0.28327748297254396    4.36047172551987
-1       0       1       0       1       3       5.078273178014267       -0.12750662567490745    4.932970299368273
+#CId  PlId  SegId UorD  Type  nParam  p0      p1      p2
+1     0     0     0     1     3       4.780960  -0.283277  4.360471
+1     0     1     0     1     3       5.078273  -0.127506  4.932970
 ```
 
 $$$$
@@ -803,12 +803,12 @@ However, there is no “C” histograms, and hit selection is performed by *Drif
 
 ## Parameter tuning
 
-First step is [[DCTDC]].
+First step is [DCTDC](#DCTDC).
 
 
 # 5.1 DCTracking-DCTDC
 <a id=DCTDC></a>
-General information is [[DCTracking]].
+General information is [DCTracking](#DCTracking).
 
 DCTDC parameters are used to convert TDC to DriftTime in nanoseconds.
 The first three columns are keys.
@@ -862,7 +862,7 @@ it would be better to shift it a little from there, like $2\sigma$.
 
 $$$$
 
-Next is [[DCDRFT]].
+Next is [DCDRFT](#DCDRFT).
 
 
 # 5.2 DCTracking-DCDRFT

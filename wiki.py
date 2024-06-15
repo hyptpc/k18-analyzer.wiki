@@ -15,7 +15,9 @@ def cat(md, name):
   md.write('\n# '+name+'\n')
   md.write(f'<a id={basename}></a>\n')
   with open(path, 'r') as f:
-    md.write(f.read())
+    for line in f:
+      line = re.sub(r'\[\[(\w+)\]\]', r'[\1](#\1)', line)
+      md.write(line)
     md.write('\n\n')
 
 def toc(md, path):
