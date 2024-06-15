@@ -1,5 +1,3 @@
-<a id="README"/>
-
 k18-analyzer
 ============
 
