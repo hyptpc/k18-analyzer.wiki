@@ -35,11 +35,12 @@ pdf_options:
 </script>
 # k18-analyzer wiki 
 
-<div style="text-align: right;">2024-06-15 c1287a2</div>
+<div style="text-align: right;">2024-06-15 4642b07</div>
 
 ## Home
 <a id=Home></a>
-Welcome to the k18-analyzer wiki!
+Welcome to the k18-analyzer wiki!  
+Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) version.
 
 * [README](#README)
 * [DstAnalysis](#DstAnalysis)
@@ -638,7 +639,7 @@ Simply if the signal shape follows
 $$V(t) = At\exp(-t/\tau).$$
 Here $A = V_{max} \cdot e/\tau$.
 
-<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/timewalk.png" width="45%"/>
+![](https://github.com/hyptpc/k18-analyzer/wiki/fig/timewalk.png)
 
 ## Correction function
 
