@@ -8,9 +8,9 @@ In that case, `nParam` is fixed to 3 and the correction function is as follows.
 $$CTime = Time - p0/\sqrt{\mathrm{abs}(DeltaE - p1)} + p2$$
 
 ```sh
-#CId    PlId    SegId   UorD    Type    nParam  p0      p1      p2
-1       0       0       0       1       3       4.780960  -0.283277  4.360471
-1       0       1       0       1       3       5.078273  -0.127506  4.932970
+#CId  PlId  SegId UorD  Type  nParam  p0      p1      p2
+1     0     0     0     1     3       4.780960  -0.283277  4.360471
+1     0     1     0     1     3       5.078273  -0.127506  4.932970
 ```
 
 $$$$
