@@ -35,7 +35,7 @@ pdf_options:
 </script>
 # k18-analyzer wiki 
 
-<div style="text-align: right;">2024-06-15 438f49b</div>
+<div style="text-align: right;">2024-06-17 478181b</div>
 
 ## Home
 <a id=Home></a>
@@ -45,6 +45,7 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
 * [README](#README)
 * [DstAnalysis](#DstAnalysis)
 * [Common](#Common)
+  * [Conf](#Conf)
   * [Status](#Status)
   * [BeamFlag](#BeamFlag)
 * [Hodoscope](#Hodoscope)
@@ -311,7 +312,93 @@ T0_TDC		1200000	1250000
 ```
 
 
-# 3.1 Common-Status
+# 3.1 Common-Conf
+<a id=Conf></a>
+The `analyzer.conf` is used to configure various parameters for analysis.
+
+```yml
+# param/conf/analyzer_e73_2024.conf 
+UNPACK:         param/UNPACK/unpacker.xml
+DIGIT:          param/DIGIT/digit_data_e73_20240505.xml
+CMAP:           param/CMAP/channel_map_e73_20240505.xml
+#
+DCGEO:          param/DCGEO/DCGeomParam_e73_2024_0
+DCTDC:          param/DCTDC/DCTdcParam_0
+DCDRFT:         param/DCDRFT/DCDriftParam_0
+#
+HDPRM:          param/HDPRM/HodoParam_1_040_049
+HDPHC:          param/HDPHC/HodoPHC_0
+#
+USER:          param/USER/UserParam_0
+```
+
+$$$$
+
+## Each parameter
+### UNPACK
+Parameters related to unpacker decoding.
+
+| key | description |
+| --- | - |
+| skip | number of events to skip |
+| max_loop | number of events to decode (-1 means unlimited) |
+| cout | standard output destination |
+| cerr | standard err destination |
+| tout | tag summary output destination |
+| esc | escape sequence switch |
+| print_cycle | cycle to print number of events |
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<unpacker xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="schema/unpacker.xsd">
+
+  <control>
+    <skip>        0         </skip>
+    <max_loop>    -1        </max_loop>
+    <cout>        std::cout </cout>
+    <cerr>        std::cerr </cerr>
+    <tout>        std::cout </tout>
+    <esc>         on        </esc>
+    <print_cycle> 10000       </print_cycle>
+
+    <error_check>
+      <format check="false"/>
+      <slip check="false"/>
+      <disagreement
+         local="false"
+         event="false"
+         spill="false"/>
+      <show
+         all="true"
+         always="false"
+         char_true="!" char_false="."/>
+    </error_check>
+
+  </control>
+
+</unpacker>
+```
+
+### DIGIT
+
+### CMAP
+
+### DCGEO
+
+### DCTDC
+
+### DCDRFT
+
+### HDPRM
+
+### HDPHC
+
+### USER
+
+
+
+# 3.2 Common-Status
 <a id=Status></a>
 In user programs, a histogram called `Status` is defined. 
 This represents the progress of the event routine of the analysis.
@@ -371,7 +458,7 @@ ProcessNormal()
 
 
 
-# 3.2 Common-BeamFlag
+# 3.3 Common-BeamFlag
 <a id=BeamFlag></a>
 BeamFlag is defined to identify beam particles.
 Basically, we use TriggerFlag, which is a coincidence flag created by hardware such as NIM or HUL.  
