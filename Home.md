@@ -4,7 +4,7 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
 * [[README]]
 * [[DstAnalysis]]
 * [[Common]]
-  * [[analyzer.conf]]
+  * [[Conf]]
   * [[Status]]
   * [[BeamFlag]]
 * [[Hodoscope]]
