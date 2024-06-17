@@ -25,12 +25,13 @@ Parameters related to unpacker decoding.
 | key | description |
 | --- | - |
 | skip | number of events to skip |
-| max_loop | number of events to decode |
+| max_loop | number of events to decode (-1 means unlimited) |
 | cout | standard output destination |
 | cerr | standard err destination |
 | tout | tag summary output destination |
 | esc | escape sequence switch |
 | print_cycle | cycle to print number of events |
+
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <unpacker xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -62,3 +63,19 @@ Parameters related to unpacker decoding.
 
 </unpacker>
 ```
+
+### DIGIT
+
+### CMAP
+
+### DCGEO
+
+### DCTDC
+
+### DCDRFT
+
+### HDPRM
+
+### HDPHC
+
+### USER
