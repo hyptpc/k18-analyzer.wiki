@@ -23,6 +23,11 @@ $$x(t) = \int_0^{t=t(x)} v(x) \cdot dt = \frac{L}{N}\int_0^{t=t(x)}\frac{dN}{dt}
 where $\frac{dN}{dt}$ corresponds to the *DriftTime* distribution (TDC spectrum).
 In other words, the *DriftTime* spectrum corresponds to the drift velocity, and its integral is the XT function that converts time information into position information.
 
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_Hit_DriftTime.png" width="45%"/>
+<img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_DTIntegral.png" width="45%"/>
+
+$$$$
+
 The drift parameters thus created are the initial values and proceed to the next chapter on tracking.
 Using the *DriftTime* distribution of hits participating in a **track** is better because it may remove noise and second signals.
 
