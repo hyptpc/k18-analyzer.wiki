@@ -1,4 +1,4 @@
-## TDC integral as initial value
+## Drift time integral as initial value
 
 To determine the position, consider the relationship between the drift time and the detection position, called **XT function**, $X = f(t)$.
 If the beam profile is sufficiently wider than the wire pitch, the probability distribution of the position will be uniform.
@@ -20,11 +20,11 @@ Then, we obtain
 
 $$x(t) = \int_0^{t=t(x)} v(x) \cdot dt = \frac{L}{N}\int_0^{t=t(x)}\frac{dN}{dt}dt,$$
 
-where $\frac{dN}{dt}$ corresponds to the drift time distribution (TDC spectrum).
-In other words, the TDC spectrum corresponds to the drift velocity, and its integral is the XT function that converts time information into position information.
+where $\frac{dN}{dt}$ corresponds to the *DriftTime* distribution (TDC spectrum).
+In other words, the *DriftTime* spectrum corresponds to the drift velocity, and its integral is the XT function that converts time information into position information.
 
 The drift parameters thus created are the initial values and proceed to the next chapter on tracking.
-Using the TDC distribution of hits participating in a **track** is better because it may remove noise and second signals.
+Using the *DriftTime* distribution of hits participating in a **track** is better because it may remove noise and second signals.
 
 ## XT function optimization
 
