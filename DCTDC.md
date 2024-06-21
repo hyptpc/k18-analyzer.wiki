@@ -53,7 +53,8 @@ it would be better to shift it a little from there, like $2\sigma$.
 ## Macros
 
 ```sh
-$ ./macro/dctracking
+$ ./runmanager/run.py runlist/foobar.yml # First, create a root file.
+$ ./macro/dctracking-tdc.py runlist/foobar.yml -u
 ```
 
 $$$$
