@@ -1,3 +1,5 @@
+## TDC integral as initial value
+
 To determine the position, consider the relationship between the drift time and the detection position, called **XT function**, $X = f(t)$.
 If the beam profile is sufficiently wider than the wire pitch, the probability distribution of the position will be uniform.
 
