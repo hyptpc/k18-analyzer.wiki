@@ -45,3 +45,18 @@ Similarly, the flight time between T0 and CVC is called Forward Time Of Flight, 
 Parameters are also created for CVC to confirm FTOF.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_Hodoscope_for_wiki_CFtof0.png" width="45%"/>
+
+## Macros
+
+```sh
+$ ./runmanager/run.py runlist/foobar.yml # First, create a root file.
+$ ./macro/hodo-bht-phc.py runlist/foobar.yml -u
+$ ./macro/hodo-t0-phc.py runlist/foobar.yml -u
+$ ./macro/hodo-cvc-phc.py runlist/foobar.yml -u
+$ ./runmanager/run.py runlist/foobar.yml # Recreate root file for correction.
+$ ./macro/hodo-bht-phc.py runlist/foobar.yml -u
+$ ./macro/hodo-t0-phc.py runlist/foobar.yml -u
+$ ./macro/hodo-cvc-phc.py runlist/foobar.yml -u
+# Repeat at least twice because they use each other's corrected TOFs.
+...
+```
