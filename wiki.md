@@ -35,7 +35,7 @@ pdf_options:
 </script>
 # k18-analyzer wiki 
 
-<div style="text-align: right;">2024-06-17 104be7d</div>
+<div style="text-align: right;">2024-06-21 4b1fbc0</div>
 
 ## Home
 <a id=Home></a>
@@ -956,6 +956,8 @@ Next is [DCDRFT](#DCDRFT).
 
 # 5.2 DCTracking-DCDRFT
 <a id=DCDRFT></a>
+## TDC integral as initial value
+
 To determine the position, consider the relationship between the drift time and the detection position, called **XT function**, $X = f(t)$.
 If the beam profile is sufficiently wider than the wire pitch, the probability distribution of the position will be uniform.
 
@@ -979,4 +981,11 @@ $$x(t) = \int_0^{t=t(x)} v(x) \cdot dt = \frac{L}{N}\int_0^{t=t(x)}\frac{dN}{dt}
 where $\frac{dN}{dt}$ corresponds to the drift time distribution (TDC spectrum).
 In other words, the TDC spectrum corresponds to the drift velocity, and its integral is the XT function that converts time information into position information.
 
+The drift parameters thus created are the initial values and proceed to the next chapter on tracking.
+Using the TDC distribution of hits participating in a **track** is better because it may remove noise and second signals.
+
+## XT function optimization
+
+The above approach is not bad, but it is based on some assumptions,
+and there is still room for optimization to minimize the chi-square of tracking.
 
