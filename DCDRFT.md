@@ -26,6 +26,13 @@ In other words, the *DriftTime* spectrum corresponds to the drift velocity, and 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_Hit_DriftTime.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_DTIntegral.png" width="45%"/>
 
+### Macro
+
+```sh
+$ ./runmanager/run.py runlist/foobar.yml # First, create a root file.
+$ ./macro/dctracking-dcdrft.py runlist/foobar.yml -u
+```
+
 $$$$
 
 The drift parameters thus created are the initial values and proceed to the next chapter on tracking.
