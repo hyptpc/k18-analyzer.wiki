@@ -22,5 +22,5 @@ $$t_{th} \sim \frac{\tau}{2}\left(1-\sqrt{1-\frac{4V_{th}}{A\tau}}\right).$$
 
 The time walk is inversely proportional to the square root of the pulse height. This relation is often used.
 
-Note that if the pulse height is close to the threshold, $\tau \sim t_{th} \neq 0$,
+Note that if the pulse height is close to the threshold, $t_{th} \sim \tau \neq 0$,
 then the higher-order terms affect the correction.
