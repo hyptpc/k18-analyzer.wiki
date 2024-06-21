@@ -23,6 +23,10 @@ $$x(t) = \int_0^{t=t(x)} v(x) \cdot dt = \frac{L}{N}\int_0^{t=t(x)}\frac{dN}{dt}
 where $\frac{dN}{dt}$ corresponds to the drift time distribution (TDC spectrum).
 In other words, the TDC spectrum corresponds to the drift velocity, and its integral is the XT function that converts time information into position information.
 
+The drift parameters thus created are the initial values and proceed to the next chapter on tracking.
+Using the TDC distribution of hits participating in a **track** is better because it may remove noise and second signals.
+
 ## XT function optimization
 
-The above approach involves several assumptions, and there is also noise and distortion in the TDC distribution.
+The above approach is not bad, but it is based on some assumptions,
+and there is still room for optimization to minimize the chi-square of tracking.
