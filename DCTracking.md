@@ -7,6 +7,7 @@ and these histograms are all recorded for each BeamFlag.
 
 `DCRawHit` has *TDC* and *TOT* information for DCs.
 The shape of the TDC distribution may be distorted because it is often noisy.
+First, determine TDC and TOT ranges and set USER parameters.
 
 Example of *TDC* and *TOT*.
 
