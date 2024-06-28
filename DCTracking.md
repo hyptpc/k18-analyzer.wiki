@@ -66,6 +66,7 @@ For both *HitPat* and *Multi*, *CHitPat* and *CMulti* are prepared, which means 
 ### DriftTime, DriftLength
 
 `DCHit` has *DriftTime* and *DriftLength* information converted from TDC using DCTDC and DCDRFT parameters.
+Moire due to binning may be visible.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_Hit_DriftTime.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_Hit_DriftLength.png" width="45%"/>
