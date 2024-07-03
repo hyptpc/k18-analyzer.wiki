@@ -28,7 +28,7 @@ Here, the clearly visible TDC rise time, *T0* is taken as the typical time refer
 ```
 
 The conversion from TDC to *DriftTime* is shown in the following equation.
-$$DriftTime = (TDC - p0) / p1 $$
+$$DriftTime = (TDC - p0) \cdot p1 $$
 This normalizes the rise time to 0 in nanoseconds.
 
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_TDC.png" width="45%"/>
