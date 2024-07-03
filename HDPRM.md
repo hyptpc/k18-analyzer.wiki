@@ -52,7 +52,7 @@ So there is only one parameter p0 to be adjusted in the analysis.
 ```
 
 The conversion from TDC to *Time* is shown in the following equation.
-$$Time = (TDC - p0) / p1$$
+$$Time = (TDC - p0) \cdot p1$$
 This normalizes the peak timing to 0 and the unit to nanoseconds.
 Since we use a common-stop TDC, the sign is reversed with p1.  
 For HRTDC, p1 is fixed to -0.000939002.
