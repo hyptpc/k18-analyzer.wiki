@@ -19,7 +19,7 @@ the drift time becomes ambiguous due to diffusion and electric field distortion,
 so the maximum drift time is difficult to determine.
 
 Here, the clearly visible TDC rise time, *T0* is taken as the typical time reference and is treat it as *p0*.
-*p1* is fixed, as in HDPRM, since it is the coefficient that converts TDC channel to nanoseconds.
+*p1* is fixed, as in DCTDC, since it is the coefficient that converts TDC channel to nanoseconds.
 
 ```sh
 #Cid    Plid    WireId  p0      p1
