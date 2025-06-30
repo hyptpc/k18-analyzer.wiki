@@ -8,6 +8,7 @@ Once hit clusters are identified, algorithms are applied to connect them into po
 In the final stage, reconstructed tracks are evaluated and filtered. This includes removing duplicated or spurious tracks, applying quality cuts, and selecting the most likely physical trajectories.
 
 ## Hit Cluster Identification
+
 Each hit is firstly reconstructed by combining the position of the fired wire with its drift length.
 //Wire position?!?
 
