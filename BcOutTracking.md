@@ -9,7 +9,11 @@ The analysis of a Drift Chamber typically consists of three main stages:
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/blc_hitcluster.png" width="45%"/>
 </div>
 
-Each hit is firstly reconstructed by combining the position of the fired wire with its drift length ([[DCDRFT]]). (Wire position explanation)
+Each hit is firstly reconstructed by combining the position of the fired wire with its drift length ([[DCDRFT]]). 
+
+The position of the wire is defined as 
+
+(Wire position explanation)
 
 However, since we only know the distance and not the side (left or right), a single hit has an inherent left-right ambiguity. To reduce this, we form hit clusters using adjacent planes with the same wire orientation, such as U-U' or V-V'. In our BLC setup, the layers follow a UU′VV′UU′VV′ configuration. Based on this, adjacent planes with matching wire orientation are grouped into pairs—(1,2), (3,4), (5,6), and (7,8)—as specified in the **DCPairPlaneInfo** structure in _**DCParameters.hh**_.
 
