@@ -11,8 +11,8 @@ In the final stage, reconstructed tracks are evaluated and filtered. This includ
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/blc_hitcluster.png" width="45%"/>
 </div>
-Each hit is firstly reconstructed by combining the position of the fired wire with its drift length.
-//Wire position?!?
+
+Each hit is firstly reconstructed by combining the position of the fired wire with its drift length. (Wire position explanation)
 
 However, since we only know the distance and not the side (left or right), a single hit has an inherent left-right ambiguity. To reduce this, we form hit clusters using adjacent planes with the same wire orientation, such as U-U' or V-V'. In our BLC setup, the layers follow a UU′VV′UU′VV′ configuration. Based on this, adjacent planes with matching wire orientation are grouped into pairs—(1,2), (3,4), (5,6), and (7,8)—as specified in the **DCPairPlaneInfo** structure in _**DCParameters.hh**_.
 
@@ -21,5 +21,6 @@ This logic is implemented in the **MakePariPlaneHitCluster** in _**DCTrackSearch
 
 
 ## Track Search
+
 
 ## Track Sorting
