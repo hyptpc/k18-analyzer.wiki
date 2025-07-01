@@ -13,8 +13,7 @@ Each hit is firstly reconstructed by combining the position of the fired wire wi
 
 The position of the wire is defined as 
 $$
-\mathrm{Wire Position} = \frac{dX}{dW}\times (\mathrm{Wire Number}-\mathrm{W0})+\mathrm{Offset}
-erf(x) = \frac{2}{\sqrt\pi}\int^{x}_{0}e^{-t^2}dt
+Wire Position = \frac{dX}{dW}\times (Wire Number-W0)+Offset
 $$
 
 (Wire position explanation)
