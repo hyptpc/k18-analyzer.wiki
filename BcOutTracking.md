@@ -14,7 +14,7 @@ Each hit is firstly reconstructed by combining the position of the fired wire wi
 However, since we only know the distance and not the side (left or right), a single hit has an inherent left-right ambiguity. To reduce this, we form hit clusters using adjacent planes with the same wire orientation, such as U-U' or V-V'. In our BLC setup, the layers follow a UU′VV′UU′VV′ configuration. Based on this, adjacent planes with matching wire orientation are grouped into pairs—(1,2), (3,4), (5,6), and (7,8)—as specified in the **DCPairPlaneInfo** structure in _**DCParameters.hh**_.
 
 By comparing the wire positions in each pair, we can estimate the likely trajectory direction.
-This logic is implemented in the **MakePariPlaneHitCluster** in _**DCTrackSearch.cc**_.
+This logic is implemented in the **MakePairPlaneHitCluster** in _**DCTrackSearch.cc**_.
 
 
 ## Track Search
