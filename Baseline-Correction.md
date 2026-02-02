@@ -57,3 +57,39 @@ The baseline histogram is used to fit all pad waveforms in the same event. Only 
 Typically the fitting parameters show the following distributions: p0 follows a Gaussian distribution centered around 500, p1 follows a Gaussian distribution centered around 1, and p2 shows a discrete distribution, mainly taking values around −1, 0, and 1.
 
 ### Peak Searching
+After baseline correction, peaks are searched on the corrected waveform.
+
+**Peak candidate search**
+
+Peak candidates are found using TSpectrum with the following settings:
+* sigma = 3
+The smoothing width used in the peak search algorithm.
+* threshold = 0.4
+The minimum relative peak height required to identify a peak.
+Only peaks with amplitudes larger than 40% of the maximum signal amplitude in the waveform are selected.
+
+These criteria suppress noise-induced fluctuations and retain significant signal peaks.
+
+**Peak fitting with Gumbel functions**
+
+The peak candidates obtained from TSpectrum are fitted using Gumbel functions.
+Each peak candidate is modeled by a single Gumbel distribution, and the total fitting function is the sum of all Gumbel components plus a constant pedestal.
+
+The Gumbel function used for each peak is:
+
+$$G(x) = A \cdot \exp\left( -\frac{x-\mu}{\beta} \right)
+\cdot \exp\left[ -\exp\left( -\frac{x-\mu}{\beta} \right) \right]$$
+
+where:
+* A is the amplitude
+* $\mu$ is the peak position (time bucket)
+* $\beta$ is the width (scale parameter)
+
+The total fitting function is written as:
+
+$$f(x) = \sum_i G_i(x) + C$$
+
+where C is a constant pedestal term.
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gumbel_fit.png" width="50%"/>
+</div>
