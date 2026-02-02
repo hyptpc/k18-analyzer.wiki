@@ -51,6 +51,3 @@ The baseline histogram is used to fit all pad waveforms in the same event. Only 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_fitting.png" width="30%"/>
 </div>
-<div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_fit_param.png" width="50%"/>
-</div>
