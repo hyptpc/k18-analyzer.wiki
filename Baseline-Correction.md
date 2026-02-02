@@ -30,12 +30,12 @@ Fitting function
 
 The fitting function is:
 
-f(x) = p_0 + p_1 \cdot h(x + p_2)
+$$f(x) = p_0 + p_1 \cdot h(x + p_2)$$
 
 where:
 * p0 : ADC offset
 * p1 : scale factor
-* p2 : time-bucket shift
+* p2 : timebucket shift
 * h(x) : baseline histogram template
 
 This allows the same baseline shape to be aligned and scaled for each pad.
