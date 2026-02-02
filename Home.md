@@ -15,7 +15,7 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
   * [[DCTDC]]
   * [[DCDRFT]]
   * [[BcOutTracking]]
-* [[TPC - Parameter]]
+* [[TPC]]
   * [[Position Definition]]
   * [[Cobo Clocktime Phaseshift Correction]]
   * [[Baseline Correction]]
