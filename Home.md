@@ -19,6 +19,3 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
   * [[Position Definition]]
   * [[Cobo Clocktime Phaseshift Correction]]
   * [[Baseline Correction]]
-* [[TPC - Dst]]
-  * [[TPCHit]]
-  * [[TPCTracking]]
