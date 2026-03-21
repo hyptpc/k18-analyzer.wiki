@@ -14,6 +14,7 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
 * [[DCTracking]]
   * [[DCTDC]]
   * [[DCDRFT]]
+  * [[DCGEO]]
   * [[BcOutTracking]]
 * [[TPC]]
   * [[Position Definition]]
