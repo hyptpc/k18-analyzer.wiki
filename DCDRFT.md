@@ -33,7 +33,6 @@ $ ./runmanager/run.py runlist/foobar.yml # First, create a root file.
 $ ./macro/dctracking-dcdrft.py runlist/foobar.yml -u
 ```
 
-$$$$
 
 The drift parameters thus created are the initial values and proceed to the next chapter on tracking.
 Using the *DriftTime* distribution of hits participating in a **track** is better because it may remove noise and second signals.
