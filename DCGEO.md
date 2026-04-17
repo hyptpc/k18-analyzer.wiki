@@ -2,10 +2,13 @@
 <div align="center">
   <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/dcgeo_localz.png" width="50%"/>
 </div>
-BLC1 : the coordinate origin is defined at the center of the detector (z = 0),  
-while the x and y axes are defined according to the beamline reference coordinate system.
 
-BLC2 : all coordinates are expressed in the FF coordinate system.
+The local coordinate system of the detector is defined as shown below.
+| Detector | x|y|z(=0) |
+|----------|-------------------------------|------------------------------------|--------------|
+| BLC1     | beamline reference|beamline reference|BLC1 center|
+| BLC2     | FF   |FF   | FF           |
+
 ## TA
 The tilted angle parameter **TA** is defined as the rotation angle of the drift chamber wire around the z-axis in the x–y plane.
 
