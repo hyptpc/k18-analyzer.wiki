@@ -1,14 +1,23 @@
 ## XYZ
+<div align="center">
+  <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/dcgeo_localz.png" width="50%"/>
+</div>
 
 ## TA
-Rotation around z-axis
-The track angle parameter TA is defined as the rotation angle around the z-axis.
+The tilted angle parameter **TA** is defined as the rotation angle of the drift chamber wire around the z-axis in the x–y plane.
+
+The angle θ is measured from the positive y-axis to the wire direction in the x–y plane.
+
+<div align="center">
+  <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/dcgeo_ta.png" width="30%"/>
+</div>
 
 Convention:
-- positive (+) : counterclockwise rotation
-- negative (−) : clockwise rotation
 
-This angle corresponds to the track inclination in the x–y plane.
+- positive (+) : counterclockwise rotation  
+- negative (−) : clockwise rotation  
+
+The rotation is defined following the standard right-handed coordinate system, viewed along the +z direction.
 
 ## Res
 
