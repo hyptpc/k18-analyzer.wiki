@@ -92,10 +92,10 @@ $$
 
 This means that layers with better resolution (smaller $\sigma$) contribute more strongly to the fit,  
 while layers with worse resolution (larger $\sigma$) have a smaller impact.
-
+<div align="center">
+  <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/dcgeo_residual.pdf" width="50%"/>
+</div>
 In practice, an initial resolution value (e.g., $\sigma = 0.2\ \mathrm{mm}$) is assumed for all layers.  
-After performing the track fit, the resolution can be evaluated from the residual distribution.
-
-The residual is defined as the difference between the fitted track position and the measured hit position. 
+After performing the track fit, the resolution can be evaluated from the residual(difference between the fitted track position and the measured hit position) distribution.
 
 ## Ofs
