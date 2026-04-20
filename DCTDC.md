@@ -34,7 +34,7 @@ This normalizes the rise time to 0 in nanoseconds.
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_TDC.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BLC1a_Hit_DriftTime.png" width="45%"/>
 
-$$$$
+
 
 One of the fitting functions often used to find the edges of the *T0* is a step function.
 Of course, the rise time is distorted by the time resolution, not the exact step.
