@@ -25,31 +25,33 @@ Convention:
 
 The rotation is defined following the standard right-handed coordinate system, viewed along the +z direction.
 
-## For Wire position determination
+## Definition of wire position
 The wire position is calculated using the following relation:
 
-\[
-x = (wire - W0) \times \frac{dw}{dx} + \mathrm{offset}
-\]
+$$
+x = (\mathrm{wire - W0}) \times \frac{dX}{dW} + \mathrm{offset}
+$$
 
 where:
 - **wire** : wire index  
 - **W0** : central wire index  
-- **dw/dx** : wire pitch (±t)  
-- **offset** : global position offset
+- **dX/dW** : wire pitch (±t)  
+- **offset** : local position offset
 
-## dw/dx
+The parameters in this expression are defined as follows:
+
+## dX/dW
 <div align="center">
   <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/dcgeo_dwdx.png" width="50%"/>
 </div>
 
-The parameter **dw/dx** defines the sense wire pitch and its direction along the x-axis.
+The parameter **dX/dW** defines the sense wire pitch and its direction along the x-axis.
 
 As shown in the figure, adjacent wires are equally spaced with a pitch of *t* mm.  
-Accordingly, **dw/dx = +t** or **dw/dx = −t**, depending on the wire ordering direction.
+Accordingly, **dX/dW = +t** or **dw/dx = −t**, depending on the wire ordering direction.
 
-- **dw/dx = +t** : the wire number increases with increasing x  
-- **dw/dx = −t** : the wire number decreases with increasing x  
+- **dX/dW = +t** : the wire number increases with increasing x  
+- **dX/dW = −t** : the wire number decreases with increasing x  
 
 In the figure, the red indices (0 → 7) correspond to **dw/dx = +t**,  
 while the blue indices (7 → 0) correspond to **dw/dx = −t**.
@@ -60,13 +62,24 @@ The x-axis is defined in the positive direction as indicated.
 > When determining the sign of **dw/dx**, the detector orientation should be considered in its **unrotated (TA = 0)** configuration.  
 > If the drift chamber is tilted (e.g., TA = +45°), it should be conceptually rotated back (−45°) to align with the reference coordinate system before checking the wire ordering direction.
 
-## w0
+## W0
 <div align="center">
   <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/dcgeo_w0.png" width="50%"/>
 </div>
 <div align="center">
   <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/dcgeo_pp.png" width="50%"/>
 </div>
+
+In a drift chamber, wires in adjacent layers are not aligned at the same x positions. Instead, they are arranged in a **staggered (offset) configuration**, where each layer is shifted relative to the others, typically by half a wire pitch. The parameter **W0** defines the central wire index of each plane and serves as a reference point for this staggered geometry.  
+
+This staggered configuration can be identified from the hit pattern between paired planes. As shown in the figure, when a hit is observed at wire 15 in plane 0, the corresponding hits in plane 1 appear around wires 15 and 16. This indicates that plane 1 is shifted relative to plane 0 by approximately half a wire pitch.
+Accordingly, the central wire positions are defined as:
+- plane 0 : **W0 = 15.5**
+- plane 1 : **W0 = 16.0**
+
+This choice reflects that plane 0 is located slightly in the +x direction with respect to plane 1. 
+
+The diagonal structure observed in the pair-plane hit correlation reflects this geometric relationship and provides a practical way to verify the relative alignment between wire planes.
 
 ## Res
 
