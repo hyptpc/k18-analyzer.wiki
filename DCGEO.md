@@ -25,10 +25,24 @@ Convention:
 
 The rotation is defined following the standard right-handed coordinate system, viewed along the +z direction.
 
+## For Wire position determination
+The wire position is calculated using the following relation:
+
+\[
+x = (wire - W0) \times \frac{dw}{dx} + \mathrm{offset}
+\]
+
+where:
+- **wire** : wire index  
+- **W0** : central wire index  
+- **dw/dx** : wire pitch (±t)  
+- **offset** : global position offset
+
 ## dw/dx
 <div align="center">
   <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/dcgeo_dwdx.png" width="50%"/>
 </div>
+
 The parameter **dw/dx** defines the sense wire pitch and its direction along the x-axis.
 
 As shown in the figure, adjacent wires are equally spaced with a pitch of *t* mm.  
