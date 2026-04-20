@@ -15,7 +15,7 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
   * [[DCTDC]]
   * [[DCDRFT]]
   * [[DCGEO]]
-  * [[BcOutTracking]]
+  * [[BcInOutTracking]]
 * [[TPC]]
   * [[Position Definition]]
   * [[Cobo Clocktime Phaseshift Correction]]
