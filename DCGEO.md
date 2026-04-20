@@ -82,5 +82,20 @@ This choice reflects that plane 0 is located slightly in the +x direction with r
 The diagonal structure observed in the pair-plane hit correlation reflects this geometric relationship and provides a practical way to verify the relative alignment between wire planes.
 
 ## Res
+The detector resolution is used as a weight in the track fitting procedure.
+
+In general, each measurement has an uncertainty $\sigma$, and the optimal weighting in a least-squares fit is given by:
+
+$$
+w = \frac{1}{\sigma^2}.
+$$
+
+This means that layers with better resolution (smaller $\sigma$) contribute more strongly to the fit,  
+while layers with worse resolution (larger $\sigma$) have a smaller impact.
+
+In practice, an initial resolution value (e.g., $\sigma = 0.2\ \mathrm{mm}$) is assumed for all layers.  
+After performing the track fit, the resolution can be evaluated from the residual distribution.
+
+The residual is defined as the difference between the fitted track position and the measured hit position. 
 
 ## Ofs
