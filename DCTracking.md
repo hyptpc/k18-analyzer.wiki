@@ -23,7 +23,6 @@ Example of *TDC* and *TOT*.
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BPC2_TDC.png" width="45%"/>
 <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/run00456_DCTracking_for_wiki_BPC2_TOT.png" width="45%"/>
 
-$$$$
 
 In the example above, BPC1 is noisy; the *TOT* distribution shows that there are many small *TOT* hits (noise).
 To remove this, *TDC* and *TOT* cuts are provided in the analysis.
