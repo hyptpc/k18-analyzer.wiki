@@ -1,3 +1,5 @@
+Planes are numbered from upstream (smaller indices) to downstream (larger indices).
+
 ## XYZ
 <div align="center">
   <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/dcgeo_localz.png" width="50%"/>
