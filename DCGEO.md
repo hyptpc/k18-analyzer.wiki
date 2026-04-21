@@ -29,14 +29,14 @@ The rotation is defined following the standard right-handed coordinate system, v
 The wire position is calculated using the following relation:
 
 $$
-x = (\mathrm{wire - W0}) \times \frac{dX}{dW} + \mathrm{offset}
+x = (\mathrm{wire - W0}) \times \frac{dX}{dW} + \mathrm{Offset}
 $$
 
 where:
 - **wire** : wire index  
 - **W0** : central wire index  
 - **dX/dW** : wire pitch (±t)  
-- **offset** : local position offset
+- **Offset** : local position offset
 
 The parameters in this expression are defined as follows:
 
@@ -53,8 +53,8 @@ Accordingly, **dX/dW = +t** or **dw/dx = −t**, depending on the wire ordering 
 - **dX/dW = +t** : the wire number increases with increasing x  
 - **dX/dW = −t** : the wire number decreases with increasing x  
 
-In the figure, the red indices (0 → 7) correspond to **dw/dx = +t**,  
-while the blue indices (7 → 0) correspond to **dw/dx = −t**.
+In the figure, the red indices (0 → 7) correspond to **dX/dW = +t**,  
+while the blue indices (7 → 0) correspond to **dX/dW = −t**.
 
 The x-axis is defined in the positive direction as indicated.
 
@@ -81,7 +81,7 @@ This choice reflects that plane 0 is located slightly in the +x direction with r
 
 The diagonal structure observed in the pair-plane hit correlation reflects this geometric relationship and provides a practical way to verify the relative alignment between wire planes.
 
-## Res
+## Resolution (Res)
 The detector resolution is used as a weight in the track fitting procedure.
 
 In general, each measurement has an uncertainty $\sigma$, and the optimal weighting in a least-squares fit is given by:
@@ -99,4 +99,26 @@ while layers with worse resolution (larger $\sigma$) have a smaller impact.
 In practice, an initial resolution value (e.g., $\sigma = 0.2\ \mathrm{mm}$) is assumed for all layers.  
 After performing the track fit, the resolution can be evaluated from the residual(difference between the fitted track position and the measured hit position) distribution.
 
-## Ofs
+## Offset (Ofs)
+The parameter **Ofs** represents a small positional correction applied to the wire coordinate.
+
+In practice, small misalignments can exist due to detector positioning, construction tolerances, or calibration uncertainties.  
+These effects result in a systematic shift in the residual distribution.
+
+To correct for this, the offset is determined using the mean value of the residual distribution.  
+If the residual distribution is centered at a non-zero value, it indicates that the assumed wire position is shifted from its true position.
+
+Therefore, the offset is adjusted such that the residual mean becomes zero:
+
+$$
+\mathrm{Ofs} \rightarrow \mathrm{Ofs} - \langle \mathrm{residual} \rangle
+$$
+
+This correction is typically applied iteratively:
+1. perform track fitting  
+2. obtain residual distributions for each layer  
+3. extract the mean value of the residual  
+4. update the offset using the mean shift  
+5. repeat until the residual distribution is centered at zero  
+
+This procedure ensures that the wire positions are properly aligned with respect to the track model and minimizes systematic biases in the reconstruction.
