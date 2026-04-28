@@ -67,11 +67,33 @@ $$
 y = (ct - p0) × v_\mathrm{drift}.
 $$
 
-To get y, first signal peak's timebucket timing is selected and it is tTpc. tTpc is converted to ct (corrected time). It's definition is 
-
+To obtain the y position in the TPC, the timing of the signal peak is first identified from the waveform, and the corresponding time bucket is defined as tTpc. 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_tTpc.png" width="40%"/>
 </div>
+This time bucket is then converted into the corrected time (ct) using the relation:
+
+$$
+ct = (tTpc - p0) × p1
+$$
+
+where these parameters are defined in the _**TPCPRM**_ configuration under the TPC TDC section.
+
+Each time bucket corresponds to 80 ns, determined by the 12.5 MHz TPC sampling clock, and therefore p1 is set to 80. The offset parameter p0 defines the approximate center of the time distribution and is set to 84.0 based on the E42 configuration. Since a more precise calibration is applied at a later stage, this value is used as an initial offset.
+
+
+```
+########################################
+# TPC TDC : ct = (t-p0)*p1             #
+########################################
+0       0       1       84.00   80
+0       1       1       84.00   80
+0       2       1       84.00   80
+0       3       1       84.00   80
+0       4       1       84.00   80
+0       5       1       84.00   80
+```
+
 The offset p0 is chosen such that the center of the peak distribution is aligned to zero. 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_time_cor.png" width="70%"/>
