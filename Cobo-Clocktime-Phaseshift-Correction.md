@@ -14,7 +14,16 @@ The clock phase parameters are determined:
 Since the timing is shared within a CoBo, a single set of parameters is applied to all channels belonging to that CoBo.
 
 To extract the timing reference for each CoBo, we use the MHTDC from the first AsAd unit of each CoBo:
-- AsAd 1, 5, 9, 13, 17, 21, 25, 29
+| CoBo ID | AsAd Units        | Selected AsAd |
+|--------|------------------|---------------|
+| CoBo 0 | 0, 1, 2, 3        | 0             |
+| CoBo 1 | 4, 5, 6, 7        | 4             |
+| CoBo 2 | 8, 9, 10, 11      | 8             |
+| CoBo 3 | 12, 13, 14, 15    | 12            |
+| CoBo 4 | 16, 17, 18, 19    | 16            |
+| CoBo 5 | 20, 21, 22, 23    | 20            |
+| CoBo 6 | 24, 25, 26, 27    | 24            |
+| CoBo 7 | 28, 29, 30       | 28            |
 
 
 ## Correction Method ##
