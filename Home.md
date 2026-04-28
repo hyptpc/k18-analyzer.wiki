@@ -19,6 +19,6 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
   * [[Position Definition]]
   * [[Baseline Correction]]
   * [[Drift Velocity]]
-  * [[Cobo Clocktime Phaseshift Correction]]
+  * [[CoBo Clocktime Phaseshift Correction]]
   * [[TPCHit]]
   * [[DstTPCHelixTracking]]
