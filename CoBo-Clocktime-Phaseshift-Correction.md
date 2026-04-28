@@ -64,12 +64,13 @@ To evaluate the clock-related distortion, the corrected time is compared with th
 For a preliminary estimation, the TPC hit position in the y direction is calculated using a simplified relation:
 
 $$
-y = (ct - p0) × v_\mathrm{drift}
+y = (ct - p0) × v_\mathrm{drift}.
 $$
 
-where ct is taken from the peak position of the waveform. 
+To get y, first signal peak's timebucket timing is selected and it is tTpc. tTpc is converted to ct (corrected time). It's definition is 
+
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_ct.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_tTpc.png" width="40%"/>
 </div>
 The offset p0 is chosen such that the center of the peak distribution is aligned to zero. 
 <div align="center">
