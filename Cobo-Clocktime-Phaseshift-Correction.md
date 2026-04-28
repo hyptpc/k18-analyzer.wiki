@@ -40,7 +40,6 @@ This flat distribution reflects the random phase between the sampling clock and 
 </div>
 
 Next, the TDC values are converted into time using the _**HDPRM**_ parameters, where the center of the flat distribution is aligned to zero.
-The TPC sampling clock operates at 12.5 MHz, corresponding to a time bin width of 80 ns. Therefore, the converted time values are effectively discretized within this time scale.
 
 ```
 #COBO
@@ -54,6 +53,11 @@ The TPC sampling clock operates at 12.5 MHz, corresponding to a time bin width o
 11           0       6       1       0       1.575e+06       -9.765625e-04
 11           0       7       1       0       1.575e+06       -9.765625e-04
 ```
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_clk_time.png" width="50%"/>
+</div>
+The TPC sampling clock operates at 12.5 MHz, corresponding to a time bin width of 80 ns. Therefore, the converted time values are effectively discretized within this time scale.
+
 
 To evaluate the clock-related distortion, the corrected time is compared with the residual in the y direction. The y residual is defined as the difference between the reconstructed TPC hit position and the reference track position obtained from BLC2 local tracking.
 
