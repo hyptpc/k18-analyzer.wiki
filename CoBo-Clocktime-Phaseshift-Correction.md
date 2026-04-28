@@ -98,7 +98,7 @@ $$
 y = (\mathrm{ct} - p_0) \times p_1
 $$
 
-where $p_0$ is the offset used to align the center of the peak distribution to zero, and $p_1$ corresponds to the HypTPC drift velocity, $v_{\mathrm{drift}} = 0.055\ \mathrm{mm/\mu s}$. These parameters are defined in the _**TPCPRM**_ configuration under the TPC y section.
+where $p_0$ is the offset used to align the center of the peak distribution to zero, and $p_1$ corresponds to the HypTPC drift velocity, $v_{\mathrm{drift}} = 0.055\ \mathrm{mm/ns}$. These parameters are defined in the _**TPCPRM**_ configuration under the TPC y section.
 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_ct_p0.png" width="50%"/>
@@ -136,7 +136,7 @@ $$
 - $p_1$: phase offset
 - $p_2$: time scale of the transition
 
-The function \mathrm{Freq}(x) is defined as the cumulative distribution function (CDF) of the standard normal distribution:
+The function $\mathrm{Freq}(x)$ is defined as the cumulative distribution function (CDF) of the standard normal distribution:
 
 $$
 \mathrm{Freq}(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{x} e^{-t^2/2} dt
