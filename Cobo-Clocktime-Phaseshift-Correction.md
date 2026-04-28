@@ -102,6 +102,17 @@ The corrected clock time is defined as:
 $$
 T_{\mathrm{clock}}^{\mathrm{corrected}} = T_{\mathrm{clock}} - p_0 \cdot \mathrm{Freq}\left(\frac{T_{\mathrm{clock}} - p_1}{p_2}\right)
 $$
+- $p_0$: amplitude of the clock phase shift
+- $p_1$: phase offset
+- $p_2$: time scale of the transition
+
+The function \mathrm{Freq}(x) is defined as the cumulative distribution function (CDF) of the standard normal distribution:
+
+$$
+\mathrm{Freq}(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{x} e^{-t^2/2} dt
+$$
+
+This provides a smooth transition that effectively models the step-like timing distortion observed in the data.
 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_after.png" width="80%"/>
