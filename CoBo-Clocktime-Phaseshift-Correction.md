@@ -96,6 +96,7 @@ Each time bucket corresponds to 80 ns, determined by the 12.5 MHz TPC sampling c
 0       3       1       84.00   80
 0       4       1       84.00   80
 0       5       1       84.00   80
+...
 ```
 
 Next the y position is then calculated using the following relation:
