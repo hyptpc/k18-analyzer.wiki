@@ -5,6 +5,12 @@ These phase variations introduce systematic distortions in the recorded timing, 
 
 This effect manifests as a step-like structure in the residual versus clock time distribution. If left uncorrected, it introduces systematic bias and degrades the calibration accuracy.
 
+### ⚠️ Note on Calibration Data Selection
+
+For the calibration of the clock phase parameters, **beam-through data** are strongly recommended.
+
+Since the calibration relies on the correlation between the TPC y position and the external tracking result (e.g., BLC2), it is important to use data where the tracks are not affected by reaction processes. In beam-through conditions, the y distribution is naturally concentrated around the center, providing a clean and stable reference for determining the clock-related offsets.
+
 ## CoBo-wise Parameter Setting ##
 
 The clock phase parameters are determined:
