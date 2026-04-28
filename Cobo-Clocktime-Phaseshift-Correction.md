@@ -18,14 +18,19 @@ To extract the timing reference for each CoBo, we use the MHTDC from the first A
 
 
 ## Correction Method ##
-First get CoBo TDC data, normally it distributed as flat.
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_rawsignal.png" width="80%"/>
+</div>
+As observed on the oscilloscope, the CoBo clock signal appears as a periodic LVDS waveform at the AsAd level. When this signal is recorded as TDC, the sampled timing values are distributed uniformly over one clock period, resulting in a flat distribution.
 
-Oscilloscope picture
+This flat distribution reflects the random phase between the sampling clock and the trigger across events.
+
+
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_rawtdc.png" width="30%"/>
 </div>
 
-The TDC values are converted into time using the HDPRM parameters, where the center of the flat distribution is aligned to zero.
+Next, the TDC values are converted into time using the _**HDPRM**_ parameters, where the center of the flat distribution is aligned to zero.
 The TPC sampling clock operates at 12.5 MHz, corresponding to a time bin width of 80 ns. Therefore, the converted time values are effectively discretized within this time scale.
 
 ```
