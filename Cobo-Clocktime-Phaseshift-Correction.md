@@ -55,6 +55,26 @@ The TPC sampling clock operates at 12.5 MHz, corresponding to a time bin width o
 11           0       7       1       0       1.575e+06       -9.765625e-04
 ```
 
+To evaluate the clock-related distortion, the corrected time is compared with the residual in the y direction. The y residual is defined as the difference between the reconstructed TPC hit position and the reference track position obtained from BLC2 local tracking.
+
+For a preliminary estimation, the TPC hit position in the y direction is calculated using a simplified relation:
+
+$$
+y = (ct - p0) × v_\mathrm{drift}
+$$
+
+where the time bucket (ct) is taken from the peak position of the waveform. The offset p0 is chosen such that the center of the peak distribution is aligned to zero. A constant drift velocity of v_drift = 0.055 mm/ns (equivalently 55 mm/μs) is assumed for this rough calculation.
+
+Using this estimated y position, the residual is defined with respect to the y position obtained from BLC2 tracking. This procedure provides a first-order estimation of the residual, which is sufficient for evaluating clock-related distortions before applying a more precise calibration.
+
+
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_before.png" width="80%"/>
+</div>
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_after.png" width="80%"/>
+</div>
 
 To remove this distortion, the clock phase shift is modeled as a smooth function of the clock time and subtracted from the raw clock value.
 
@@ -64,10 +84,3 @@ The corrected clock time is defined as:
 $$
 T_{\mathrm{clock}}^{\mathrm{corrected}} = T_{\mathrm{clock}} - p_0 \cdot \mathrm{Freq}\left(\frac{T_{\mathrm{clock}} - p_1}{p_2}\right)
 $$
-
-<div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_before.png" width="80%"/>
-</div>
-<div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_after.png" width="80%"/>
-</div>
