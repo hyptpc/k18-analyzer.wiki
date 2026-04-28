@@ -77,7 +77,7 @@ $$
 
 where these parameters are defined in the _**TPCPRM**_ configuration under the TPC TDC section.
 
-Each time bucket corresponds to 80 ns, determined by the 12.5 MHz TPC sampling clock, and therefore p1 is set to 80. The offset parameter p0 defines the approximate center of the time distribution and is set to 84.0 based on the E42 configuration. Since a more precise calibration is applied at a later stage, this value is used as an initial offset.
+Each time bucket corresponds to 80 ns, determined by the 12.5 MHz TPC sampling clock, and therefore $p_1$ is set to 80. The offset parameter $p_0$ defines the approximate center of the time distribution and is set to 84.00 based on the E42 configuration. Since a more precise calibration is applied at a later stage, this value is used as an initial offset.
 
 
 ```
