@@ -5,14 +5,45 @@ These phase variations introduce systematic distortions in the recorded timing, 
 
 This effect manifests as a step-like structure in the residual versus clock time distribution. If left uncorrected, it introduces systematic bias and degrades the calibration accuracy.
 
-## Correction Method ##
+## CoBo-wise Parameter Setting ##
 
+The clock phase parameters are determined:
+- only at the time of TPC initialization
+- independently for each CoBo module
+
+Since the timing is shared within a CoBo, a single set of parameters is applied to all channels belonging to that CoBo.
+
+To extract the timing reference for each CoBo, we use the MHTDC from the first AsAd unit of each CoBo:
+- AsAd 1, 5, 9, 13, 17, 21, 25, 29
+
+
+## Correction Method ##
 First get CoBo TDC data, normally it distributed as flat.
 
 Oscilloscope picture
-Raw TDC dist
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_rawtdc.png" width="30%"/>
+</div>
+
+The TDC values are converted into time using the HDPRM parameters, where the center of the flat distribution is aligned to zero.
+The TPC sampling clock operates at 12.5 MHz, corresponding to a time bin width of 80 ns. Therefore, the converted time values are effectively discretized within this time scale.
+
+```
+#COBO
+#detector ID     CoBo ID                   center offset   HUL TDC → time conversion parameter
+11           0       0       1       0       1.575e+06       -9.765625e-04
+11           0       1       1       0       1.575e+06       -9.765625e-04
+11           0       2       1       0       1.575e+06       -9.765625e-04
+11           0       3       1       0       1.575e+06       -9.765625e-04
+11           0       4       1       0       1.575e+06       -9.765625e-04
+11           0       5       1       0       1.575e+06       -9.765625e-04
+11           0       6       1       0       1.575e+06       -9.765625e-04
+11           0       7       1       0       1.575e+06       -9.765625e-04
+```
+
 
 To remove this distortion, the clock phase shift is modeled as a smooth function of the clock time and subtracted from the raw clock value.
+
 
 The corrected clock time is defined as:
 
