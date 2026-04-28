@@ -95,15 +95,14 @@ Using this estimated y position, the residual is defined with respect to the y p
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_before.png" width="80%"/>
 </div>
-<div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_after.png" width="80%"/>
-</div>
-
 To remove this distortion, the clock phase shift is modeled as a smooth function of the clock time and subtracted from the raw clock value.
-
 
 The corrected clock time is defined as:
 
 $$
 T_{\mathrm{clock}}^{\mathrm{corrected}} = T_{\mathrm{clock}} - p_0 \cdot \mathrm{Freq}\left(\frac{T_{\mathrm{clock}} - p_1}{p_2}\right)
 $$
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_after.png" width="80%"/>
+</div>
