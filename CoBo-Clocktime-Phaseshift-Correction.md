@@ -147,3 +147,21 @@ This provides a smooth transition that effectively models the step-like timing d
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_after.png" width="80%"/>
 </div>
+
+The clock-time correction parameters are defined in the _**TPCPRM**_ under the Coboparameter section.
+
+```
+########################################
+# Coboparameter                        #
+# no parameter corresponds to be 50.   #
+########################################
+#Cobo   dummy   ATY     p0      p1     p2
+0       0       3       -61.30434985    11.62762980     0.01000000
+1       0       3       -78.33907167    19.87646428     0.01000000
+2       0       3       -80.14838223    19.87360570     0.01000000
+3       0       3       -77.11139682    30.02849794     0.01000000
+4       0       3       -79.34908618    9.37314440      0.01000000
+5       0       3       -79.74882866    19.12490456     0.01000000
+6       0       3       -79.85994530    18.37749322     0.01000000
+7       0       3       -80.45233945    19.12555191     0.01000000
+```
