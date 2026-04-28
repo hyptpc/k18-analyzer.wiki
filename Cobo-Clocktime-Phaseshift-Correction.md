@@ -73,7 +73,20 @@ The offset p0 is chosen such that the center of the peak distribution is aligned
 </div>
 
 
-The drift velocity of HypTPC is set to v_drift = 0.055 mm/μs.
+The drift velocity of HypTPC is set to v_drift = 0.055 mm/μs. These parameters are set in the _**TPCPRM**_ (TPC y section).
+```
+########################################
+# TPC Y : y = (ct-p0)*p1               #
+########################################
+0       0       2       -1236.363636    0.055000
+0       1       2       -1236.363636    0.055000
+0       2       2       -1236.363636    0.055000
+0       3       2       -1236.363636    0.055000
+0       4       2       -1236.363636    0.055000
+0       5       2       -1236.363636    0.055000
+0       6       2       -1236.363636    0.055000
+...
+```
 
 Using this estimated y position, the residual is defined with respect to the y position obtained from BLC2 tracking. This procedure provides a first-order estimation of the residual, which is sufficient for evaluating clock-related distortions before applying a more precise calibration.
 
