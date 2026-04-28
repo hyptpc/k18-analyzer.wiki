@@ -26,7 +26,8 @@ To extract the timing reference for each CoBo, we use the MHTDC from the first A
 | CoBo 7 | 28, 29, 30       | 28            |
 
 
-## Correction Method ##
+## Process ##
+### CoBo Clock Time
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_rawsignal.png" width="80%"/>
 </div>
@@ -59,13 +60,10 @@ Next, the TDC values are converted into time using the _**HDPRM**_ parameters, w
 The TPC sampling clock operates at 12.5 MHz, corresponding to a time bin width of 80 ns. Therefore, the converted time values are effectively discretized within this time scale.
 
 
+## TPC Y
+
 To evaluate the clock-related distortion, the corrected time is compared with the residual in the y direction. The y residual is defined as the difference between the reconstructed TPC hit position and the reference track position obtained from BLC2 local tracking.
 
-For a preliminary estimation, the TPC hit position in the y direction is calculated using a simplified relation:
-
-$$
-y = (ct - p0) × v_\mathrm{drift}.
-$$
 
 To obtain the y position in the TPC, the timing of the signal peak is first identified from the waveform, and the corresponding time bucket is defined as tTpc. 
 <div align="center">
@@ -74,7 +72,7 @@ To obtain the y position in the TPC, the timing of the signal peak is first iden
 This time bucket is then converted into the corrected time (ct) using the relation:
 
 $$
-ct = (tTpc - p0) × p1
+\mathrm{ct} = (\mathrm{tTpc} - p_0) × p_1
 $$
 
 where these parameters are defined in the _**TPCPRM**_ configuration under the TPC TDC section.
@@ -117,7 +115,7 @@ The drift velocity of HypTPC is set to v_drift = 0.055 mm/μs. These parameters 
 
 Using this estimated y position, the residual is defined with respect to the y position obtained from BLC2 tracking. This procedure provides a first-order estimation of the residual, which is sufficient for evaluating clock-related distortions before applying a more precise calibration.
 
-
+### Correction
 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_before.png" width="80%"/>
