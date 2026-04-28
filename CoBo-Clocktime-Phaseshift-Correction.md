@@ -95,7 +95,7 @@ Each time bucket corresponds to 80 ns, determined by the 12.5 MHz TPC sampling c
 Next the y position is then calculated using the following relation:
 
 $$
-y = (ct - p_0) \times p_1
+y = (\mathrm{ct} - p_0) \times p_1
 $$
 
 where $p_0$ is the offset used to align the center of the peak distribution to zero, and $p_1$ corresponds to the HypTPC drift velocity, $v_{\mathrm{drift}} = 0.055\ \mathrm{mm/\mu s}$. These parameters are defined in the _**TPCPRM**_ configuration under the TPC y section.
