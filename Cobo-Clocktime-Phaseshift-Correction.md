@@ -7,6 +7,11 @@ This effect manifests as a step-like structure in the residual versus clock time
 
 ## Correction Method ##
 
+First get CoBo TDC data, normally it distributed as flat.
+
+Oscilloscope picture
+Raw TDC dist
+
 To remove this distortion, the clock phase shift is modeled as a smooth function of the clock time and subtracted from the raw clock value.
 
 The corrected clock time is defined as:
