@@ -36,7 +36,7 @@ This flat distribution reflects the random phase between the sampling clock and 
 
 
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_rawtdc.png" width="30%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_rawtdc.png" width="50%"/>
 </div>
 
 Next, the TDC values are converted into time using the _**HDPRM**_ parameters, where the center of the flat distribution is aligned to zero.
@@ -64,9 +64,16 @@ y = (ct - p0) × v_\mathrm{drift}
 $$
 
 where ct is taken from the peak position of the waveform. 
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_ct.png" width="40%"/>
+</div>
+The offset p0 is chosen such that the center of the peak distribution is aligned to zero. 
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_time_cor.png" width="70%"/>
+</div>
 
 
-The offset p0 is chosen such that the center of the peak distribution is aligned to zero. The drift velocity of HypTPC is set to v_drift = 0.055 mm/μs.
+The drift velocity of HypTPC is set to v_drift = 0.055 mm/μs.
 
 Using this estimated y position, the residual is defined with respect to the y position obtained from BLC2 tracking. This procedure provides a first-order estimation of the residual, which is sufficient for evaluating clock-related distortions before applying a more precise calibration.
 
