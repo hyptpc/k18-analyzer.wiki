@@ -98,7 +98,7 @@ $$
 y = (ct - p_0) \times p_1
 $$
 
-where $p_0$ is the offset used to align the center of the peak distribution to zero, and $p_1$ corresponds to the HypTPC drift velocity, $v_{\mathrm{drift}} = 0.055 \,\mathrm{mm/\mu s}$. These parameters are defined in the _**TPCPRM**_ configuration under the TPC y section.
+where $p_0$ is the offset used to align the center of the peak distribution to zero, and $p_1$ corresponds to the HypTPC drift velocity, $v_{\mathrm{drift}} = 0.055\ \mathrm{mm/\mu s}$. These parameters are defined in the _**TPCPRM**_ configuration under the TPC y section.
 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_ct_p0.png" width="50%"/>
