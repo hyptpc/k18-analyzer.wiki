@@ -63,7 +63,10 @@ $$
 y = (ct - p0) × v_\mathrm{drift}
 $$
 
-where the time bucket (ct) is taken from the peak position of the waveform. The offset p0 is chosen such that the center of the peak distribution is aligned to zero. A constant drift velocity of v_drift = 0.055 mm/ns (equivalently 55 mm/μs) is assumed for this rough calculation.
+where ct is taken from the peak position of the waveform. 
+
+
+The offset p0 is chosen such that the center of the peak distribution is aligned to zero. The drift velocity of HypTPC is set to v_drift = 0.055 mm/μs.
 
 Using this estimated y position, the residual is defined with respect to the y position obtained from BLC2 tracking. This procedure provides a first-order estimation of the residual, which is sufficient for evaluating clock-related distortions before applying a more precise calibration.
 
