@@ -44,7 +44,7 @@ TPCEventAnalyzer::TPCCorHit()
 ```
 This step performs waveform quality checks after baseline fitting, similar to the checks applied to the raw waveform.
 
-Since the waveform has already been baseline-corrected, the fitting quality can be evaluated by inspecting the baseline fitting parameters and the resulting waveform properties. If the baseline fitting fails or becomes unstable, quantities such as the maximum ADC, mean ADC, and RMS can change significantly.
+Since the waveform has already been baseline-corrected, the fitting quality can be evaluated by inspecting the baseline fitting parameters ([[Baseline Correction#Fitting function]]) and the resulting waveform properties. If the baseline fitting fails or becomes unstable, quantities such as the maximum ADC, mean ADC, and RMS can change significantly.
 
 Therefore, these variables are checked to confirm that the baseline correction was applied properly and to identify events or runs with abnormal fitting behavior.
 <div align="center">
