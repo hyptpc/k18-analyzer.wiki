@@ -32,6 +32,7 @@ By inspecting these variables, one can check whether features such as gate noise
 ### Baseline Correction
 ```
 TPCRawData::DecodeTPCHits()
+└── TPCRawData::CorrectBaselineTPC()
 ```
 
 The TPC hits are decoded from the raw waveform.
@@ -56,8 +57,10 @@ Therefore, these variables are checked to confirm that the baseline correction w
 ### Decode TPC Hits
 ```
 TPCAnalyzer::DecodeTPCHits
+├── TPCHit::DoFit()
+└── TPCHit::Calculate()
 ```
-If the number of pads (`npadTpc`) exceeds the user-defined threshold `MaxMultiHitTPC`, the event processing is terminated at this stage.
+If the number of pads (`npadTpc`) exceeds the user-defined threshold `MaxMultiHitTPC`, the event processing is terminated at this stage. 
 
 ***
 
