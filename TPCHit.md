@@ -14,7 +14,7 @@ The resulting clock time is stored in `clkTpc`, and the corresponding CoBo ID is
 
 These values are later used to build the residual-y versus CoBo clock-time distribution and to determine the clock phase correction parameters for each CoBo.
 
-## Decode TPC Hits
+## Decode TPC Data
 ### Raw Waveform Quality Check
 ```
 TPCEventAnalyzer::TPCRawHit()
