@@ -62,7 +62,12 @@ The baseline histogram is used to fit all pad waveforms in the same event. Only 
 Typically the fitting parameters show the following distributions: p0 follows a Gaussian distribution centered around 500, p1 follows a Gaussian distribution centered around 1, and p2 shows a discrete distribution, mainly taking values around −1, 0, and 1.
 
 ## Peak Searching
-After baseline correction, peaks are searched on the corrected waveform.
+Before performing the peak search, a quality cut is applied based on the RMS of the waveform after baseline correction.
+
+If the RMS calculated over the full time bucket range is smaller than the user-defined threshold `MinRmsTPC`, the waveform is discarded. Such waveforms are typically considered to originate from dead or inactive channels.
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_cor_rms.png" width="50%"/>
+</div>
 
 ### Peak candidate search
 
