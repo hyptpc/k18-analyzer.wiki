@@ -66,7 +66,7 @@ Next, the TDC values are converted into time using the _**HDPRM**_ parameters, w
 The TPC sampling clock operates at 12.5 MHz, corresponding to a time bin width of 80 ns. Therefore, the converted time values are effectively discretized within this time scale.
 
 
-## TPC Y
+### TPC Y
 
 To evaluate the clock-related distortion, the corrected time is compared with the residual in the y direction. The y residual is defined as the difference between the reconstructed TPC hit position and the reference track position obtained from BLC2 local tracking.
 
