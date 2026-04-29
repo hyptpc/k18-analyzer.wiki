@@ -57,6 +57,5 @@ $ ./runmanager/run.py runlist/foobar.yml # First, create a root file.
 $ ./macro/dctracking-tdc.py runlist/foobar.yml -u
 ```
 
-$$$$
 
 Next is [[DCDRFT]].
