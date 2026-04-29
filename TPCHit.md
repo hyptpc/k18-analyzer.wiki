@@ -1,5 +1,5 @@
 
-### 1. Decode raw hits of CoBo clock data
+## Decode raw hits of CoBo clock data
 
 This step stores the basic information required for the CoBo clock-time correction.
 
@@ -11,8 +11,9 @@ The resulting clock time is stored in `clkTpc`, and the corresponding CoBo ID is
 
 These values are later used to build the residual-y versus CoBo clock-time distribution and to determine the clock phase correction parameters for each CoBo.
 
-2. DecodeTpCHits
+## DecodeTpCHits
 
+### Baseline Correction
 
 ***
 
