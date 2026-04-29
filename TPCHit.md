@@ -46,6 +46,8 @@ This step performs waveform quality checks after baseline fitting, similar to th
 
 Since the waveform has already been baseline-corrected, the fitting quality can be evaluated by inspecting the baseline fitting parameters ([[Baseline Correction#Fitting function]]) and the resulting waveform properties. If the baseline fitting fails or becomes unstable, quantities such as the maximum ADC, mean ADC, and RMS can change significantly.
 
+In this step, only pads for which the baseline correction has been successfully applied are considered, excluding those used for the baseline estimation itself. The number of such pads is stored in `npadTpc`.
+
 Therefore, these variables are checked to confirm that the baseline correction was applied properly and to identify events or runs with abnormal fitting behavior.
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_cor_hist.png" width="80%"/>
