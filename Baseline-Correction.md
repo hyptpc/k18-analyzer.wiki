@@ -27,7 +27,7 @@ Among the selected waveforms :
 * Compute maxADC - meanADC for each waveform
 * Select the waveform with the smallest value
 
-This waveform has minimal signal contamination. It is taken as the baseline waveform for the event.
+This waveform has **minimal signal contamination**. It is taken as the baseline waveform for the event.
 A histogram is built from this waveform. This histogram becomes the baseline template.
 
 ## Fitting function
@@ -44,7 +44,7 @@ where:
 
 The baseline fitting region is the gate close part of the waveform.
 This region shows the noise shape most clearly, which improves the fitting quality and stability.
-It corresponds to time bucket 150–170.(_**TimeBucketTPC**_)
+It corresponds to time bucket 150–170.(`TimeBucketTPC`)
 
 The baseline histogram is used to fit all pad waveforms in the same event. Only fitting parameters are adjusted for each pad.
 
