@@ -5,7 +5,7 @@ This step stores the basic information required for the CoBo clock-time correcti
 
 For each CoBo, only the first clock hit is selected from the decoded hits. Here, the first hit is defined as the hit with the minimum timing value among the clock hits in the same CoBo.
 
-The selected hit is then processed following the [[CoBo Clocktime Phaseshift Correction]] procedure's process - CoBo Clock Time.
+The selected hit is then processed following the procedure described in [[CoBo Clocktime Phaseshift Correction#CoBo Clock Time]].
 
 The resulting clock time is stored in `clkTpc`, and the corresponding CoBo ID is stored in `cobo_id`.
 
