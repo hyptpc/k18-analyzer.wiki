@@ -36,7 +36,7 @@ TPCRawData::DecodeTPCHits()
 
 The TPC hits are decoded from the raw waveform.
 
-In this step, it is first determined whether baseline correction should be applied. If disabled, the original waveform without baseline correction is directly deep-copied for further processing. If enabled, the waveform is corrected accordingly to remove pedestal offsets. The detailed procedure for the baseline correction is described in [[Baseline Correction]].
+In this step, it is first determined whether baseline correction should be applied. If disabled, the original waveform without baseline correction is directly deep-copied for further processing. If enabled, the waveform is corrected accordingly to remove pedestal offsets. The detailed procedure for the baseline correction is described in [[Baseline Correction]]. The pad used for the baseline estimation is stored in `blayerTpc` and `browTpc`, and the RMS of the baseline is stored in `brmsTpc`.
 
 ### Corrected Waveform Quality Check
 ```
@@ -57,15 +57,6 @@ npadTpc :
 
 nhTpc : 
 
-browTpc
-
-blayerTpc
-
-brmsTpc
-
-tirg_pat
-
-trig_flag
 
 layerTpc
 
