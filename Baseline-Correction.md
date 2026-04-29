@@ -2,7 +2,9 @@ Baseline fitting is needed to clearly separate noise and signal peaks in TPC wav
 
 ### Baseline definition
 
-The baseline is defined as a signal-free waveform. It represents the typical noise pattern of the event.
+The baseline is defined as a signal-free waveform and represents the typical noise pattern of the event. This noise pattern changes on an event-by-event basis.
+
+Within a given event, however, the baseline exhibits a common shape across all AsAd units and AGET channels. While the overall waveform structure remains similar, the amplitude (scale) of the baseline can differ from channel to channel.
 
 ## Selecting candidate waveforms
 
