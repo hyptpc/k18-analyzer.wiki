@@ -88,5 +88,5 @@ Parameters related to unpacker decoding.
 |MinCDeTPC| 90| | |
 |MinRmsTPC|10||[[Baseline Correction#Selecting candidate waveforms]]|
 |MinBaseRmsTPC|10|||
-|TimeBucketTPC|15|150||
+|TimeBucketTPC|15|150|[[Baseline Correction#Fitting function]]|
 |NumOfTimeBucket|170|||
