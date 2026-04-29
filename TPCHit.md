@@ -1,5 +1,8 @@
 
 ## Decode raw hits of CoBo clock data
+```
+RawData::DecodeHits("COBO")
+```
 
 This step stores the basic information required for the CoBo clock-time correction.
 
@@ -12,14 +15,22 @@ The resulting clock time is stored in `clkTpc`, and the corresponding CoBo ID is
 These values are later used to build the residual-y versus CoBo clock-time distribution and to determine the clock phase correction parameters for each CoBo.
 
 ## Decode TPC Hits
+### Store Raw Hit Info
+This step stores the basic properties of the raw waveform before applying baseline fitting.
+
+It is used to examine the overall characteristics of the waveform, such as the mean value, maximum or minimum ADC values, and the position of the maximum ADC. These quantities provide a quick overview of the signal and noise conditions in the data.
+
+By inspecting these variables, one can check whether features such as gate noise timing are consistent across events, and identify abnormal runs by evaluating quantities like the RMS of the waveform. 
 
 ### Baseline Correction
+```
+TPCRawData::DecodeTPCHits()
+```
 
 The TPC hits are decoded from the raw waveform.
 
 In this step, it is first determined whether baseline correction should be applied. If disabled, the original waveform without baseline correction is directly deep-copied for further processing. If enabled, the waveform is corrected accordingly to remove pedestal offsets. The detailed procedure for the baseline correction is described in [[Baseline Correction]].
 
-### Store Raw Hit Info
 
 
 ***
