@@ -93,5 +93,6 @@ After applying detector corrections using `TPCPRM`, the corrected quantities are
 Using these corrected values, the final hit position is determined.
 The total number of reconstructed hits is stored in `nhitTpc`.
 
-
+> **Note**  
+> The parameters in `TPCPRM` at this stage are preliminary. Final calibration is performed later at the DST level using the raw data, and the calibrated parameters are then re-applied during the analysis. Therefore, the values used here serve only as an initial estimate for hit reconstruction.
 
