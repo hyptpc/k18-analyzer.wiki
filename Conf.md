@@ -78,3 +78,8 @@ Parameters related to unpacker decoding.
 ### HDPHC
 
 ### USER
+
+**TPCHit**
+|Parameter | Description|
+|-|-|
+|BaselineCorrectionTPC| |
