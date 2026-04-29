@@ -86,7 +86,7 @@ Parameters related to unpacker decoding.
 |MaxMultiHitTPC| 2000|||
 |MinDeTPC|20| ||
 |MinCDeTPC| 90| | |
-|MinRmsTPC|10|||
+|MinRmsTPC|10||[[Baseline Correction#Selecting candidate waveforms]]|
 |MinBaseRmsTPC|10|||
 |TimeBucketTPC|15|150||
 |NumOfTimeBucket|170|||
