@@ -28,7 +28,10 @@ Among the selected waveforms :
 * Select the waveform with the smallest value
 
 This waveform has **minimal signal contamination**. It is taken as the baseline waveform for the event.
-A histogram is built from this waveform. This histogram becomes the baseline template.
+A histogram is built from this waveform. This histogram becomes the baseline template. The plot below shows the collection of waveforms selected as baseline candidates using the procedure described above.
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_baseline.png" width="50%"/>
+</div>
 
 ## Fitting function
 
