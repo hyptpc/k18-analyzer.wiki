@@ -83,7 +83,7 @@ Parameters related to unpacker decoding.
 |parameter | value(min)| value(max) | description|
 |-|-|-|-|
 |BaselineCorrectionTPC|1 ||[[TPCHit#Baseline Correction]]|
-|MaxMultiHitTPC| 2000|||
+|MaxMultiHitTPC| 2000||[[TPCHit#Decode TPC Hits]]|
 |MinDeTPC|20| ||
 |MinCDeTPC| 90| | |
 |MinRmsTPC|10|||
