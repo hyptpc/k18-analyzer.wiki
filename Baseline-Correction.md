@@ -71,7 +71,7 @@ If the RMS calculated over the full time bucket range is smaller than the user-d
 
 ### Peak candidate search
 
-Peak candidates are found using TSpectrum with the following settings:
+Peak candidates are found using TSpectrum over the full time bucket range (0–170) with the following settings:
 * sigma = 3
 The smoothing width used in the peak search algorithm.
 * threshold = 0.4
@@ -82,7 +82,12 @@ These criteria suppress noise-induced fluctuations and retain significant signal
 
 ### Peak fitting with Gumbel functions
 
-The peak candidates obtained from TSpectrum are fitted using Gumbel functions.
+The peak candidates obtained from TSpectrum are fitted using Gumbel functions. Each peak candidate is modeled by a single Gumbel distribution.
+
+To improve efficiency and focus on the relevant signal region, the fitting is performed within a restricted time bucket range.
+
+User-defined limits (`TimeBucketTPC`'s min and max values) are applied to reject waveforms where peaks appear outside the valid time window. In addition, the fitting range is dynamically adjusted based on the positions of the detected peaks. The fitting starts from a point near the onset of the first peak and ends slightly beyond the last peak, avoiding regions of the waveform that do not contribute to the signal (such as pre-signal baseline or irrelevant tail regions).
+
 Each peak candidate is modeled by a single Gumbel distribution, and the total fitting function is the sum of all Gumbel components plus a constant pedestal.
 
 The Gumbel function used for each peak is:
