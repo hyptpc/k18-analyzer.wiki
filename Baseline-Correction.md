@@ -108,3 +108,12 @@ where C is a constant pedestal term.
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gumbel_fit.png" width="50%"/>
 </div>
+
+### Hit Selection
+After the peak fitting, a quality cut is applied to ensure the reliability of the extracted hits.
+
+If the fitted peak amplitude is smaller than the user-defined threshold `MinDeTPC`, or if the fitted sigma is smaller than 2.5, the corresponding hit is discarded. These conditions suppress low-amplitude or excessively narrow peaks, which are likely to originate from noise rather than physical signals. In the sigma distribution, the values are observed to be truncated at around 10. This is because the sigma corresponds to the parameter obtained from the Gumbel fitting, where an upper limit of 10 is imposed on the sigma parameter.
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_de.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_sigma.png" width="40%"/>
+</div>
