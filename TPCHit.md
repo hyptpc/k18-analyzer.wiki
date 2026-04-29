@@ -54,44 +54,44 @@ Therefore, these variables are checked to confirm that the baseline correction w
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_cor_hist.png" width="80%"/>
 </div>
 
-### Decode TPC Hits
+### Hit Reconstruction
 ```
 TPCAnalyzer::DecodeTPCHits
 ├── TPCHit::DoFit()
 └── TPCHit::Calculate()
+    ├── TPCParamMan::GetCDe()
+    ├── TPCParamMan::GetCTime()
+    ├── TPCParamMan::GetCClock()
+    ├── TPCParamMan::GetDriftLength() 
+    └── TPCPositionCorrector::Correct()
 ```
 If the number of pads (`npadTpc`) exceeds the user-defined threshold `MaxMultiHitTPC`, the event processing is terminated at this stage. 
+Peak candidates are searched using the method described in [[Baseline Correction#Peak Searching]].
 
-***
+For each identified peak, hit properties are updated and stored. The pad information of each hit is recorded using `rowTpc`, `layerTpc`, and `padTpc`.
 
-nhTpc : 
+Basic waveform properties are also stored: the mean ADC value over the full time bucket range (0–170) is stored in `pedTpc`, and the RMS is stored in `rmsTpc`. In addition, the RMS of the raw waveform before baseline fitting is stored in `rawrmsTpc`.
 
+Immediately after peak search and fitting (before applying corrections), the extracted peak parameters are stored as:
 
-layerTpc
+- `deTpc`: peak amplitude (deposited energy)
 
-rowTpc
+- `tTpc`: peak timing (time bucket)
 
-padTpc
+- `sigmaTpc`: fitted peak width
 
-pedTpc
+- `chisqrTpc`: fit quality
 
-rmsTpc
+After applying detector corrections using `TPCPRM`, the corrected quantities are stored as:
 
-rawrmsTpc
+- `cdeTpc`: corrected deposited energy
 
-deTpc
+- `ctTpc`: corrected timing (including [[CoBo Clocktime Phaseshift Correction]])
 
-sigmaTpc
+- `dlTpc`: drift length calculated from the corrected timing
 
-tTpc
-
-chisqrTpc
-
-cdeTpc
-
-ctTpc
-
-dlTpc
+Using these corrected values, the final hit position is determined.
+The total number of reconstructed hits is stored in `nhitTpc`.
 
 
-***
+
