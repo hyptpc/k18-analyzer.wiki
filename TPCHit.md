@@ -84,8 +84,5 @@ ctTpc
 
 dlTpc
 
-clkTpc
-
-cobo_id
 
 ***
