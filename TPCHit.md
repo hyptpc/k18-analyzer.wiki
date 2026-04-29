@@ -55,8 +55,6 @@ Therefore, these variables are checked to confirm that the baseline correction w
 
 ***
 
-npadTpc : 
-
 nhTpc : 
 
 
