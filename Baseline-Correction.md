@@ -14,11 +14,13 @@ Waveforms with RMS smaller than about 10 ADC are usually dead channels. They do 
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/minbaserms_10.png" width="30%"/>
 </div>
 
-Also the TPC frame region is explicitly excluded. The noise shape in the TPC frame region is different from the normal baseline.
-If included, it degrades the baseline fitting quality.
+The TPC frame region is excluded from the baseline estimation because its noise characteristics differ from those of the active pads. As seen in the figure, the frame region exhibits distorted noise structures compared to the uniform baseline.
 <div align="center">
   <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/GEM_frame.jpg" width="20%"/>
   <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/noise_pad.png" width="30%"/>
+</div>
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_fadc_frame.png" width="50%"/>
 </div>
 
 ## Choosing the baseline waveform
