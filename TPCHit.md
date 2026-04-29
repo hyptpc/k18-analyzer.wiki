@@ -15,7 +15,7 @@ The resulting clock time is stored in `clkTpc`, and the corresponding CoBo ID is
 These values are later used to build the residual-y versus CoBo clock-time distribution and to determine the clock phase correction parameters for each CoBo.
 
 ## Decode TPC Hits
-### Store Raw Hit Info
+### Raw Waveform Quality Check
 ```
 TPCEventAnalyzer::TPCRawHit()
 ```
@@ -38,7 +38,18 @@ The TPC hits are decoded from the raw waveform.
 
 In this step, it is first determined whether baseline correction should be applied. If disabled, the original waveform without baseline correction is directly deep-copied for further processing. If enabled, the waveform is corrected accordingly to remove pedestal offsets. The detailed procedure for the baseline correction is described in [[Baseline Correction]].
 
+### Corrected Waveform Quality Check
+```
+TPCEventAnalyzer::TPCCorHit()
+```
+This step performs waveform quality checks after baseline fitting, similar to the checks applied to the raw waveform.
 
+Since the waveform has already been baseline-corrected, the fitting quality can be evaluated by inspecting the baseline fitting parameters and the resulting waveform properties. If the baseline fitting fails or becomes unstable, quantities such as the maximum ADC, mean ADC, and RMS can change significantly.
+
+Therefore, these variables are checked to confirm that the baseline correction was applied properly and to identify events or runs with abnormal fitting behavior.
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_cor_hist.png" width="80%"/>
+</div>
 
 ***
 
