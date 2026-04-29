@@ -88,5 +88,5 @@ Parameters related to unpacker decoding.
 |MinCDeTPC| 90| | |
 |MinRmsTPC|10||[[Baseline Correction#Peak Searching]]|
 |MinBaseRmsTPC|10||[[Baseline Correction#Selecting candidate waveforms]]|
-|TimeBucketTPC|15|150|[[Baseline Correction#Fitting function]]|
+|TimeBucketTPC|15|150|[[Baseline Correction#Fitting function]]<br>[[Baseline Correction#Peak fitting with Gumbel functions]]|
 |NumOfTimeBucket|170||The waveform consists of 170 time buckets. With a sampling interval of 80 ns(12.5 MHz) per bin, the total time window corresponds to 13.6 μs.|
