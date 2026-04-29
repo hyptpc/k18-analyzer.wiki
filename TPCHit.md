@@ -16,11 +16,18 @@ These values are later used to build the residual-y versus CoBo clock-time distr
 
 ## Decode TPC Hits
 ### Store Raw Hit Info
+```
+TPCEventAnalyzer::TPCRawHit()
+```
+
 This step stores the basic properties of the raw waveform before applying baseline fitting.
 
 It is used to examine the overall characteristics of the waveform, such as the mean value, maximum or minimum ADC values, and the position of the maximum ADC. These quantities provide a quick overview of the signal and noise conditions in the data.
 
 By inspecting these variables, one can check whether features such as gate noise timing are consistent across events, and identify abnormal runs by evaluating quantities like the RMS of the waveform. 
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_raw_fadc.png" width="80%"/>
+</div>
 
 ### Baseline Correction
 ```
