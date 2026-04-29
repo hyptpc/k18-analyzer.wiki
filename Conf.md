@@ -85,7 +85,7 @@ Parameters related to unpacker decoding.
 |BaselineCorrectionTPC|1 ||[[TPCHit#Baseline Correction]]|
 |MaxMultiHitTPC| 2000||[[TPCHit#Decode TPC Hits]]|
 |MinDeTPC|20| |[[Baseline Correction#Hit Selection]]|
-|MinCDeTPC| 90| | |
+|MinCDeTPC| 90| | Not Used|
 |MinRmsTPC|10||[[Baseline Correction#Peak Searching]]|
 |MinBaseRmsTPC|10||[[Baseline Correction#Selecting candidate waveforms]]|
 |TimeBucketTPC|15|150|[[Baseline Correction#Fitting function]]<br>[[Baseline Correction#Peak fitting with Gumbel functions]]|
