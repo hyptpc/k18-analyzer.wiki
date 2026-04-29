@@ -17,6 +17,10 @@ These values are later used to build the residual-y versus CoBo clock-time distr
 The TPC hits are decoded from the raw waveform.
 
 In this step, it is first determined whether baseline correction should be applied. If enabled, the waveform is corrected accordingly to remove pedestal offsets. The detailed procedure for the baseline correction is described in [[Baseline Correction]].
+
+### Store Raw Hit Info
+
+
 ***
 
 npadTpc : 
