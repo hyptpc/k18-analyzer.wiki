@@ -80,6 +80,13 @@ Parameters related to unpacker decoding.
 ### USER
 
 **TPCHit**
-|Parameter | Description|
-|-|-|
-|BaselineCorrectionTPC| |
+|Parameter | Value(min)| Value(max) | Description|
+|-|-|-|-|
+|BaselineCorrectionTPC|1 |||
+|MaxMultiHitTPC| 2000|||
+|MinDeTPC|20| ||
+|MinCDeTPC| 90| | |
+|MinRmsTPC|10|||
+|MinBaseRmsTPC|10|||
+|TimeBucketTPC|15|150||
+|NumOfTimeBucket|170|||
