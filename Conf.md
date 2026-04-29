@@ -80,7 +80,7 @@ Parameters related to unpacker decoding.
 ### USER
 
 **TPCHit**
-|Parameter | Value(min)| Value(max) | Description|
+|parameter | value(min)| value(max) | description|
 |-|-|-|-|
 |BaselineCorrectionTPC|1 ||[[TPCHit#Baseline Correction]]|
 |MaxMultiHitTPC| 2000|||
