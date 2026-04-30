@@ -22,6 +22,7 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
   * [[CoBo Clocktime Phaseshift Correction]]
   * [[Position Calibration]]
   * [[Gain Calibration]]
+  * [[Hit Calibration]]
   * [[TPCHit]]
 * [[Tracking/Vertex]]
   * [[Hough Transform]]
