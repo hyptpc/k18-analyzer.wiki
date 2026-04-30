@@ -100,6 +100,6 @@ The total number of reconstructed hits is stored in `nhitTpc`.
 
 ```sh
 $ ./runmanager/run.py runlist/foobar.yml # First, create a root file.
-$ ./macro/tpchit-rawhist.py runlist/foobar.yml -u
+$ ./macro/tpchit-rawhist.py runlist/foobar.yml
 ```
 
