@@ -96,3 +96,10 @@ The total number of reconstructed hits is stored in `nhitTpc`.
 > **Note**  
 > The parameters in `TPCPRM` at this stage are preliminary. Final calibration is performed later at the DST level using the raw data, and the calibrated parameters are then re-applied during the analysis. Therefore, the values used here serve only as an initial estimate for hit reconstruction.
 
+### Macro
+
+```sh
+$ ./runmanager/run.py runlist/foobar.yml # First, create a root file.
+$ ./macro/tpchit-rawhist.py runlist/foobar.yml -u
+```
+
