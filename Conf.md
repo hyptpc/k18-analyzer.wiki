@@ -85,11 +85,15 @@ Parameters related to unpacker decoding.
 |BaselineCorrectionTPC|1 ||[[TPCHit#Baseline Correction]]|
 |MaxMultiHitTPC| 2000||[[TPCHit#Hit Reconstruction]]|
 |MinDeTPC|20| |[[Baseline Correction#Hit Selection]]|
-|MinCDeTPC| 90| | Not Used|
 |MinRmsTPC|10||[[Baseline Correction#Peak Searching]]|
 |MinBaseRmsTPC|10||[[Baseline Correction#Selecting candidate waveforms]]|
 |TimeBucketTPC|15|150|[[Baseline Correction#Fitting function]]<br>[[Baseline Correction#Peak fitting with Gumbel functions]]|
 |NumOfTimeBucket|170||The waveform consists of 170 time buckets. With a sampling interval of 80 ns(12.5 MHz) per bin, the total time window corresponds to 13.6 μs.|
+
+**TPC Tracking**
+|parameter | value| description|
+|-|-|-|
+|MinCDeTPC| 90|DstTPCHelixTracking#Hit Reconstruction|
 
 **TPC Cluster**
 |parameter | value| description|
