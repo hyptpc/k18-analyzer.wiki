@@ -3,11 +3,11 @@ src : TPCHit
 
 event : TPCHelixTracking
 
-## Hit Reconstruction
+## Hit, Cluster Reconstruction
 ```
 TPCAnalyzer::ReCalcTPCHits()
 ├── TPCHit::Calculate()
-└── 
+└── TPCAnalyzer::MakeUpTPCClusters()
 ```
 The raw hit data in `TPCHit` are calibrated (see [[Hit Calibration]] for details).
 After calibration, only hits with `cdeTpc` (corrected deposited energy) above the threshold `MinCDeTPC` are kept.
