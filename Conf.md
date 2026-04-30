@@ -90,3 +90,32 @@ Parameters related to unpacker decoding.
 |MinBaseRmsTPC|10||[[Baseline Correction#Selecting candidate waveforms]]|
 |TimeBucketTPC|15|150|[[Baseline Correction#Fitting function]]<br>[[Baseline Correction#Peak fitting with Gumbel functions]]|
 |NumOfTimeBucket|170||The waveform consists of 170 time buckets. With a sampling interval of 80 ns(12.5 MHz) per bin, the total time window corresponds to 13.6 μs.|
+
+**TPC Cluster**
+|parameter | value| description|
+|-|-|-|
+|MaxYDifClusterTPC| 10| |
+|MinClusterDeTPC| 90| |
+|MinClusterSizeTPC| 1||
+|MinClusterYPosTPC|-2500||
+|MaxClusterYPos|3000||
+
+**TPC Hough Transformation**
+|parameter | value| description|
+|-|-|-|
+|MaxHoughWindow|10||
+|MaxHoughWindowY|10||
+
+**TPC Vertex**
+|parameter | value| description|
+|-|-|-|
+|VertexSCanRange|100||
+
+**TPC Resolution**
+|parameter | value| description|
+|-|-|-|
+|TPC_Dt|0.18||
+|TPC_sigma0|0.204||
+|MomResScale|1.35||
+|dZResScale|1.5||
+|PhiResScale|1||
