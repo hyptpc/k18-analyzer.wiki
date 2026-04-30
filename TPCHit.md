@@ -82,7 +82,7 @@ Immediately after peak search and fitting (before applying corrections), the ext
 
 - `chisqrTpc`: fit quality
 
-After applying detector corrections using `TPCPRM`, the corrected quantities are stored as:
+After applying detector corrections using `TPCPRM`, the corrected quantities are stored as (see [[Hit Calibration]] for details):
 
 - `cdeTpc`: corrected deposited energy
 
