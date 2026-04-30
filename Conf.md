@@ -93,7 +93,7 @@ Parameters related to unpacker decoding.
 **TPC Tracking**
 |parameter | value| description|
 |-|-|-|
-|MinCDeTPC| 90|DstTPCHelixTracking#Hit Reconstruction|
+|MinCDeTPC| 90|[[DstTPCHelixTracking#Hit Reconstruction]]|
 
 **TPC Cluster**
 |parameter | value| description|
