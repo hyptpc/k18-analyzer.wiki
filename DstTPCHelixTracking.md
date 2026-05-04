@@ -16,5 +16,9 @@ After calibration, only hits with `cdeTpc` (corrected deposited energy) above th
 ## Search Helix Tracks
 ```
 TPCAnalyzer::TrackSearchTPCHelix()
+└── TPCTrackSearch::LocalTrackSearchHelix()
+     ├── TPCTrackSearch::HelixTrackSearch()
+     ├── TPCTrackSearch::CalcTracks()
+     └── TPCTrackSearch::VertexSearch()
 ```
 
