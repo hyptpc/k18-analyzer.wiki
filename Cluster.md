@@ -15,7 +15,30 @@ Dead pads are also considered when evaluating the row distance. If inactive pads
 Therefore, two hits are connected when their effective row distance is smaller than the allowed row difference, after considering the layer geometry and dead pads.
 
 
+### Cluster Position
 ```
 TPCCluster::Calculate()
 ```
-### Cluster Position
+**1. Energy-weighted centroid calculation**
+
+* All hits in the cluster are combined using their deposited energy (dE) as weights
+* The cluster position is determined in 3D space:
+    * XZ plane → angular (φ) position
+    * Y direction → drift direction
+
+This gives a continuous cluster position (`m_cluster_position`)
+
+**2. Mapping to detector coordinates**
+
+* The angular position (φ) is converted to a pad row index
+* Since the detector has a circular geometry,
+    wrap-around (boundary crossing) is properly handled
+
+This defines the cluster position in detector coordinates (`m_mean_row`)
+
+**3. Representative hit selection**
+
+* Among all hits in the cluster, the one closest to the cluster center is selected
+* The comparison is done in row space (with circular correction)
+
+This gives a real hit reference (`m_center_hitid`)
