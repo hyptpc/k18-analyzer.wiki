@@ -13,3 +13,9 @@ For ring layers, the circular geometry is taken into account. In this case, two 
 Dead pads are also considered when evaluating the row distance. If inactive pads exist between two hits, the allowed distance is increased accordingly so that a cluster is not artificially split by dead channels.
 
 Therefore, two hits are connected when their effective row distance is smaller than the allowed row difference, after considering the layer geometry and dead pads.
+
+
+```
+TPCCluster::Calculate()
+```
+### Cluster Position
