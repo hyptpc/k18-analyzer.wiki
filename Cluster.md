@@ -2,7 +2,7 @@
 TPCAnalyzer::MakeUpTPCClusters()
 └── TPCPadHelper::IsClusterable()
 ```
-### Cluster Condition
+## Cluster Condition
 
 To form clusters, hits are connected based on their distance in the row direction within the same layer.
 
@@ -15,11 +15,11 @@ Dead pads are also considered when evaluating the row distance. If inactive pads
 Therefore, two hits are connected when their effective row distance is smaller than the allowed row difference, after considering the layer geometry and dead pads.
 
 
-### Cluster Position
+## Cluster Position
 ```
 TPCCluster::Calculate()
 ```
-**1. Energy-weighted centroid calculation**
+### 1. Energy-weighted centroid calculation**
 
 * All hits in the cluster are combined using their deposited energy (dE) as weights
 * The cluster position is determined in 3D space:
@@ -28,7 +28,7 @@ TPCCluster::Calculate()
 
 This gives a continuous cluster position (`m_cluster_position`)
 
-**2. Mapping to detector coordinates**
+### 2. Mapping to detector coordinates**
 
 * The angular position (φ) is converted to a pad row index
 * Since the detector has a circular geometry,
@@ -36,7 +36,7 @@ This gives a continuous cluster position (`m_cluster_position`)
 
 This defines the cluster position in detector coordinates (`m_mean_row`)
 
-**3. Representative hit selection**
+### 3. Representative hit selection**
 
 * Among all hits in the cluster, the one closest to the cluster center is selected
 * The comparison is done in row space (with circular correction)
