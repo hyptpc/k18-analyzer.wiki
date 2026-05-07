@@ -94,6 +94,9 @@ Parameters related to unpacker decoding.
 |parameter | value| description|
 |-|-|-|
 |MinCDeTPC| 90|[[DstTPCHelixTracking#Hit, Cluster Reconstruction]]|
+|MinLayerTPC| 8 | |
+|BeamThroughTPC|0||
+|ExclusiveTracking|0||
 
 **TPC Cluster**
 |parameter | value| description|
