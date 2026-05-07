@@ -23,6 +23,7 @@ TPCAnalyzer::TrackSearchTPCHelix()
 ```
 
 ### HighMomHelixTrackSearch
+Only clusters with more than `MinLayerTPC` layers are used. 
 ### HelixTrackSearch
 ### CalcTracks
 ### RestoreFragmentedTracks
