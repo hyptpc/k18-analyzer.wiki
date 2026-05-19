@@ -4,7 +4,11 @@ Baseline fitting is needed to clearly separate noise and signal peaks in TPC wav
 
 The baseline is defined as a signal-free waveform and represents the typical noise pattern of the event. This noise pattern changes on an event-by-event basis.
 
-Within a given event, however, the baseline exhibits a common shape across all AsAd units and AGET channels. While the overall waveform structure remains similar, the amplitude (scale) of the baseline can differ from channel to channel.
+In the gate-open and gate-close regions, where no physical drift signal is expected, coherent electronic noise structures are clearly observed. The waveform shape is often similar among channels connected to the same AsAd unit due to shared electronics resources and common-mode noise contributions. Since each AsAd contains four AGET chips, a more detailed AGET-wise treatment could also be considered.
+
+However, the baseline structure also changes event-by-event, producing coherent shifts in the waveform shape and pedestal level.
+
+At present, the analyzer does not apply dedicated AsAd-wise or AGET-wise baseline corrections. Instead, only an event-by-event baseline correction is performed using the baseline region of each waveform before hit finding and dE extraction.
 
 ## Selecting candidate waveforms
 
