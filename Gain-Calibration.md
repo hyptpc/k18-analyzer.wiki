@@ -5,7 +5,9 @@ To equalize the detector response, a gain calibration is applied to each pad usi
 
 The calibrated energy deposition (cde) is defined as:
 
-cde = (de - offset) \times gain
+$$
+\mathrm{cde = (de - offset) \times gain}
+$$
 
 where:
 
