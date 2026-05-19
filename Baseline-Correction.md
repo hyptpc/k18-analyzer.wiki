@@ -1,14 +1,19 @@
 Baseline fitting is needed to clearly separate noise and signal peaks in TPC waveforms.
 
 ### Baseline definition
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_evt.png" width="70%"/>
+</div>
+The baseline is defined as a signal-free waveform and represents the typical noise pattern of the event. This noise pattern changes on an event-by-event basis. In the gate-open and gate-close regions, where no physical drift signal is expected, coherent electronic noise structures are clearly observed. The figure above shows example baseline waveforms from four AGET chips belonging to the same AsAd unit for two different events.
 
-The baseline is defined as a signal-free waveform and represents the typical noise pattern of the event. This noise pattern changes on an event-by-event basis. In the gate-open and gate-close regions, where no physical drift signal is expected, coherent electronic noise structures are clearly observed. 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_unit.png" width="90%"/>
 </div>
-The waveform shape is often similar among channels connected to the same AsAd unit due to shared electronics resources and common-mode noise contributions. Since each AsAd contains four AGET chips, a more detailed AGET-wise treatment could also be considered.
 
-However, the baseline structure also changes event-by-event, producing coherent shifts in the waveform shape and pedestal level.
+The waveform shape is often similar among channels connected to the same AsAd unit due to shared electronics resources and common-mode noise contributions as shown in the picture below. Since each AsAd contains four AGET chips, a more detailed AGET-wise treatment could also be considered.
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_aget.png" width="90%"/>
+</div>
 
 At present, the analyzer does not apply dedicated AsAd-wise or AGET-wise baseline corrections. Instead, only an event-by-event baseline correction is performed using the baseline region of each waveform before hit finding and dE extraction.
 
