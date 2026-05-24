@@ -18,9 +18,16 @@ where:
 
 ### 1. Beam-through Run Analysis
 The calibration procedure starts from the beam-through runs because relatively clean pion beam tracks can be identified even with preliminary or not-yet-optimized parameter settings. This allows stable extraction of initial good-hit information and preliminary pad gain distributions before performing the full gain calibration procedure.
-Here I used pion 1 GeV/c HS On, Beam trigger run (E72 : run02489)
+In this study, a 1 GeV/c pion beam, HS-On, beam-trigger run was used (E72: run02489).
 
-여기서 사용한 USER param list는 아래와 같아.
+The USER parameters used for the initial selection are listed below.
+
+|parameter | value|
+|-|-|
+|MinDeTPC| 20|
+|MinCDeTPC| 20|
+|MinLayerTPC| 5 | |
+
 
 
 
