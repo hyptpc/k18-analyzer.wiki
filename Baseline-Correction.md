@@ -2,8 +2,8 @@ Baseline fitting is needed to clearly separate noise and signal peaks in TPC wav
 
 ### Baseline definition
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_evt1.png" width="40%"/>
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_evt2.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_evt1.png" width="90%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_evt2.png" width="90%"/>
 </div>
 The baseline is defined as a signal-free waveform and represents the typical noise pattern of the event. This noise pattern changes on an event-by-event basis. In the gate-open and gate-close regions, where no physical drift signal is expected, coherent electronic noise structures are clearly observed. The figure above shows example baseline waveforms from four AGET chips belonging to the same AsAd unit for two different events.
 
