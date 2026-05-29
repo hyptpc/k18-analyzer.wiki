@@ -18,6 +18,7 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
 * [[TPC]]
   * [[Position Definition]]
   * [[TPCPadHelper]]
+  * [[Noise Pattern]]
   * [[Baseline Correction]]
   * [[Drift Velocity]]
   * [[CoBo Clocktime Phaseshift Correction]]
