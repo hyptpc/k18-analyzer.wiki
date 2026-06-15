@@ -18,7 +18,10 @@ The waveform shape is often similar among channels connected to the same AsAd un
 
 At present, the analyzer does not apply dedicated AsAd-wise or AGET-wise baseline corrections. Instead, only an event-by-event baseline correction is performed using the baseline region of each waveform before hit finding and dE extraction.
 
+
 ## Selecting candidate waveforms
+
+To construct a representative waveform for baseline correction, all pad waveforms in an event are first scanned and filtered according to several selection criteria.
 
 First, all pad waveforms in an event are scanned. Only waveforms with RMS larger than `MinBaseRMS`(=10 from E72) are selected.
 Waveforms with RMS smaller than about 10 ADC are usually dead channels. They do not represent real noise behavior and are excluded.
@@ -46,6 +49,7 @@ A histogram is built from this waveform. This histogram becomes the baseline tem
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_baseline.png" width="50%"/>
 </div>
+
 
 ## Fitting function
 
