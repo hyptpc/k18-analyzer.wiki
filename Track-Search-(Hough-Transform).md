@@ -334,7 +334,92 @@ with the following binning:
 | $\theta$ | 720 | $-\pi$ – $\pi$ | $0.5^\circ$ |
 | $p$ | 900 | $20$ – $1550$ MeV/c | 1.7 MeV/c |
 
-For each hit, all valid $(r_d,\theta,p)$ combinations satisfying the circle equation are calculated and filled into the Hough accumulator. Since the circle equation yields two possible solutions for $\theta$, both solutions are evaluated and filled when valid.
+
+## Circle Equation Check
+
+For each hit and each $(r_d,p)$ hypothesis, the possible circle-center angle $\theta$ is calculated from the circle equation.
+
+Using
+
+$$
+C_x=(R+r_d)\cos\theta,
+$$
+
+$$
+C_y=(R+r_d)\sin\theta,
+$$
+
+the circle condition
+
+$$
+(x_\mathrm{TPC}-C_x)^2+(z_\mathrm{TPC}-C_y)^2=R^2
+$$
+
+can be rewritten as
+
+$$
+a\sin\theta+b\cos\theta+c=0,
+$$
+
+where
+
+$$
+a=2(R+r_d)z_\mathrm{TPC},
+$$
+
+$$
+b=2(R+r_d)x_\mathrm{TPC},
+$$
+
+$$
+c=-(r_d^2+2Rr_d+x_\mathrm{TPC}^2+z_\mathrm{TPC}^2).
+$$
+
+By defining
+
+$$
+r_0=\sqrt{a^2+b^2},
+$$
+
+and
+
+$$
+\alpha=\mathrm{tan^{-1}}(b/a),
+$$
+
+the equation becomes
+
+$$
+\sin(\theta+\alpha)=-\frac{c}{r_0}.
+$$
+
+Therefore, two possible solutions are obtained:
+
+$$
+\theta_1=\sin^{-1}\left(-\frac{c}{r_0}\right)-\alpha,
+$$
+
+$$
+\theta_2=\pi-\sin^{-1}\left(-\frac{c}{r_0}\right)-\alpha.
+$$
+
+Both solutions are normalized to the range $[-\pi,\pi]$.
+
+For each solution, the circle center is reconstructed and the hit-to-center distance is recalculated:
+
+$$
+r_\mathrm{rec}=\sqrt{(x_\mathrm{TPC}-C_x)^2+(z_\mathrm{TPC}-C_y)^2}.
+$$
+
+Only solutions satisfying
+
+$$
+|R-r_\mathrm{rec}|<0.01~\mathrm{mm}
+$$
+
+are accepted and filled into the Hough accumulator.
+
+This check ensures that only geometrically valid circle solutions contribute to `histCircle(rd, theta, p)`.
 
 After all hits are processed, the bin with the largest number of entries is selected as the circle candidate. The corresponding circle parameters are converted into
 
