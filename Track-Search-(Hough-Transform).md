@@ -212,6 +212,310 @@ $$
 
 These parameters are stored in `TPCLocalTrack` and are used in the subsequent tracking procedure.
 
-# Helix-track
+# Helix-track Hough Transform
+
+The helix-track Hough transform is used for charged particles whose trajectories are significantly bent by the magnetic field.
+
+The reconstruction consists of two Hough-transform steps. First, `HoughTransformCircleXZ()` searches for the circular trajectory in the transverse plane. Then, `HoughTransformLineYTheta()` determines the longitudinal motion of the helix using the reconstructed circle parameters.
+
+## Reconstruction Flow
+
+```text
+TPC Hits
+   │
+   ▼
+HoughTransformCircleXZ()
+   │
+   ▼
+Determine circle parameters
+R, Cx, Cy
+   │
+   ▼
+HoughTransformLineYTheta()
+   │
+   ▼
+Determine longitudinal parameters
+Z0, Dz
+   │
+   ▼
+MakeHelixTrack()
+   │
+   ▼
+HoughDistCheck
+   │
+   ▼
+Duplicate Check
+   │
+   ▼
+FitTrack()
+```
+
 ## Coordinate System
-**HypTPC local coordinate system** described in the [Position Definition](Position-Definition) page
+
+The helix search uses the HypTPC local coordinate system described in the [[Position Definition]] page.
+
+All positions are expressed in millimeters (mm).
+
+## Circle Hough Transform in $x_\mathrm{TPC}$ - $z_\mathrm{TPC}$ Plane
+
+The circular motion of a charged particle in the magnetic field is reconstructed in the transverse plane.
+
+The trajectory is represented as
+
+$$
+(x_\mathrm{TPC}-C_x)^2+(z_\mathrm{TPC}-C_y)^2=R^2,
+$$
+
+where
+
+- $C_x$ : circle-center position along the $x_\mathrm{TPC}$ axis
+- $C_y$ : circle-center position along the $z_\mathrm{TPC}$ axis
+- $R$ : helix radius
+
+The radius is related to the particle momentum through
+
+$$
+R = \frac{p}{cB},
+$$
+
+or equivalently,
+
+$$
+p = RcB.
+$$
+
+Therefore, the Hough transform searches for a circle in the
+$x_\mathrm{TPC}$-$z_\mathrm{TPC}$ plane while simultaneously determining the corresponding momentum.
+
+## Circle Hough Parameterization
+
+The circle Hough space is defined by
+
+$$
+(r_d,\theta,p),
+$$
+
+where
+
+- $r_d$ : radial offset parameter
+- $\theta$ : circle-center angle
+- $p$ : momentum hypothesis
+
+For a given momentum hypothesis,
+
+$$
+R=\frac{p}{cB}.
+$$
+
+The circle center is parameterized as
+
+$$
+C_x=(R+r_d)\cos\theta,
+$$
+
+$$
+C_y=(R+r_d)\sin\theta.
+$$
+
+For each hit, all possible $(r_d,\theta,p)$ combinations satisfying the circle equation are calculated and filled into the Hough accumulator.
+
+The accumulator is implemented as
+
+```cpp
+histCircle(rd, theta, p)
+```
+
+For each valid solution, the corresponding bin is filled. Since the circle equation provides two possible solutions, both solutions are checked and filled when valid.
+
+After all hits are processed, the bin with the largest number of entries is selected as the circle candidate.
+
+The corresponding helix parameters are obtained from the Hough maximum:
+
+$$
+R = \frac{p}{cB},
+$$
+
+$$
+C_x=(R+r_d)\cos\theta,
+$$
+
+$$
+C_y=(R+r_d)\sin\theta.
+$$
+
+These parameters are stored as
+
+```cpp
+HelixPar[kHelixR]
+HelixPar[kHelixCx]
+HelixPar[kHelixCy]
+```
+
+and are used in the subsequent longitudinal reconstruction.
+
+## Y-Theta Hough Transform
+
+After the circle candidate is determined in the transverse plane, the longitudinal motion of the helix is reconstructed by `HoughTransformLineYTheta()`.
+
+### Coordinate Definition
+
+For each hit, the azimuthal angle around the reconstructed circle center is calculated as
+
+$$
+\phi =\mathrm{atan2}\left(z_\mathrm{TPC}-C_y,\,x_\mathrm{TPC}-C_x\right).
+$$
+
+The arc-length coordinate along the circle is then defined as
+
+$$
+s = R\phi .
+$$
+
+The helix trajectory is projected onto the
+
+$$
+(s,\; y_\mathrm{TPC})
+$$
+
+plane, where the motion becomes approximately linear:
+
+$$
+y_\mathrm{TPC}=Z_0+D_z s.
+$$
+
+where
+
+- $Z_0$ : intercept along the $y_\mathrm{TPC}$ axis
+- $D_z$ : longitudinal slope of the helix
+
+Although the function name is `HoughTransformLineYTheta()`, the transform is actually performed in the $(s,y_\mathrm{TPC})$ plane, where $s=R\phi$.
+
+## Hit Selection
+
+Before performing the Hough transform, hits are required to be consistent with the circle candidate found in the previous step.
+
+The radial distance from the reconstructed circle center is calculated as
+
+$$
+r_\mathrm{cal}=\sqrt{(x_\mathrm{TPC}-C_x)^2+(z_\mathrm{TPC}-C_y)^2}.
+$$
+
+Only hits satisfying
+
+$$
+|r_\mathrm{cal}-R|<\mathrm{MaxHoughWindow}
+$$
+
+are used in the longitudinal reconstruction.
+
+The parameter `MaxHoughWindow` therefore defines the maximum allowed deviation from the reconstructed helix radius.
+
+## Hough Parameterization
+
+The linear relation
+
+$$
+y_\mathrm{TPC}=Z_0+D_z s
+$$
+
+is transformed into the normal form
+
+$$
+\rho=s\cos\theta+y_\mathrm{TPC}\sin\theta .
+$$
+
+For each selected hit, $\theta$ is scanned over the predefined range and the corresponding $\rho$ value is calculated.
+
+The resulting $(\rho,\theta)$ pairs are filled into the Hough accumulator,
+
+```cpp
+histY(theta, rho)
+```
+
+and the bin with the largest number of entries is selected as the track candidate.
+
+## Recovery of Helix Parameters
+
+The Hough maximum provides
+
+$$
+(\theta,\rho).
+$$
+
+The original line parameters are recovered as
+
+$$
+Z_0=\frac{\rho}{\sin\theta},
+$$
+
+$$
+D_z=-\frac{\cos\theta}{\sin\theta}.
+$$
+
+These parameters are stored as
+
+```cpp
+HelixPar[kHelixZ0]
+HelixPar[kHelixDz]
+```
+
+and combined with the circle parameters
+
+```cpp
+HelixPar[kHelixR]
+HelixPar[kHelixCx]
+HelixPar[kHelixCy]
+```
+
+obtained from the previous step.
+
+## Track Construction
+
+After both Hough transforms are completed, a helix-track object is created:
+
+```cpp
+TPCLocalTrackHelix *track = new TPCLocalTrackHelix();
+track->SetParam(HelixPar);
+```
+
+The candidate is then processed by
+
+```cpp
+MakeHelixTrack()
+```
+
+which performs hit assignment and track-quality checks.
+
+The main Hough-window parameters used in this procedure are
+
+| Parameter | Description |
+|------------|------------|
+| `MaxHoughWindow` | Maximum allowed difference between the hit radius and the reconstructed helix radius |
+| `MaxHoughWindowY` | Maximum allowed perpendicular distance used during helix hit assignment |
+
+Candidates failing these requirements are rejected.
+
+## Duplicate Check
+
+After a valid helix candidate is found, the Hough bins are compared with previously reconstructed candidates.
+
+If the same Hough-space maximum has already been used, the candidate is rejected as a duplicate track.
+
+## Final Fitting
+
+The Hough transform is used only for helix-track candidate finding.
+
+The selected candidate is passed to
+
+```cpp
+FitTrack(track,
+         Houghflag,
+         ClCont,
+         TrackCont,
+         TrackContFailed,
+         MinNumOfHits);
+```
+
+which determines the final track parameters.
+
+Therefore, the Hough transform provides the initial helix-track seed, while the final track parameters are obtained from the subsequent fitting process.
