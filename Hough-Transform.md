@@ -154,7 +154,7 @@ $$
 
 The accumulator uses the same binning as the X-Z transform. The Hough peak is converted back to the parameters $(p_1,p_3)$.
 
-## Y-X Hough Transform
+### Y-X Hough Transform
 
 For tracks satisfying
 
