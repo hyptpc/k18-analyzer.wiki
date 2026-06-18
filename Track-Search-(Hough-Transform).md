@@ -212,9 +212,9 @@ $$
 
 These parameters are stored in `TPCLocalTrack` and are used in the subsequent tracking procedure.
 
-# Helix-track Hough Transform
+# Helix-track
 
-The helix-track Hough transform is used for charged particles whose trajectories are significantly bent by the magnetic field.
+The helix-track track searching is used for charged particles whose trajectories are significantly bent by the magnetic field.
 
 The reconstruction consists of two Hough-transform steps. First, `HoughTransformCircleXZ()` searches for the circular trajectory in the transverse plane. Then, `HoughTransformLineYTheta()` determines the longitudinal motion of the helix using the reconstructed circle parameters.
 
