@@ -26,6 +26,7 @@ z_{\mathrm{SHS}}=z_{\mathrm{FF}}-150.071~\mathrm{mm}
 $$
 
 while the x and y coordinates remain unchanged.
+
 This offset was introduced to place the SHS to the beamline detectors and tracking chambers.
 
 $$
