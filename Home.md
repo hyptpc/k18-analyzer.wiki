@@ -28,7 +28,7 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
   * [[Hit Calibration]]
   * [[TPCHit]]
 * [[Tracking/Vertex]]
-  * [[Track Serach (Hough Transform)]]
+  * [[Track Search (Hough Transform)]]
   * [[Helix Fit]]
   * [[Cluster]]
   * [[DstTPCHitBcOutTracking]]
