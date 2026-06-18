@@ -87,10 +87,10 @@ For each hit position $(z,x)$, $\theta$ is scanned over the predefined range and
 
 The current implementation uses the following binning:
 
-| Axis | Range | Bins | Bin Width |
+| Axis | Bins | Range | Bin Width |
 |--------|--------|--------|--------|
-| $\theta$ | $0^\circ$ – $180^\circ$ | 360 | $0.5^\circ$ |
-| $\rho$ | $-720$ – $720$ mm | 720 | $2$ mm |
+| $\theta$ | 360 | $0^\circ$ – $180^\circ$ | $0.5^\circ$ |
+| $\rho$ | 720 | $-720$ – $720$ mm | $2$ mm |
 
 The bin with the largest number of votes is selected as the X-Z track candidate and converted back to
 
@@ -492,11 +492,12 @@ $$
 
 For each selected hit, $\theta$ is scanned over the predefined range and the corresponding $\rho$ value is calculated.
 
-The resulting $(\rho,\theta)$ pairs are filled into the Hough accumulator,
+The resulting $(\rho,\theta)$ pairs are filled into the Hough accumulator with the following binning:
 
-```cpp
-histY(theta, rho)
-```
+| Axis | Bins | Range | Bin Width |
+|------|------|--------|-----------|
+| $\theta$ | 1080 | $0^\circ$ – $180^\circ$ | $0.167^\circ$ |
+| $\rho$ | 2000 | -5000 – 5000 | 5 mm |
 
 and the bin with the largest number of entries is selected as the track candidate.
 
