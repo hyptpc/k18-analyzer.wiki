@@ -255,12 +255,14 @@ FitTrack()
 ```
 
 ## Coordinate System
-
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/helix_axis_def.png" width="70%"/>
+</div>
 The helix search uses the HypTPC local coordinate system described in the [[Position Definition]] page.
 
 All positions are expressed in millimeters (mm).
 
-## Circle Hough Transform in $x_\mathrm{TPC}$ - $Y_\mathrm{TPC}$ Plane
+## Circle Hough Transform in $x_\mathrm{TPC}$ - $y_\mathrm{TPC}$ Plane
 
 Charged particles moving in a magnetic field follow a circular trajectory in the transverse plane. The helix search therefore begins by identifying circular track candidates in the $x_\mathrm{TPC}$ - $Y_\mathrm{TPC}$ plane.
 
@@ -318,15 +320,7 @@ $$
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/hough_circlexz_example.png" width="70%"/>
 </div>
 
-The left panel shows hit positions in the $x_\mathrm{TPC}$ - $y_\mathrm{TPC}$ plane together with the circular trajectory. The right panel shows the corresponding Hough curves in the $(\theta,r_d)$ space for a fixed momentum hypothesis. Curves generated from different hits intersect at a common point corresponding to the true circle parameters. In the actual implementation, the search is performed in the three-dimensional Hough space $(r_d,\theta,p)$.
-
-The accumulator is implemented as
-
-```cpp
-histCircle(rd, theta, p)
-```
-
-with the following binning:
+The left panel shows hit positions in the $x_\mathrm{TPC}$ - $y_\mathrm{TPC}$ plane together with the circular trajectory. The right panel shows the corresponding Hough curves in the $(\theta,r_d)$ space for a fixed momentum hypothesis. Curves generated from different hits intersect at a common point corresponding to the true circle parameters. In the actual implementation, the search is performed in the three-dimensional Hough space $(r_d,\theta,p)$ with the following binning:
 
 | Axis | Bins | Range | Bin Width |
 |------|------|--------|-----------|
@@ -419,7 +413,7 @@ $$
 
 are accepted and filled into the Hough accumulator.
 
-This check ensures that only geometrically valid circle solutions contribute to `histCircle(rd, theta, p)`.
+This check ensures that only geometrically valid circle solutions.
 
 After all hits are processed, the bin with the largest number of entries is selected as the circle candidate. The corresponding circle parameters are converted into
 
@@ -431,16 +425,12 @@ HelixPar[kHelixCy]
 
 which are used in the subsequent longitudinal reconstruction.
 
-## Y-Theta Hough Transform
-
-After the circle candidate is determined in the transverse plane, the longitudinal motion of the helix is reconstructed by `HoughTransformLineYTheta()`.
-
-### Coordinate Definition
+## Helix Linearization in the $(s,z_\mathrm{TPC})$ Plane
 
 For each hit, the azimuthal angle around the reconstructed circle center is calculated as
 
 $$
-\phi =\mathrm{atan2}\left(z_\mathrm{TPC}-C_y,\,x_\mathrm{TPC}-C_x\right).
+\phi =\mathrm{tan}^{-1}\frac{y_\mathrm{TPC}-C_y}{x_\mathrm{TPC}-C_x}.
 $$
 
 The arc-length coordinate along the circle is then defined as
@@ -452,21 +442,19 @@ $$
 The helix trajectory is projected onto the
 
 $$
-(s,\; y_\mathrm{TPC})
+(s,z_\mathrm{TPC})
 $$
 
-plane, where the motion becomes approximately linear:
+plane, where the motion becomes linear:
 
 $$
-y_\mathrm{TPC}=Z_0+D_z s.
+z_\mathrm{TPC}=Z_0+D_z s.
 $$
 
 where
 
-- $Z_0$ : intercept along the $y_\mathrm{TPC}$ axis
-- $D_z$ : longitudinal slope of the helix
-
-Although the function name is `HoughTransformLineYTheta()`, the transform is actually performed in the $(s,y_\mathrm{TPC})$ plane, where $s=R\phi$.
+- $Z_0$ : intercept along the $z_\mathrm{TPC}$ axis
+- $D_z$ : longitudinal slope of the helix.
 
 ## Hit Selection
 
@@ -475,7 +463,7 @@ Before performing the Hough transform, hits are required to be consistent with t
 The radial distance from the reconstructed circle center is calculated as
 
 $$
-r_\mathrm{cal}=\sqrt{(x_\mathrm{TPC}-C_x)^2+(z_\mathrm{TPC}-C_y)^2}.
+r_\mathrm{cal}=\sqrt{(x_\mathrm{TPC}-C_x)^2+(y_\mathrm{TPC}-C_y)^2}.
 $$
 
 Only hits satisfying
@@ -493,13 +481,13 @@ The parameter `MaxHoughWindow` therefore defines the maximum allowed deviation f
 The linear relation
 
 $$
-y_\mathrm{TPC}=Z_0+D_z s
+z_\mathrm{TPC}=Z_0+D_z s
 $$
 
 is transformed into the normal form
 
 $$
-\rho=s\cos\theta+y_\mathrm{TPC}\sin\theta .
+\rho=s\cos\theta+z_\mathrm{TPC}\sin\theta .
 $$
 
 For each selected hit, $\theta$ is scanned over the predefined range and the corresponding $\rho$ value is calculated.
