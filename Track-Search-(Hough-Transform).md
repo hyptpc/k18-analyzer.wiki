@@ -281,7 +281,7 @@ where
 The radius is related to the particle momentum through the Lorentz force:
 
 $$
-R=\frac{p}{0.299792458\,B},
+R=\frac{p}{0.299792458\ B},
 $$
 
 where
@@ -346,7 +346,7 @@ $$
 the circle condition
 
 $$
-(x_\mathrm{TPC}-C_x)^2+(z_\mathrm{TPC}-C_y)^2=R^2
+(x_\mathrm{TPC}-C_x)^2+(y_\mathrm{TPC}-C_y)^2=R^2
 $$
 
 can be rewritten as
@@ -358,7 +358,7 @@ $$
 where
 
 $$
-a=2(R+r_d)z_\mathrm{TPC},
+a=2(R+r_d)y_\mathrm{TPC},
 $$
 
 $$
@@ -366,7 +366,7 @@ b=2(R+r_d)x_\mathrm{TPC},
 $$
 
 $$
-c=-(r_d^2+2Rr_d+x_\mathrm{TPC}^2+z_\mathrm{TPC}^2).
+c=-(r_d^2+2Rr_d+y_\mathrm{TPC}^2+z_\mathrm{TPC}^2).
 $$
 
 By defining
@@ -402,7 +402,7 @@ Both solutions are normalized to the range $[-\pi,\pi]$.
 For each solution, the circle center is reconstructed and the hit-to-center distance is recalculated:
 
 $$
-r_\mathrm{rec}=\sqrt{(x_\mathrm{TPC}-C_x)^2+(z_\mathrm{TPC}-C_y)^2}.
+r_\mathrm{rec}=\sqrt{(x_\mathrm{TPC}-C_x)^2+(y_\mathrm{TPC}-C_y)^2}.
 $$
 
 Only solutions satisfying
