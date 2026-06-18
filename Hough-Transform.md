@@ -119,7 +119,7 @@ $$
 
 are selected.
 
-The parameter $\mathrm{MaxHoughWindowY}$ controls the hit-association window used before performing the second Hough transform. This requirement suppresses accidental contributions from neighboring tracks and detector noise and reduces the number of hits considered in the subsequent Y-Z or Y-X Hough transform.
+The parameter `MaxHoughWindowY` controls the hit-association window used before performing the second Hough transform. This requirement suppresses accidental contributions from neighboring tracks and detector noise and reduces the number of hits considered in the subsequent Y-Z or Y-X Hough transform.
 
 ## Selection of the Second Projection
 
