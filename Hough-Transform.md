@@ -16,11 +16,9 @@ $$
 $$
 
 
-### Line Representation
+### Line Parameterization
 
-A straight track is represented by
-
-#### X-Z Projection
+A straight track in the $x-z$ projection can be represented as
 
 $$
 x = p_0 + p_2 z
@@ -29,9 +27,9 @@ $$
 where
 
 - $p_0$ : x intercept
-- $p_2$ : slope in the \(x-z\) plane
+- $p_2$ : slope in the $x-z$ plane
 
-#### Y-Z Projection
+Similarly, for the $y-z$ projection,
 
 $$
 y = p_1 + p_3 z
@@ -40,24 +38,16 @@ $$
 where
 
 - $p_1$ : y intercept
-- $p_3$ : slope in the \(y-z\) plane
+- $p_3$ : slope in the $y-z$ plane
 
 The complete three-dimensional track seed is obtained by combining the two projected tracks.
 
-### Normal Form Representation
-
-Although a straight line can be written as
-
-$$
-x = p_0 + p_2 z ,
-$$
-
-this representation is not suitable for the Hough transform because the slope becomes undefined for vertical tracks.
+Although a straight line can be written in the slope-intercept form, this representation is not suitable for the Hough transform because the slope becomes undefined for vertical tracks.
 
 Instead, the Hough transform uses the normal form
 
 $$
-\rho = z\cos\theta + x\sin\theta .
+\rho = z\cos\theta + x\sin\theta ,
 $$
 
 where
@@ -66,6 +56,14 @@ where
 - $\theta$ is the angle of the normal vector with respect to the $z$ axis.
 
 Using $(\rho,\theta)$ allows all straight lines to be represented uniformly, including nearly vertical tracks.
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/hough_xz_example.png" width="70%"/>
+</div>
+
+For each hit position $(z,x)$, $\theta$ is scanned over the predefined range and the corresponding $\rho$ value is calculated. The resulting $(\rho,\theta)$ pairs are filled into the Hough accumulator. As shown in the figure above, a single hit in the $x-z$ plane produces a sinusoidal curve in the Hough space. Therefore, hits belonging to the same physical track generate curves intersecting at a common point. This intersection appears as a local maximum in the accumulator and is identified as a track candidate.
+
+The parameters $(\rho,\theta)$ are used only for track candidate identification. After a peak is found, hits associated with the candidate are selected and refitted in the original coordinate space. Consequently, the final track is represented by the parameters $(p_0,p_1,p_2,p_3)$ rather than $(\rho,\theta)$.
 
 ### Hough Parameterization
 
