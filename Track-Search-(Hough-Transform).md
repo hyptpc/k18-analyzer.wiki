@@ -260,20 +260,20 @@ The helix search uses the HypTPC local coordinate system described in the [[Posi
 
 All positions are expressed in millimeters (mm).
 
-## Circle Hough Transform in $x_\mathrm{TPC}$ - $z_\mathrm{TPC}$ Plane
+## Circle Hough Transform in $x_\mathrm{TPC}$ - $Y_\mathrm{TPC}$ Plane
 
-Charged particles moving in a magnetic field follow a circular trajectory in the transverse plane. The helix search therefore begins by identifying circular track candidates in the $x_\mathrm{TPC}$ - $z_\mathrm{TPC}$ plane.
+Charged particles moving in a magnetic field follow a circular trajectory in the transverse plane. The helix search therefore begins by identifying circular track candidates in the $x_\mathrm{TPC}$ - $Y_\mathrm{TPC}$ plane.
 
 The trajectory is described by
 
 $$
-(x_\mathrm{TPC}-C_x)^2+(z_\mathrm{TPC}-C_y)^2=R^2,
+(x_\mathrm{TPC}-C_x)^2+(y_\mathrm{TPC}-C_y)^2=R^2,
 $$
 
 where
 
 - $C_x$ : circle-center position along the $x_\mathrm{TPC}$ axis
-- $C_y$ : circle-center position along the $z_\mathrm{TPC}$ axis
+- $C_y$ : circle-center position along the $y_\mathrm{TPC}$ axis
 - $R$ : radius of curvature
 
 The radius is related to the particle momentum through the Lorentz force:
@@ -318,7 +318,7 @@ $$
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/hough_circlexz_example.png" width="70%"/>
 </div>
 
-The left panel shows hit positions in the $x_\mathrm{TPC}$ - $z_\mathrm{TPC}$ plane together with the circular trajectory. The right panel shows the corresponding Hough curves in the $(\theta,r_d)$ space for a fixed momentum hypothesis. Curves generated from different hits intersect at a common point corresponding to the true circle parameters. In the actual implementation, the search is performed in the three-dimensional Hough space $(r_d,\theta,p)$.
+The left panel shows hit positions in the $x_\mathrm{TPC}$ - $y_\mathrm{TPC}$ plane together with the circular trajectory. The right panel shows the corresponding Hough curves in the $(\theta,r_d)$ space for a fixed momentum hypothesis. Curves generated from different hits intersect at a common point corresponding to the true circle parameters. In the actual implementation, the search is performed in the three-dimensional Hough space $(r_d,\theta,p)$.
 
 The accumulator is implemented as
 
