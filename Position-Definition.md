@@ -38,6 +38,16 @@ $$
 </div>
 The HypTPC origin is defined at the target center.
 
+The SHS coordinate system is located 150.071 mm upstream of the FF coordinate system. In addition, the target center is positioned 143.0 mm upstream of the SHS center along the beam direction.
+
+Therefore, the target center is located
+
+$$
+150.071 + 143.0 = 293.071
+$$
+
+upstream of the FF origin.
+
 For tracking convenience, the local coordinate system is defined as
 
 $$
