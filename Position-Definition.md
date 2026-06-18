@@ -11,7 +11,14 @@ All detector positions and transport matrices are ultimately defined with respec
 
 The FF coordinate system is illustrated by the red axes in the figure.
 
+## SHS Coordinate System
+The Superconducting Hyperon Spectrometer (SHS) coordinate system is defined relative to the FF coordinate system.
 
+The SHS origin is shifted only along the beam direction:
+```
+z_{\mathrm{SHS}}=z_{\mathrm{FF}}-150.071~\mathrm{mm}
+```
+while the x and y coordinates remain unchanged.
 
 
 <div align="center">
