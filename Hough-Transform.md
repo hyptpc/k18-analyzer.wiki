@@ -48,9 +48,7 @@ The straight-track search consists of two consecutive Hough transforms. First, t
 ### Coordinate System
 
 $$
-(x_\mathrm{TPC\ linear},y_\mathrm{TPC\ linear},z_\mathrm{TPC\ linear})
-=
-(x_\mathrm{FF},y_\mathrm{FF},z_\mathrm{FF}-293.071)
+(x_\mathrm{TPC\ linear},y_\mathrm{TPC\ linear},z_\mathrm{TPC\ linear})=(x_\mathrm{FF},y_\mathrm{FF},z_\mathrm{FF}-293.071)
 $$
 
 ### X-Z Hough Transform
