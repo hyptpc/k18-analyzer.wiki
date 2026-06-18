@@ -262,7 +262,7 @@ FitTrack()
 
 The helix search uses the HypTPC local coordinate system described in the [[Position Definition]] page.
 
-The circular motion in the transverse $x_\mathrm{TPC}$ - $y_\mathrm{TPC}$ plane is parameterized by the circle center $(C_x,C_y)$ and radius $R$. The trajectory is then transformed into the arc-length coordinate$s = R(\phi-\phi_0)$, allowing the helix to be represented as a straight line in the $(s,z_\mathrm{TPC})$ plane.
+The circular motion in the transverse $x_\mathrm{TPC}$ - $y_\mathrm{TPC}$ plane is parameterized by the circle center $(C_x,C_y)$ and radius $R$. The trajectory is then transformed into the arc-length coordinate $s = R(\phi-\phi_0)$, allowing the helix to be represented as a straight line in the $(s,z_\mathrm{TPC})$ plane.
 
 The upper-left panel shows the transverse circular trajectory, the lower-left panel shows the corresponding $(s,z_\mathrm{TPC})$ projection, and the right panel illustrates the resulting three-dimensional helix trajectory in the HypTPC local coordinate system.
 
