@@ -110,7 +110,7 @@ Parameters related to unpacker decoding.
 **TPC Hough Transformation**
 |parameter | value| description|
 |-|-|-|
-|MaxHoughWindow|10||
+|MaxHoughWindow|10|[[Track Search (Hough Transform)#Helix-track#Hit Association]]|
 |MaxHoughWindowY|10|[[Track Search (Hough Transform)#Straight-track#Hit Association]]|
 
 **TPC Vertex**
