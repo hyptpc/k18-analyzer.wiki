@@ -44,19 +44,47 @@ where
 
 The complete three-dimensional track seed is obtained by combining the two projected tracks.
 
-### Hough Parameterization
+### Normal Form Representation
 
-For a hit position $(z,x)$, a straight line is represented in the normal form as
+Although a straight line can be written as
+
+$$
+x = p_0 + p_2 z ,
+$$
+
+this representation is not suitable for the Hough transform because the slope becomes undefined for vertical tracks.
+
+Instead, the Hough transform uses the normal form
 
 $$
 \rho = z\cos\theta + x\sin\theta .
 $$
 
-For each hit, $\theta$ is scanned over the predefined range, and the corresponding $\rho$ value is calculated using the equation above.
+where
 
-The calculated $(\rho,\theta)$ pairs are accumulated in the Hough space. Repeating this procedure for all hits produces an accumulator map in which track candidates appear as local maxima.
+- $\rho$ is the perpendicular distance from the origin to the line,
+- $\theta$ is the angle of the normal vector with respect to the $z$ axis.
 
-The same procedure is applied to the $y-z$ plane by replacing $x$ with $y$.
+Using $(\rho,\theta)$ allows all straight lines to be represented uniformly, including nearly vertical tracks.
+
+### Hough Parameterization
+
+For a hit position $(z,x)$, the Hough parameters are related by
+
+$$
+\rho = z\cos\theta + x\sin\theta .
+$$
+
+For each hit, $\theta$ is scanned over the predefined range and the corresponding $\rho$ value is calculated. The resulting $(\rho,\theta)$ pairs are filled into a two-dimensional Hough accumulator implemented as a histogram.
+
+The current implementation uses the following binning:
+
+| Axis | Range | Bins | Bin Width |
+|--------|--------|--------|--------|
+| $\theta$ | $0^\circ$ – $180^\circ$ | 360 | $0.5^\circ$ |
+| $\rho$ | $-720$ – $720$ mm | 720 | $2$ mm |
+
+After all hits are processed, bins with large entries correspond to potential straight-line track candidates.
 
 
 ## Helix-track Hough Transform
