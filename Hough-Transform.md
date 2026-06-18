@@ -8,9 +8,39 @@ Instead of fitting all hits directly, the algorithm first searches for track can
 ## Straight-track Hough Transform
 ```
 TPCTrackSearch::HighMomHelixTrackSearch()
-HoughTransform::HoughTransFormLineXZ()
-HoughTransform::HoughTransFormLineYZ()
+├── HoughTransform::HoughTransFormLineXZ()
+├── HoughTransform::HoughTransFormLineYZ()
+└── HoughTransform::HoughTransformLineYX()
 ```
+```
+TPC Hits
+   │
+   ▼
+HoughTransformLineXZ()
+   │
+   ▼
+x = p₀ + p₂z
+   │
+   ▼
+Hit Association
+(d < MaxHoughWindowY)
+   │
+   ├───────────────┐
+   │               │
+   ▼               ▼
+|p₂| < 1      |p₂| ≥ 1
+   │               │
+   ▼               ▼
+HoughLineYZ()  HoughLineYX()
+   │               │
+   └───────┬───────┘
+           ▼
+     p₁, p₃
+           │
+           ▼
+  TPCLocalTrack
+```
+
 
 ### Coordinate System
 $$
