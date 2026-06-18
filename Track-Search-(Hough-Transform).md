@@ -332,7 +332,7 @@ with the following binning:
 |------|------|--------|-----------|
 | $r_d$ | 110 | $-110$ – $110$ mm | 2 mm |
 | $\theta$ | 720 | $-\pi$ – $\pi$ | $0.5^\circ$ |
-| $p$ | 900 | $20$ – $1550$ MeV/$c$ | 1.7 MeV/c |
+| $p$ | 900 | $20$ – $1550$ MeV/c | 1.7 MeV/c |
 
 For each hit, all valid $(r_d,\theta,p)$ combinations satisfying the circle equation are calculated and filled into the Hough accumulator. Since the circle equation yields two possible solutions for $\theta$, both solutions are evaluated and filled when valid.
 
