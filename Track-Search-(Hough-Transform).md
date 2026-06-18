@@ -262,9 +262,9 @@ All positions are expressed in millimeters (mm).
 
 ## Circle Hough Transform in $x_\mathrm{TPC}$ - $z_\mathrm{TPC}$ Plane
 
-The circular motion of a charged particle in the magnetic field is reconstructed in the transverse plane.
+Charged particles moving in a magnetic field follow a circular trajectory in the transverse plane. The helix search therefore begins by identifying circular track candidates in the $x_\mathrm{TPC}$ - $z_\mathrm{TPC}$ plane.
 
-The trajectory is represented as
+The trajectory is described by
 
 $$
 (x_\mathrm{TPC}-C_x)^2+(z_\mathrm{TPC}-C_y)^2=R^2,
@@ -274,22 +274,21 @@ where
 
 - $C_x$ : circle-center position along the $x_\mathrm{TPC}$ axis
 - $C_y$ : circle-center position along the $z_\mathrm{TPC}$ axis
-- $R$ : helix radius
+- $R$ : radius of curvature
 
-The radius is related to the particle momentum through
-
-$$
-R = \frac{p}{cB},
-$$
-
-or equivalently,
+The radius is related to the particle momentum through the Lorentz force:
 
 $$
-p = RcB.
+R=\frac{p}{0.299792458\,B},
 $$
 
-Therefore, the Hough transform searches for a circle in the
-$x_\mathrm{TPC}$-$z_\mathrm{TPC}$ plane while simultaneously determining the corresponding momentum.
+where
+
+- $R$ is expressed in mm,
+- $p$ is the particle momentum in MeV/c,
+- $B$ is the magnetic field strength in T.
+
+Therefore, the circle Hough transform simultaneously searches for the track curvature and the corresponding momentum.
 
 ## Circle Hough Parameterization
 
@@ -305,12 +304,6 @@ where
 - $\theta$ : circle-center angle
 - $p$ : momentum hypothesis
 
-For a given momentum hypothesis,
-
-$$
-R=\frac{p}{cB}.
-$$
-
 The circle center is parameterized as
 
 $$
@@ -321,7 +314,11 @@ $$
 C_y=(R+r_d)\sin\theta.
 $$
 
-For each hit, all possible $(r_d,\theta,p)$ combinations satisfying the circle equation are calculated and filled into the Hough accumulator.
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/hough_circlexz_example.png" width="70%"/>
+</div>
+
+The left panel shows hit positions in the $x_\mathrm{TPC}$ - $z_\mathrm{TPC}$ plane together with the circular trajectory. The right panel shows the corresponding Hough curves in the $(\theta,r_d)$ space for a fixed momentum hypothesis. Curves generated from different hits intersect at a common point corresponding to the true circle parameters. In the actual implementation, the search is performed in the three-dimensional Hough space $(r_d,\theta,p)$.
 
 The accumulator is implemented as
 
@@ -329,25 +326,17 @@ The accumulator is implemented as
 histCircle(rd, theta, p)
 ```
 
-For each valid solution, the corresponding bin is filled. Since the circle equation provides two possible solutions, both solutions are checked and filled when valid.
+with the following binning:
 
-After all hits are processed, the bin with the largest number of entries is selected as the circle candidate.
+| Axis | Bins | Range | Bin Width |
+|------|------|--------|-----------|
+| $r_d$ | 110 | $-110$ – $110$ mm | 2 mm |
+| $\theta$ | 720 | $-\pi$ – $\pi$ | $0.5^\circ$ |
+| $p$ | 900 | $20$ – $1550$ MeV/$c$ | 1.7 MeV/c |
 
-The corresponding helix parameters are obtained from the Hough maximum:
+For each hit, all valid $(r_d,\theta,p)$ combinations satisfying the circle equation are calculated and filled into the Hough accumulator. Since the circle equation yields two possible solutions for $\theta$, both solutions are evaluated and filled when valid.
 
-$$
-R = \frac{p}{cB},
-$$
-
-$$
-C_x=(R+r_d)\cos\theta,
-$$
-
-$$
-C_y=(R+r_d)\sin\theta.
-$$
-
-These parameters are stored as
+After all hits are processed, the bin with the largest number of entries is selected as the circle candidate. The corresponding circle parameters are converted into
 
 ```cpp
 HelixPar[kHelixR]
@@ -355,7 +344,7 @@ HelixPar[kHelixCx]
 HelixPar[kHelixCy]
 ```
 
-and are used in the subsequent longitudinal reconstruction.
+which are used in the subsequent longitudinal reconstruction.
 
 ## Y-Theta Hough Transform
 
