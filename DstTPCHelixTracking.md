@@ -28,7 +28,7 @@ This procedure is intended for high-momentum charged particles, which are only w
 
 Only clusters containing more than `MinLayerTPC` layers are considered.
 
-The initial straight-track search is performed using the procedure described in the [[Track Search (Hough Transform)#Straight-track Hough Transform]] page.
+The initial straight-track search is performed using the procedure described in the [[Track Search (Hough Transform)#Straight-track]] page.
 
 ### HelixTrackSearch
 ### CalcTracks
