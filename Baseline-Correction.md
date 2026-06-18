@@ -1,6 +1,6 @@
 Baseline fitting is needed to clearly separate noise and signal peaks in TPC waveforms.
 
-### Baseline definition
+## Baseline definition
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_evt1.png" width="90%"/>
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_evt2.png" width="90%"/>
