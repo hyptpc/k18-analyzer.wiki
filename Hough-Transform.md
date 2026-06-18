@@ -51,7 +51,7 @@ $$
 (x_\mathrm{TPC\ linear},y_\mathrm{TPC\ linear},z_\mathrm{TPC\ linear})=(x_\mathrm{FF},y_\mathrm{FF},z_\mathrm{FF}-293.071)
 $$
 
-### X-Z Hough Transform
+## X-Z Hough Transform
 
 A straight track in the $x-z$ projection is represented as
 
