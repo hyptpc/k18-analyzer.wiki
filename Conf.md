@@ -111,7 +111,7 @@ Parameters related to unpacker decoding.
 |parameter | value| description|
 |-|-|-|
 |MaxHoughWindow|10||
-|MaxHoughWindowY|10||
+|MaxHoughWindowY|10|[[HoughTransform#Hit Association]]|
 
 **TPC Vertex**
 |parameter | value| description|
