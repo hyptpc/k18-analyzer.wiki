@@ -23,7 +23,13 @@ TPCAnalyzer::TrackSearchTPCHelix()
 ```
 
 ### HighMomHelixTrackSearch
-Only clusters with more than `MinLayerTPC` layers are used. 
+
+This procedure is intended for high-momentum charged particles, which are only weakly deflected by the magnetic field and therefore appear approximately as straight tracks in the HypTPC. In particular, non-interacting beam particles are typically reconstructed in this category.
+
+Only clusters containing more than `MinLayerTPC` layers are considered.
+
+The initial straight-track search is performed using the procedure described in the [[Hough Transform#Straight-track Hough Transform]] page.
+
 ### HelixTrackSearch
 ### CalcTracks
 ### RestoreFragmentedTracks
