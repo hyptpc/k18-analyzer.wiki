@@ -15,7 +15,6 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
   * [[DCTDC]]
   * [[DCDRFT]]
   * [[DCGEO]]
-  * [[CMAP BLC]]
 * [[TPC]]
   * [[Position Definition]]
   * [[TPC RawHit Condition]]
