@@ -5,7 +5,7 @@ The Hough transform is used for track finding in the HypTPC.
 Instead of fitting all hits directly, the algorithm first searches for track candidates in a transformed parameter space. A track appears as a peak in the Hough accumulator.
 
 
-# Straight-track Hough Transform
+# Straight-track Hough
 ```
 TPCTrackSearch::HighMomHelixTrackSearch()
 ├── HoughTransform::HoughTransFormLineXZ()
@@ -212,6 +212,6 @@ $$
 
 These parameters are stored in `TPCLocalTrack` and are used in the subsequent tracking procedure.
 
-# Helix-track Hough Transform
+# Helix-track
 ## Coordinate System
 **HypTPC local coordinate system** described in the [Position Definition](Position-Definition) page
