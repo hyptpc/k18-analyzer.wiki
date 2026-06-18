@@ -1,18 +1,18 @@
-## Overview
+# Overview
 
 The Hough transform is used for track finding in the HypTPC.
 
 Instead of fitting all hits directly, the algorithm first searches for track candidates in a transformed parameter space. A track appears as a peak in the Hough accumulator.
 
 
-## Straight-track Hough Transform
+# Straight-track Hough Transform
 ```
 TPCTrackSearch::HighMomHelixTrackSearch()
 ├── HoughTransform::HoughTransFormLineXZ()
 ├── HoughTransform::HoughTransFormLineYZ()
 └── HoughTransform::HoughTransformLineYX()
 ```
-### Reconstruction Flow
+## Reconstruction Flow
 
 ```text
 TPC Hits
@@ -45,7 +45,7 @@ HoughLineYZ()  HoughLineYX()
 
 The straight-track search consists of two consecutive Hough transforms. First, the track candidate is identified in the $x-z$ projection. The resulting track parameters are then used to select compatible hits before performing a second Hough transform in either the $y-z$ or $y-x$ projection. The final straight-track seed is represented by the parameters $(p_0,p_1,p_2,p_3)$.
 
-### Coordinate System
+## Coordinate System
 
 $$
 (x_\mathrm{TPC\ linear},y_\mathrm{TPC\ linear},z_\mathrm{TPC\ linear})=(x_\mathrm{FF},y_\mathrm{FF},z_\mathrm{FF}-293.071)
@@ -98,7 +98,7 @@ $$
 x = p_0 + p_2 z .
 $$
 
-### Hit Association
+## Hit Association
 
 After the X-Z candidate is found, only hits located close to the candidate track are used in the second Hough transform.
 
@@ -121,7 +121,7 @@ are selected.
 
 The parameter $\mathrm{MaxHoughWindowY}$ controls the hit-association window used before performing the second Hough transform. This requirement suppresses accidental contributions from neighboring tracks and detector noise and reduces the number of hits considered in the subsequent Y-Z or Y-X Hough transform.
 
-### Selection of the Second Projection
+## Selection of the Second Projection
 
 The choice of the second projection is determined by the slope obtained from the X-Z Hough transform.
 
@@ -130,7 +130,7 @@ The choice of the second projection is determined by the slope obtained from the
 
 This selection avoids numerical instability when the track becomes nearly vertical in the $y-z$ plane.
 
-### Y-Z Hough Transform
+## Y-Z Hough Transform
 
 For tracks satisfying
 
@@ -154,7 +154,7 @@ $$
 
 The accumulator uses the same binning as the X-Z transform. The Hough peak is converted back to the parameters $(p_1,p_3)$.
 
-### Y-X Hough Transform
+## Y-X Hough Transform
 
 For tracks satisfying
 
@@ -212,6 +212,6 @@ $$
 
 These parameters are stored in `TPCLocalTrack` and are used in the subsequent tracking procedure.
 
-## Helix-track Hough Transform
-### Coordinate System
+# Helix-track Hough Transform
+## Coordinate System
 **HypTPC local coordinate system** described in the [Position Definition](Position-Definition) page
