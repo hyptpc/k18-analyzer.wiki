@@ -7,9 +7,11 @@ Instead of fitting all hits directly, the algorithm first searches for track can
 
 ## Straight-track Hough Transform
 ```
+TPCTrackSearch::HighMomHelixTrackSearch()
 HoughTransform::HoughTransFormLineXZ()
 HoughTransform::HoughTransFormLineYZ()
 ```
+
 ### Coordinate System
 $$
 (x_\mathrm{TPC\ linear},y_\mathrm{TPC\ linear},z_\mathrm{TPC\ linear})=(x_\mathrm{FF},y_\mathrm{FF},z_\mathrm{FF}-293.071)
