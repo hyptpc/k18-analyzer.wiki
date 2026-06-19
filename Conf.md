@@ -94,7 +94,7 @@ Parameters related to unpacker decoding.
 |parameter | value| description|
 |-|-|-|
 |MinCDeTPC| 90|[[DstTPCHelixTracking#Hit, Cluster Reconstruction]]|
-|MinLayerTPC| 8 | |
+|MinLayerTPC| 8 |[[Track Search (Hough Transform)]]|
 |BeamThroughTPC|0||
 |ExclusiveTracking|0||
 
@@ -110,8 +110,8 @@ Parameters related to unpacker decoding.
 **TPC Hough Transformation**
 |parameter | value| description|
 |-|-|-|
-|MaxHoughWindow|10|[[Track Search (Hough Transform)#Helix-track#Hit Association]]|
-|MaxHoughWindowY|10|[[Track Search (Hough Transform)#Straight-track#Hit Association]]|
+|MaxHoughWindow|10|[[Track Search (Hough Transform)#Helix-track#Hit Association]]<br>[[Track Search (Hough Transform)#Helix-track#Track Construction]]|
+|MaxHoughWindowY|10|[[Track Search (Hough Transform)#Straight-track#Hit Association]]<br>[[Track Search (Hough Transform)#Helix-track#Track Construction]]|
 
 **TPC Vertex**
 |parameter | value| description|
