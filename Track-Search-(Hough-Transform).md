@@ -216,7 +216,9 @@ These parameters are stored in `TPCLocalTrack` and are used in the subsequent tr
 ```
 TPCTrackSearch::HelixTrackSearch()
 ├── HoughTransform::HoughTransFormCircleXZ()
-└── HoughTransform::HoughTransFormLineYTheta()
+├── HoughTransform::HoughTransFormLineYTheta()
+├── TPCTrackSearch::MakeHelixTrack()
+└── TPCTrackSearch::FitTrack()
 ```
 The helix-track searching is used for charged particles whose trajectories are significantly bent by the magnetic field.
 
@@ -540,31 +542,42 @@ HelixPar[kHelixCy]
 
 obtained from the previous step.
 
+
 ## Track Construction
 
-After both Hough transforms are completed, a helix-track object is created:
+After the circle and longitudinal Hough transforms are completed, the reconstructed helix parameters are used to build a track candidate.
+
+The reconstructed helix parameters obtained from the circle and longitudinal Hough transforms are used to assign TPC hits to the track candidate.
+
+During this step, the same criteria used in the Hough search are applied once again to confirm the hit assignment. In the $(x_\mathrm{TPC},y_\mathrm{TPC})$ plane, the consistency between each hit and the reconstructed circle is checked using `MaxHoughWindow`.
+
+For the longitudinal projection, the hit position is transformed into the $(s,z_\mathrm{TPC})$ coordinate system using the reconstructed helix parameters. The distance between the hit and the reconstructed straight-line trajectory,
+
+$$
+z_\mathrm{TPC}=Z_0+D_zs,
+$$
+
+is then evaluated. Only hits within `MaxHoughWindowY` from the line are assigned to the track. To account for the periodic nature of the helix, neighboring turns corresponding to $\pm2\pi$ rotations are also checked during this procedure.
+
+Candidates containing large gaps between neighboring cluster groups are separated when the gap exceeds
 
 ```cpp
-TPCLocalTrackHelix *track = new TPCLocalTrackHelix();
-track->SetParam(HelixPar);
+MaxGapBtwClusters = 100.0 // [mm]
 ```
 
-The candidate is then processed by
+This procedure helps to split disconnected cluster groups that may have been merged into a single track candidate during the Hough search.
+
+Possible merged tracks near the target region are also examined and separated before further processing.
+
+Finally, tracks with an excessive number of assigned hits are rejected:
 
 ```cpp
-MakeHelixTrack()
+ReservedNumOfHits = 32 * 10 = 320
 ```
 
-which performs hit assignment and track-quality checks.
+This requirement corresponds to approximately ten hits per TPC layer and is intended to suppress candidates formed by noise accumulation or incorrectly reconstructed trajectories.
 
-The main Hough-window parameters used in this procedure are
-
-| Parameter | Description |
-|------------|------------|
-| `MaxHoughWindow` | Maximum allowed difference between the hit radius and the reconstructed helix radius |
-| `MaxHoughWindowY` | Maximum allowed perpendicular distance used during helix hit assignment |
-
-Candidates failing these requirements are rejected.
+Only candidates that pass all quality checks are retained for the subsequent helix fitting procedure.
 
 ## Duplicate Check
 
