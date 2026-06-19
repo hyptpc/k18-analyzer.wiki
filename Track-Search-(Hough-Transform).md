@@ -595,12 +595,12 @@ During the extension procedure, clusters are added only when they satisfy the tr
 
 The main parameters controlling this procedure are
 
-| Parameter | Description |
-|------------|------------|
-| `MaxFitSteps` | Maximum number of fit-and-extension iterations |
-| `MaxGapBtwClusters` | Maximum allowed gap between neighboring clusters before the track is split |
-| `MinNumOfHits` | Minimum number of hits required for a valid track |
-| `ReservedNumOfHits` | Maximum allowed number of associated hits (320 by default) |
+| Parameter | Value | Description |
+|------------|---|------------|
+| `MaxFitSteps` | 10 | Maximum number of fit-and-extension iterations |
+| `MaxGapBtwClusters` | 100 mm| Maximum allowed gap between neighboring clusters before the track is split |
+| `MinNumOfHits` | `MinLayerTPC` | Minimum number of hits required for a valid track |
+| `ReservedNumOfHits` | 320 | Maximum allowed number of associated hits |
 
 The fitting procedure terminates when
 
