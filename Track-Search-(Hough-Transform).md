@@ -98,7 +98,7 @@ $$
 x = p_0 + p_2 z .
 $$
 
-## Hit Association
+### Hit Association
 
 After the X-Z candidate is found, only hits located close to the candidate track are used in the second Hough transform.
 
@@ -296,7 +296,7 @@ where
 
 Therefore, the circle Hough transform simultaneously searches for the track curvature and the corresponding momentum.
 
-## Circle Hough Parameterization
+### Circle Hough Parameterization
 
 The circle Hough space is defined by
 
@@ -333,7 +333,7 @@ The left panel shows hit positions in the $x_\mathrm{TPC}$ - $y_\mathrm{TPC}$ pl
 | $p$ | 900 | $20$ – $1550$ MeV/c | 1.7 MeV/c |
 
 
-## Circle Equation Check
+### Circle Equation Check
 
 For each hit and each $(r_d,p)$ hypothesis, the possible circle-center angle $\theta$ is calculated from the circle equation.
 
@@ -460,7 +460,7 @@ where
 - $Z_0$ : intercept along the $z_\mathrm{TPC}$ axis
 - $D_z$ : longitudinal slope of the helix.
 
-## Hit Selection
+### Hit Selection
 
 Before performing the Hough transform, hits are required to be consistent with the circle candidate found in the previous step.
 
@@ -480,7 +480,7 @@ are used in the longitudinal reconstruction.
 
 The parameter `MaxHoughWindow` therefore defines the maximum allowed deviation from the reconstructed helix radius.
 
-## Hough Parameterization
+### Hough Parameterization
 
 The linear relation
 
