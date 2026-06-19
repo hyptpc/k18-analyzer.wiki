@@ -505,7 +505,7 @@ The resulting $(\rho,\theta)$ pairs are filled into the Hough accumulator with t
 
 and the bin with the largest number of entries is selected as the track candidate.
 
-## Recovery of Helix Parameters
+### Recovery of Helix Parameters
 
 The Hough maximum provides
 
