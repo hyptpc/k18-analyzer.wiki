@@ -602,10 +602,6 @@ The main parameters controlling this procedure are
 | `MinNumOfHits` | Minimum number of hits required for a valid track |
 | `ReservedNumOfHits` | Maximum allowed number of associated hits (320 by default) |
 
-If a large gap is found between neighboring clusters, the track is split into separate segments using `MaxGapBtwClusters`.
-
-After each fitting step, additional quality checks are performed. Tracks with too few hits are rejected. Tracks containing an excessive number of associated hits are also rejected, since such candidates are typically produced by noise hits or incorrect hit assignments.
-
 The fitting procedure terminates when
 
 - no additional clusters can be attached,
