@@ -585,21 +585,31 @@ After a valid helix candidate is found, the Hough bins are compared with previou
 
 If the same Hough-space maximum has already been used, the candidate is rejected as a duplicate track.
 
-## Final Fitting
+## Final Track Fitting
 
-The Hough transform is used only for helix-track candidate finding.
+The helix candidate obtained from the Hough transforms is refined through an iterative fitting and hit-extension procedure.
 
-The selected candidate is passed to
+Starting from the initial Hough candidate, the track parameters are fitted and nearby unassigned clusters are searched for. Newly associated clusters are added to the track, and the fit is repeated. This process continues until no additional clusters can be assigned or the maximum number of fitting iterations is reached.
 
-```cpp
-FitTrack(track,
-         Houghflag,
-         ClCont,
-         TrackCont,
-         TrackContFailed,
-         MinNumOfHits);
-```
+During the extension procedure, clusters are added only when they satisfy the track-quality requirements defined by the current helix parameters. The fitting and extension cycle therefore gradually improves the track parameters while increasing the number of associated hits.
 
-which determines the final track parameters.
+The main parameters controlling this procedure are
 
-Therefore, the Hough transform provides the initial helix-track seed, while the final track parameters are obtained from the subsequent fitting process.
+| Parameter | Description |
+|------------|------------|
+| `MaxFitSteps` | Maximum number of fit-and-extension iterations |
+| `MaxGapBtwClusters` | Maximum allowed gap between neighboring clusters before the track is split |
+| `MinNumOfHits` | Minimum number of hits required for a valid track |
+| `ReservedNumOfHits` | Maximum allowed number of associated hits (320 by default) |
+
+If a large gap is found between neighboring clusters, the track is split into separate segments using `MaxGapBtwClusters`.
+
+After each fitting step, additional quality checks are performed. Tracks with too few hits are rejected. Tracks containing an excessive number of associated hits are also rejected, since such candidates are typically produced by noise hits or incorrect hit assignments.
+
+The fitting procedure terminates when
+
+- no additional clusters can be attached,
+- the maximum number of fitting iterations is reached, or
+- the track fails the quality requirements.
+
+Only tracks that satisfy all quality criteria are stored as final track candidates.
