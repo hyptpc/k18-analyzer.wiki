@@ -22,7 +22,7 @@ The distance of closest approach between the two tracks is used as the primary v
 Only vertex candidates satisfying
 
 ```text
-Closest Distance < VertexDistCut
+Closest Distance < VertexDistCut = 30 mm
 ```
 
 are retained.
