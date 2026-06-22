@@ -15,34 +15,21 @@ The closest distance between the two helices is calculated within this extended 
 
 The reconstructed vertex position is defined as the midpoint of the two closest points.
 
-## Vertex Selection
+## Vertex Candidate Validation
 
-The distance of closest approach between the two tracks is used as the primary vertex-quality criterion.
+The closest-approach point between two helix tracks is first calculated. A vertex candidate is considered valid only when the reconstructed position lies inside the TPC volume:
 
-Only vertex candidates satisfying
-
-```text
-Closest Distance < VertexDistCut = 30 mm
 ```
-
-are retained.
-
-This requirement suppresses accidental combinations of unrelated tracks and selects track pairs that are geometrically consistent with originating from a common point.
-
-
-## Fiducial Volume Requirement
-
-To reject unphysical vertices reconstructed outside the detector acceptance, the reconstructed vertex position is required to be inside the TPC fiducial volume.
-
-The current implementation requires
-
-```text
 |x_vertex| < 250 mm
 |y_vertex| < 250 mm
 |z_vertex| < 250 mm
 ```
 
-Vertices outside this region are discarded.
+Afterward, only candidates satisfying
+```
+Closest Distance < VertexDistCut = 30 mm
+```
+are stored in the vertex container.
 
 
 ## Stored Information
