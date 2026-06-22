@@ -116,7 +116,7 @@ Parameters related to unpacker decoding.
 **TPC Vertex**
 |parameter | value| description|
 |-|-|-|
-|VertexScanRange|100||
+|VertexScanRange|100|[[Vertex Search#Closest Approach Search]]|
 
 **TPC Resolution**
 |parameter | value| description|
