@@ -7,6 +7,7 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
   * [[Conf]]
   * [[Status]]
   * [[BeamFlag]]
+  * [[TriggerFlag]]
   * [[Position Definition]]
 * [[Hodoscope]]
   * [[HDPRM]]
