@@ -1,5 +1,3 @@
-# TPC dE/dx PID
-
 ## Overview
 
 The HypTPC particle identification (PID) uses the measured energy loss (`dE/dx`) and the reconstructed track momentum to distinguish charged particles traversing the P10 gas volume.
