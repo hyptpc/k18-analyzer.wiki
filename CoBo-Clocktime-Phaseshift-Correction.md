@@ -137,7 +137,7 @@ To remove this distortion, the clock phase shift is modeled as a smooth function
 The corrected clock time is defined as:
 
 $$
-T_{\mathrm{clock}}^{\mathrm{corrected}} = T_{\mathrm{clock}} - p_0 \cdot \mathrm{Freq}\left(\frac{T_{\mathrm{clock}} - p_1}{p_2}\right)
+T_{\mathrm{clock}}^{\mathrm{corrected}} = T_{\mathrm{clock}} + p_0 \cdot \mathrm{Freq}\left(\frac{T_{\mathrm{clock}} - p_1}{p_2}\right)
 $$
 - $p_0$: amplitude of the clock phase shift
 - $p_1$: phase offset
