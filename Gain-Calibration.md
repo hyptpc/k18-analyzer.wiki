@@ -129,3 +129,9 @@ further contribute to the charged-particle multiplicity and increase the angular
 <div align="center">
 <img src="fig/bethe-p10.png" width="70%">
 </div>
+
+Unlike the beam-through sample, the HTOF calibration run contains a substantial contribution from scattered particles produced in the target region. As a result, the sample includes protons, kaons, low-momentum pions, and secondary particles in addition to the beam pions.
+
+Therefore, in addition to the geometrical selections applied to the beam-through sample, an additional particle-identification requirement was introduced to preferentially select minimum-ionizing pions. Figure X shows the expected energy loss in the P10 gas as a function of momentum for various particle species. Around 1 GeV/\(c\), pions behave as minimum-ionizing particles and exhibit a nearly constant energy loss.
+
+Based on this behavior, a loose pion selection window was applied in the momentum versus \(dE/dx\) distribution, as illustrated in Fig. Y. The purpose of this cut is not to achieve precise particle identification, but rather to suppress contamination from heavily ionizing particles while retaining the majority of MIP-like pion tracks for the gain calibration.
