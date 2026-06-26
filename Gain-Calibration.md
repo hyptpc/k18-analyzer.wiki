@@ -45,7 +45,15 @@ Only hits with a cluster size of 1 were used for the pad-by-pad gain calibration
 
 **Y Hit position**
 
-**track-to-pad angle ($\alpha$)**
+**Track-to-pad angle ($\alpha$)**
+
+The track-to-pad angle, $\alpha$, is defined as the difference between the azimuthal angle of the reconstructed track, $\phi_{\mathrm{track}}$, and the pad normal angle, $\phi_{\mathrm{pad}}$:
+
+$$
+\alpha = \phi_{\mathrm{track}} - \phi_{\mathrm{pad}}.
+$$
+
+As illustrated in the figure above, $\alpha$ represents the angle between the reconstructed track direction and the pad normal in the transverse (XZ) plane.
 
 
 
