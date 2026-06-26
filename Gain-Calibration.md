@@ -38,7 +38,9 @@ The MinLayerTPC parameter was set to 5, corresponding to the minimum number of l
 The following quantities were checked.
 
 **Cluster size**
-
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_gain_cluster.png" width="40%"/>
+</div>
 Only hits with a cluster size of 1 were used for the pad-by-pad gain calibration to minimize the influence of charge sharing from neighboring pads. The validity of this selection was verified using 1 GeV/c pion beam data. Since 1 GeV/c pions are approximately MIP particles, most hits are expected to form single-pad clusters. As shown in the figure above, the cluster-size distribution is indeed dominated by clusters of size 1, confirming that the cluster-size-1 requirement retains the majority of MIP hits while providing a clean sample for the gain calibration.
 
 **Y Hit position**
