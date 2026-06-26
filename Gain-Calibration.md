@@ -48,7 +48,7 @@ Only hits with a cluster size of 1 were used for the pad-by-pad gain calibration
 ### Track-to-pad angle ($\alpha$)
 
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_alpha_definition.png" width="20%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_alpha_definition.png" width="30%"/>
 </div>
 
 The track-to-pad angle, $\alpha$, is defined as the difference between the azimuthal angle of the reconstructed track, $\phi_{\mathrm{track}}$, and the pad normal angle, $\phi_{\mathrm{pad}}$:
@@ -59,8 +59,8 @@ $$
 
 As illustrated in the figure above, $\alpha$ represents the angle between the reconstructed track direction and the pad normal in the transverse (XZ) plane.
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/inner_layer_alpha.png" width="30%"/>
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/outer_layer_alpha.png" width="30%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/inner_layer_alpha.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/outer_layer_alpha.png" width="40%"/>
 </div>
 
 The path length of a track within a pad depends on the track-to-pad angle, $\alpha$. As $|\alpha|$ increases, the path length inside the pad becomes shorter, leading to a smaller collected charge. Since the pad-by-pad gain calibration is based on the measured charge, this geometrical effect should be minimized.
@@ -71,4 +71,7 @@ Therefore, the following track-to-pad angle requirements were applied for the ga
 - **Inner layers (Layer 0-9):** $|\alpha| < 0.1$ rad
 - **Outer layers (Layer 10-29):** $|\alpha| < 0.2$ rad
 
-
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/inner_alpha_hit.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/outer_alpha_hit.png" width="40%"/>
+</div>
