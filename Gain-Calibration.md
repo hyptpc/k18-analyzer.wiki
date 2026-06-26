@@ -83,7 +83,7 @@ An additional selection on the hit position along the drift direction ($y$) was 
 The hit position distribution obtained from the beam-through data is shown below. The beam-through events are concentrated around the center of the TPC, and only hits satisfying
 
 $$
--50 < y < 50~\mathrm{mm}
+-50~\mathrm{mm} < y < 50~\mathrm{mm}
 $$
 
 were used for the gain calibration. This requirement suppresses geometrical effects while preserving the majority of the beam-through sample.
