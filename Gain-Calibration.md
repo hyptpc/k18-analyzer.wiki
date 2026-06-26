@@ -31,7 +31,7 @@ The USER parameters used for the initial selection are listed below.
 
 Since this calibration step is intended for gain calibration rather than strict physics-event selection, the de-related cuts were intentionally kept as low as possible. Applying overly strong de cuts can introduce an artificial threshold effect in the gain distribution and distort the MPV estimation.
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_2d_layer.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_2d_layer.png" width="70%"/>
 </div>
 The MinLayerTPC parameter was set to 5, corresponding to the minimum number of layers traversed by tracks originating from the target and traveling toward the upstream side. This value was chosen so that the calibration covers the entire pad region while retaining all physically possible tracks from the target.
 
@@ -39,14 +39,14 @@ The following quantities were checked.
 
 ### Cluster size
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_gain_cluster.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_gain_cluster.png" width="70%"/>
 </div>
 Only hits with a cluster size of 1 were used for the pad-by-pad gain calibration to minimize the influence of charge sharing from neighboring pads. The validity of this selection was verified using 1 GeV/c pion beam data. Since 1 GeV/c pions are approximately MIP particles, most hits are expected to form single-pad clusters. As shown in the figure above, the cluster-size distribution is indeed dominated by clusters of size 1, confirming that the cluster-size-1 requirement retains the majority of MIP hits while providing a clean sample for the gain calibration.
 
 ### Track-to-pad angle ($\alpha$)
 
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_alpha_definition.png" width="30%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_alpha_definition.png" width="50%"/>
 </div>
 
 The track-to-pad angle, $\alpha$, is defined as the difference between the azimuthal angle of the reconstructed track, $\phi_{\mathrm{track}}$, and the pad normal angle, $\phi_{\mathrm{pad}}$:
@@ -57,8 +57,8 @@ $$
 
 As illustrated in the figure above, $\alpha$ represents the angle between the reconstructed track direction and the pad normal in the transverse (XZ) plane.
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/inner_layer_alpha.png" width="40%"/>
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/outer_layer_alpha.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/inner_layer_alpha.png" width="45%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/outer_layer_alpha.png" width="45%"/>
 </div>
 
 The path length of a track within a pad depends on the track-to-pad angle, $\alpha$. As $|\alpha|$ increases, the path length inside the pad becomes shorter, leading to a smaller collected charge. Since the pad-by-pad gain calibration is based on the measured charge, this geometrical effect should be minimized.
@@ -70,8 +70,8 @@ Therefore, the following track-to-pad angle requirements were applied for the ga
 - **Outer layers (Layer 10-29):** $|\alpha| < 0.2$ rad
 
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/inner_alpha_hit.png" width="40%"/>
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/outer_alpha_hit.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/inner_alpha_hit.png" width="45%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/outer_alpha_hit.png" width="45%"/>
 </div>
 
 The track-to-pad angle distributions obtained from the beam-through data are shown above. The left figure corresponds to the inner layers, and the right figure corresponds to the outer layers. The distribution for the inner layers is broader because each pad covers a larger azimuthal angle than in the outer layers. The selected track-to-pad angle requirements retain most of the beam-through tracks while minimizing the geometrical dependence of the pad response.
@@ -89,7 +89,7 @@ $$
 were used for the gain calibration. This requirement suppresses geometrical effects while preserving the majority of the beam-through sample.
 
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gain_beam_hit.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gain_beam_hit.png" width="70%"/>
 </div>
 
 The pad occupancy distribution of the selected beam-through hits is shown above. The distribution exhibits the expected beam profile, with hits concentrated around the beam center and spreading outward through the TPC volume, indicating that the event selection properly identifies beam-through tracks. Several narrow line-like structures can also be observed in the occupancy map. These features originate from noisy pads rather than physical beam trajectories. They were intentionally retained at this stage since the purpose of the gain calibration is to determine gain constants for all pads in the detector, including potentially problematic channels.
@@ -97,8 +97,8 @@ The pad occupancy distribution of the selected beam-through hits is shown above.
 ### Pad-by-pad gain extraction
 
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/de_pad5755.png" width="40%"/>
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/beam_init_gain.png" width="40%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/de_pad5755.png" width="45%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/beam_init_gain.png" width="45%"/>
 </div>
 
 
