@@ -75,3 +75,5 @@ Therefore, the following track-to-pad angle requirements were applied for the ga
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/inner_alpha_hit.png" width="40%"/>
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/outer_alpha_hit.png" width="40%"/>
 </div>
+
+The track-to-pad angle distributions obtained from the beam-through data are shown above. The left figure corresponds to the inner layers, and the right figure corresponds to the outer layers. The distribution for the inner layers is broader because each pad covers a larger azimuthal angle than in the outer layers. The selected track-to-pad angle requirements retain most of the beam-through tracks while minimizing the geometrical dependence of the pad response.
