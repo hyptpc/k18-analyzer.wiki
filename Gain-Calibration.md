@@ -94,15 +94,18 @@ were used for the gain calibration. This requirement suppresses geometrical effe
 
 The pad occupancy distribution of the selected beam-through hits is shown above. The distribution exhibits the expected beam profile, with hits concentrated around the beam center and spreading outward through the TPC volume, indicating that the event selection properly identifies beam-through tracks. Several narrow line-like structures can also be observed in the occupancy map. These features originate from noisy pads rather than physical beam trajectories. They were intentionally retained at this stage since the purpose of the gain calibration is to determine gain constants for all pads in the detector, including potentially problematic channels.
 
+### Pad-by-pad gain extraction
+
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/de_pad5755.png" width="40%"/>
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/beam_init_gain.png" width="40%"/>
 </div>
 
-### Pad-by-pad gain extraction
 
 After applying the beam-through event selection, the energy deposition (de) distribution was obtained for each pad individually. Since the energy loss of MIP particles in a thin gas volume follows a Landau-like distribution, the de spectrum of each pad was fitted with a Landau function.
 
 The most probable value (MPV) obtained from the Landau fit was used as the relative gain constant for each pad. An example of the de distribution and its corresponding Landau fit is shown in the left figure above.
 
 The resulting gain constants for all pads are shown in the right figure. While the majority of pads exhibit a relatively uniform response, several pads show significantly different gain values, reflecting intrinsic gain variations as well as the presence of noisy or problematic channels.
+
+## 2. HTOF Calibration Run Analysis
