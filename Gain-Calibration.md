@@ -109,3 +109,19 @@ The most probable value (MPV) obtained from the Landau fit was used as the relat
 The resulting gain constants for all pads are shown in the right figure. While the majority of pads exhibit a relatively uniform response, several pads show significantly different gain values, reflecting intrinsic gain variations as well as the presence of noisy or problematic channels.
 
 ## 2. HTOF Calibration Run Analysis
+
+As demonstrated by the beam-through occupancy map, the beam-through calibration run cannot provide sufficient coverage for all pads in the TPC volume. To improve the pad coverage, a 1 GeV/c $\pi^{-}$ beam dataset with the requirement of HTOF multiplicity 3 was used.
+
+This sample contains a significant contribution from target scattering events. In particular, the elastic scattering process
+
+$$
+\pi^- p \rightarrow \pi^- p
+$$
+
+has a relatively large cross section of approximately 25 mb at 1 GeV/c, providing a substantial number of scattered tracks originating from the target region. In addition, multi-particle production channels such as
+
+$$
+\pi^- p \rightarrow p\pi\pi\pi
+$$
+
+further contribute to the charged-particle multiplicity and increase the angular coverage of the sample. As a result, tracks are produced over a broad angular range, allowing the calibration sample to cover a significantly larger fraction of the TPC pads than the beam-through dataset. 
