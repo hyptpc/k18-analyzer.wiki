@@ -43,8 +43,6 @@ The following quantities were checked.
 </div>
 Only hits with a cluster size of 1 were used for the pad-by-pad gain calibration to minimize the influence of charge sharing from neighboring pads. The validity of this selection was verified using 1 GeV/c pion beam data. Since 1 GeV/c pions are approximately MIP particles, most hits are expected to form single-pad clusters. As shown in the figure above, the cluster-size distribution is indeed dominated by clusters of size 1, confirming that the cluster-size-1 requirement retains the majority of MIP hits while providing a clean sample for the gain calibration.
 
-### Y Hit position
-
 ### Track-to-pad angle ($\alpha$)
 
 <div align="center">
@@ -77,3 +75,17 @@ Therefore, the following track-to-pad angle requirements were applied for the ga
 </div>
 
 The track-to-pad angle distributions obtained from the beam-through data are shown above. The left figure corresponds to the inner layers, and the right figure corresponds to the outer layers. The distribution for the inner layers is broader because each pad covers a larger azimuthal angle than in the outer layers. The selected track-to-pad angle requirements retain most of the beam-through tracks while minimizing the geometrical dependence of the pad response.
+
+### Hit Y cut
+
+### Hit Y cut
+
+An additional selection on the hit position along the drift direction ($y$) was applied to reduce geometrical effects in the pad response. Hits located far from the central beam-through region can exhibit a different effective path length inside the pad and a broader charge distribution.
+
+The hit position distribution obtained from the beam-through data is shown below. The beam-through events are concentrated around the center of the TPC, and only hits satisfying
+
+$$
+-50 < y < 50~\mathrm{mm}
+$$
+
+were used for the gain calibration. This requirement suppresses geometrical effects while preserving the majority of the beam-through sample.
