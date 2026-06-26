@@ -87,3 +87,9 @@ $$
 $$
 
 were used for the gain calibration. This requirement suppresses geometrical effects while preserving the majority of the beam-through sample.
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gain_beam_hit.png" width="40%"/>
+</div>
+
+The pad occupancy distribution of the selected beam-through hits is shown below. The distribution exhibits the expected beam profile, with hits concentrated around the beam center and spreading outward through the TPC volume, indicating that the event selection properly identifies beam-through tracks. Several narrow line-like structures can also be observed in the occupancy map. These features originate from noisy pads rather than physical beam trajectories. They were intentionally retained at this stage since the purpose of the gain calibration is to determine gain constants for all pads in the detector, including potentially problematic channels.
