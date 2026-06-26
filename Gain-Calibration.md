@@ -101,8 +101,8 @@ The pad occupancy distribution of the selected beam-through hits is shown above.
 
 ### Pad-by-pad gain extraction
 
-After applying the beam-through event selection, the energy deposition (de) distribution was obtained for each pad individually. Since the energy loss of minimum-ionizing particles in a thin gas volume follows a Landau-like distribution, the $dE$ spectrum of each pad was fitted with a Landau function.
+After applying the beam-through event selection, the energy deposition (de) distribution was obtained for each pad individually. Since the energy loss of MIP particles in a thin gas volume follows a Landau-like distribution, the de spectrum of each pad was fitted with a Landau function.
 
-The most probable value (MPV) obtained from the Landau fit was used as the relative gain constant for each pad. An example of the de distribution and its corresponding Landau fit is shown in the left figure below.
+The most probable value (MPV) obtained from the Landau fit was used as the relative gain constant for each pad. An example of the de distribution and its corresponding Landau fit is shown in the left figure above.
 
 The resulting gain constants for all pads are shown in the right figure. While the majority of pads exhibit a relatively uniform response, several pads show significantly different gain values, reflecting intrinsic gain variations as well as the presence of noisy or problematic channels.
