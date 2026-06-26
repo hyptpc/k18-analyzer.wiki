@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 Due to pad-by-pad gain variations in the TPC, the raw energy deposition (de) differs even for identical physical signals.
 To equalize the detector response, a gain calibration is applied to each pad using calibration parameters obtained from beam-through and HTOF Calibration runs. 
@@ -14,9 +14,9 @@ where:
 * gain : pad-wise gain correction factor
 * cde : calibrated energy deposition
 
-## Calibration Procedure
+# Calibration Procedure
 
-### 1. Beam-through Run Analysis
+## 1. Beam-through Run Analysis
 The calibration procedure starts from the beam-through runs because relatively clean pion beam tracks can be identified even with preliminary or not-yet-optimized parameter settings. This allows stable extraction of initial good-hit information and preliminary pad gain distributions before performing the full gain calibration procedure.
 
 In this study, a 1 GeV/c pion beam, HS-On, beam-trigger run was used (E72: run02489).
@@ -37,15 +37,15 @@ The MinLayerTPC parameter was set to 5, corresponding to the minimum number of l
 
 The following quantities were checked.
 
-**Cluster size**
+### Cluster size
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_gain_cluster.png" width="40%"/>
 </div>
 Only hits with a cluster size of 1 were used for the pad-by-pad gain calibration to minimize the influence of charge sharing from neighboring pads. The validity of this selection was verified using 1 GeV/c pion beam data. Since 1 GeV/c pions are approximately MIP particles, most hits are expected to form single-pad clusters. As shown in the figure above, the cluster-size distribution is indeed dominated by clusters of size 1, confirming that the cluster-size-1 requirement retains the majority of MIP hits while providing a clean sample for the gain calibration.
 
-**Y Hit position**
+### Y Hit position
 
-**Track-to-pad angle ($\alpha$)**
+### Track-to-pad angle ($\alpha$)
 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_alpha_definition.png" width="20%"/>
