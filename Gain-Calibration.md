@@ -78,8 +78,6 @@ The track-to-pad angle distributions obtained from the beam-through data are sho
 
 ### Hit Y cut
 
-### Hit Y cut
-
 An additional selection on the hit position along the drift direction ($y$) was applied to reduce geometrical effects in the pad response. Hits located far from the central beam-through region can exhibit a different effective path length inside the pad and a broader charge distribution.
 
 The hit position distribution obtained from the beam-through data is shown below. The beam-through events are concentrated around the center of the TPC, and only hits satisfying
