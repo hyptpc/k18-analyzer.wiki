@@ -47,6 +47,9 @@ Only hits with a cluster size of 1 were used for the pad-by-pad gain calibration
 
 **Track-to-pad angle ($\alpha$)**
 
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_alpha_definition.png" width="20%"/>
+</div>
 The track-to-pad angle, $\alpha$, is defined as the difference between the azimuthal angle of the reconstructed track, $\phi_{\mathrm{track}}$, and the pad normal angle, $\phi_{\mathrm{pad}}$:
 
 $$
@@ -54,6 +57,10 @@ $$
 $$
 
 As illustrated in the figure above, $\alpha$ represents the angle between the reconstructed track direction and the pad normal in the transverse (XZ) plane.
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/inner_layer_alpha.png" width="30%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/outer_layer_alpha.png" width="30%"/>
+</div>
 
 
 
