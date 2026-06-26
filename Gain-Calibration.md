@@ -50,6 +50,7 @@ Only hits with a cluster size of 1 were used for the pad-by-pad gain calibration
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/tpc_alpha_definition.png" width="20%"/>
 </div>
+
 The track-to-pad angle, $\alpha$, is defined as the difference between the azimuthal angle of the reconstructed track, $\phi_{\mathrm{track}}$, and the pad normal angle, $\phi_{\mathrm{pad}}$:
 
 $$
@@ -62,6 +63,12 @@ As illustrated in the figure above, $\alpha$ represents the angle between the re
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/outer_layer_alpha.png" width="30%"/>
 </div>
 
+The path length of a track within a pad depends on the track-to-pad angle, $\alpha$. As $|\alpha|$ increases, the path length inside the pad becomes shorter, leading to a smaller collected charge. Since the pad-by-pad gain calibration is based on the measured charge, this geometrical effect should be minimized.
 
+The expected path length as a function of $\alpha$ is shown in the figures below. The left figure corresponds to the inner pad layers (Layer 0-9), while the right figure corresponds to the outer pad layers (Layer 10-29). The path length is nearly constant around $\alpha = 0$, but starts to decrease noticeably at approximately $|\alpha| \approx 0.1$ rad for the inner layers and $|\alpha| \approx 0.2$ rad for the outer layers.
+
+Therefore, the following track-to-pad angle requirements were applied for the gain calibration to keep the path length nearly constant:
+- **Inner layers (Layer 0-9):** $|\alpha| < 0.1$ rad
+- **Outer layers (Layer 10-29):** $|\alpha| < 0.2$ rad
 
 
