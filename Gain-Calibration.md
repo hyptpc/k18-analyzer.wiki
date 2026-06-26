@@ -125,3 +125,7 @@ $$
 $$
 
 further contribute to the charged-particle multiplicity and increase the angular coverage of the sample. As a result, tracks are produced over a broad angular range, allowing the calibration sample to cover a significantly larger fraction of the TPC pads than the beam-through dataset. 
+
+<div align="center">
+<img src="fig/bethe-p10.png" width="70%">
+</div>
