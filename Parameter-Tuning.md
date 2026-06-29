@@ -9,3 +9,7 @@ The tuning study was performed using the HS-on HTOF calibration run (run 2599). 
 As the MinCDeTPC threshold increases, low-energy noise hits are gradually removed, reducing the total number of reconstructed hits and improving the computational performance of the tracking algorithm. However, an excessively large threshold may remove genuine particle hits and degrade the tracking quality.
 
 Therefore, the final MinCDeTPC value was chosen in the region where the number of hits per track reaches a stable plateau while the tracking quality indicators, such as the tracking $\chi^2$ and residual distributions, remain essentially unchanged.
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/mincde.png" width="100%"/>
+</div>
