@@ -138,4 +138,4 @@ Therefore, in addition to the geometrical selections applied to the beam-through
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gain_pid_cut.png" width="70%"/>
 </div>
 
-Based on this behavior, a loose pion selection window was applied in the momentum versus \(dE/dx\) distribution, as illustrated in Fig. Y. The purpose of this cut is not to achieve precise particle identification, but rather to suppress contamination from heavily ionizing particles while retaining the majority of MIP-like pion tracks for the gain calibration.
+Based on this behavior, a loose pion selection window was applied in the momentum versus \(dE/dx\) distribution, as illustrated in the figure above. The purpose of this cut is not to achieve precise particle identification, but rather to suppress contamination from heavily ionizing particles while retaining the majority of MIP-like pion tracks for the gain calibration.
