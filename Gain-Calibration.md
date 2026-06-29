@@ -201,3 +201,24 @@ This iterative procedure was continued until the gain map converged and no signi
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gain_iteration.png" width="45%"/>
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cde_v260629.png" width="45%"/>
 </div>
+
+The final gain map obtained after the iterative calibration procedure is shown in the left figure. The corresponding MPV values obtained after applying the updated gain parameters are shown in the right figure.
+
+The resulting gain parameters were then stored in the `TPCPRM` and used to calculate the calibrated energy deposition ($cde$) during the reconstruction process.
+
+```
+# Layer Row     ATY     p0      p1                                                                                                                                          
+#                                                                                                                                                                           
+########################################                                                                                                                                    
+# TPC ADC : cde = (de-p0)*p1           #                                                                                                                                    
+########################################                                                                                                                                    
+   0    0    0     0.00000000     1.35199057                                                                                                                                
+   0    1    0     0.00000000     1.35199057                                                                                                                                
+   0    2    0     0.00000000     1.35199057                                                                                                                                
+   0    3    0     0.00000000     1.35199057                                                                                                                                
+   0    4    0     0.00000000     1.35199057                                                                                                                                
+   0    5    0     0.00000000     1.35199057                                                                                                                                
+   0    6    0     0.00000000     1.35199057                                                                                                                                
+   0    7    0     0.00000000     1.35199057                                                                                                                                
+   0    8    0     0.00000000     1.35199057
+```
