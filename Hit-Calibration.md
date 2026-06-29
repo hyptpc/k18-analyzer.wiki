@@ -1,4 +1,7 @@
 ## De
+```
+TPCParamMan::CDeltaE()
+```
 The calibrated energy deposition (cde) is defined as:
 
 $$\mathrm{cde = (de - offset) \times gain}$$
