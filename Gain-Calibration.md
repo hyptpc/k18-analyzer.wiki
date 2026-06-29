@@ -16,7 +16,7 @@ where:
 
 # Calibration Procedure
 
-## 1. Beam-through Run Analysis
+## Beam-through Run Analysis
 The calibration procedure starts from the beam-through runs because relatively clean pion beam tracks can be identified even with preliminary or not-yet-optimized parameter settings. This allows stable extraction of initial good-hit information and preliminary pad gain distributions before performing the full gain calibration procedure.
 
 In this study, a 1 GeV/c pion beam, HS-On, beam-trigger run was used (E72: run02489).
@@ -108,7 +108,7 @@ The most probable value (MPV) obtained from the Landau fit was used as the relat
 
 The resulting gain constants for all pads are shown in the right figure. While the majority of pads exhibit a relatively uniform response, several pads show significantly different gain values, reflecting intrinsic gain variations as well as the presence of noisy or problematic channels.
 
-## 2. HTOF Calibration Run Analysis
+## HTOF Calibration Run Analysis
 
 As demonstrated by the beam-through occupancy map, the beam-through calibration run cannot provide sufficient coverage for all pads in the TPC volume. To improve the pad coverage, a 1 GeV/c $\pi^{-}$ beam dataset with the requirement of HTOF multiplicity 3 was used.
 
@@ -165,6 +165,8 @@ Some pads did not yield valid gain values because of insufficient statistics or 
 
 To obtain a complete gain map for all pads, the gain values of these missing channels were replaced by the average gain of the two neighboring pads in the same layer. The resulting gain map after the interpolation procedure is shown in the right figure.
 
+## Gain parameter update
+
 The calibrated energy deposition is defined as
 
 $$
@@ -177,10 +179,8 @@ For each pad $i$, the gain parameter was updated according to
 
 
 $$
-G_i^{\mathrm{new}}=G_i^{\mathrm{old}}\times\frac{\mathrm{MPV}_{\mathrm{ref}}}{\mathrm{MPV}_i},
+G_i^{\mathrm{new}} = G_i^{\mathrm{old}}\times \frac{\mathrm{MPV}_{\mathrm{ref}}}{\mathrm{MPV}_i},
 $$
-
-
 
 where $\mathrm{MPV}_i$ is the Landau most probable value obtained for pad $i$, and $\mathrm{MPV}_{\mathrm{ref}} = 200$ a.u. was chosen as the reference response level.
 
