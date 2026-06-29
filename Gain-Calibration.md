@@ -154,4 +154,4 @@ First, pads with fewer than 80 entries were excluded from the gain extraction. I
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/htof_calb_gain.png" width="70%"/>
 </div>
 
-The resulting MPV values were then used as the initial estimate of the pad-by-pad gain distribution, shown in the figure below.
+The resulting MPV values were then used as the initial estimate of the pad-by-pad gain distribution, shown in the figure above.
