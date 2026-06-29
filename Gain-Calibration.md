@@ -155,3 +155,8 @@ First, pads with fewer than 80 entries were excluded from the gain extraction. I
 </div>
 
 The resulting MPV values were then used as the initial estimate of the pad-by-pad gain distribution, shown in the figure above.
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gain_before_fill.png" width="45%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gain_after_fill.png" width="45%"/>
+</div>
