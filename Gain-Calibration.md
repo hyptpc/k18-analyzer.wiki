@@ -197,3 +197,7 @@ After establishing the selection criteria and interpolation procedure, the beam-
 
 This iterative procedure was continued until the gain map converged and no significant changes were observed between successive iterations.
 
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gain_iteration.png" width="45%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cde_v260629.png" width="45%"/>
+</div>
