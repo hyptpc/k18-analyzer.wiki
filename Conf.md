@@ -77,6 +77,9 @@ Parameters related to unpacker decoding.
 
 ### HDPHC
 
+### TPCPRM
+[[Hit Calibration]]
+
 ### USER
 
 **TPCHit**
@@ -94,7 +97,7 @@ Parameters related to unpacker decoding.
 |parameter | value| description|
 |-|-|-|
 |MinCDeTPC| 90|[[DstTPCHelixTracking#Hit, Cluster Reconstruction]]|
-|MinLayerTPC| 8 |[[Track Search (Hough Transform)]]|
+|MinLayerTPC| 5 |[[Track Search (Hough Transform)]]|
 |BeamThroughTPC|0||
 |ExclusiveTracking|0||
 
