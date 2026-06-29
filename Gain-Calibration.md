@@ -14,6 +14,16 @@ where:
 * gain : pad-wise gain correction factor
 * cde : calibrated energy deposition
 
+
+
+The gain parameters are adjusted such that the response of minimum-ionizing particles converges to
+
+$$
+\langle \mathrm{cde} \rangle = 200~\mathrm{a.u.}
+$$
+
+for all pads after the calibration.
+
 # Calibration Procedure
 
 ## Beam-through Run Analysis
@@ -177,13 +187,13 @@ where the offset parameter was fixed to zero for the E72 analysis. Consequently,
 
 For each pad $i$, the gain parameter was updated according to
 
-
 $$
-G_i^{\mathrm{new}} = G_i^{\mathrm{old}}\times \frac{\mathrm{MPV}_{\mathrm{ref}}}{\mathrm{MPV}_i},
+G_i^{\mathrm{new}} = G_i^{\mathrm{old}}\times \frac{\mathrm{MPV}_{\mathrm{ref}}}{\mathrm{MPV}_{i}},
 $$
 
-where $\mathrm{MPV}_i$ is the Landau most probable value obtained for pad $i$, and $\mathrm{MPV}_{\mathrm{ref}} = 200$ a.u. was chosen as the reference response level.
+where MPV_i is the Landau most probable value obtained for pad $i$, and $\mathrm{MPV}_{\mathrm{ref}} = 200$ a.u. was chosen as the reference response level.
 
 After establishing the selection criteria and interpolation procedure, the beam-through and HTOF calibration samples were merged and used together for the iterative gain extraction. In each iteration, the gain parameters were updated using the newly extracted MPV values and written back to the gain parameter file. The entire calibration chain, including hit selection, Landau fitting, missing-channel interpolation, and gain updating, was then repeated using the updated parameters.
 
 This iterative procedure was continued until the gain map converged and no significant changes were observed between successive iterations.
+
