@@ -164,3 +164,26 @@ The resulting MPV values were then used as the initial estimate of the pad-by-pa
 Some pads did not yield valid gain values because of insufficient statistics or unsuccessful Landau fits. These pads appear as missing channels in the initial gain map shown in the left figure.
 
 To obtain a complete gain map for all pads, the gain values of these missing channels were replaced by the average gain of the two neighboring pads in the same layer. The resulting gain map after the interpolation procedure is shown in the right figure.
+
+The calibrated energy deposition is defined as
+
+$$
+\mathrm{cde} = (\mathrm{de} - \mathrm{offset}) \times \mathrm{gain},
+$$
+
+where the offset parameter was fixed to zero for the E72 analysis. Consequently, only the pad gain coefficients were updated during the gain calibration procedure.
+
+For each pad $i$, the gain parameter was updated according to
+
+
+$$
+G_i^{\mathrm{new}}=G_i^{\mathrm{old}}\times\frac{\mathrm{MPV}_{\mathrm{ref}}}{\mathrm{MPV}_i},
+$$
+
+
+
+where $\mathrm{MPV}_i$ is the Landau most probable value obtained for pad $i$, and $\mathrm{MPV}_{\mathrm{ref}} = 200$ a.u. was chosen as the reference response level.
+
+After establishing the selection criteria and interpolation procedure, the beam-through and HTOF calibration samples were merged and used together for the iterative gain extraction. In each iteration, the gain parameters were updated using the newly extracted MPV values and written back to the gain parameter file. The entire calibration chain, including hit selection, Landau fitting, missing-channel interpolation, and gain updating, was then repeated using the updated parameters.
+
+This iterative procedure was continued until the gain map converged and no significant changes were observed between successive iterations.
