@@ -6,8 +6,8 @@ and event normalization in the physics-run analysis.
 |---|---:|---|---|
 | TRIG-A | 1/1 | `BHT × BH2 × BAC × KVC × BH2 × HTOF-NIM-Mp2` | Main physics trigger with Mp2 HTOF condition |
 | TRIG-B | 1/1 | `BHT × BH2 × BAC × KVC × BH2 × HTOF-Fwd` | Main physics trigger with forward HTOF condition |
-| TRIG-C | 1/800 | `BHT × BH2 × KVC × HTOF-NIM-Mp2` | Prescaled trigger without BAC condition |
-| TRIG-D | 1/600 | `BHT × BH2 × BAC × BH2` | Prescaled beam trigger for normalization/checks |
+| TRIG-C | 1/800 | `BHT × BH2 × /KVC × HTOF-NIM-Mp2` | Prescaled trigger without BAC condition |
+| TRIG-D | 1/600 | `BHT × BH2 × /BAC × BH2` | Prescaled beam trigger for normalization/checks |
 
 | Run Range | Mom [MeV/c]|KVC Position [mm] | HTOF Mp2 | HTOF Fwd | BH2 |
 |------------|---------|------------------|-----------------|------------------|--------------|
