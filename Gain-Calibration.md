@@ -148,6 +148,10 @@ The pad occupancy distribution after applying all event selections is shown abov
 
 For each pad, the de distribution of the selected hits was fitted with a Landau function, and the most probable value (MPV) of the fit was used as the pad gain constant. Since some pads have limited statistics or exhibit distorted distributions due to noisy channels, several quality requirements were imposed on the fit results.
 
-First, pads with fewer than 80 entries were excluded from the gain extraction. In addition, fit results with unphysical MPV values ($\mathrm{MPV}<50$ or $\mathrm{MPV}>300$) were rejected. To improve the stability of the fit for low-statistics pads, the fitting procedure was repeated with progressively larger rebinning factors ($\times1$, $\times2$, and $\times4$) until an acceptable fit result was obtained.
+First, pads with fewer than 80 entries were excluded from the gain extraction. In addition, fit results with unphysical MPV values ($\mathrm{MPV}<50$ or $\mathrm{MPV}>350$) were rejected. To improve the stability of the fit for low-statistics pads, the fitting procedure was repeated with progressively larger rebinning factors ($\times1$, $\times2$, and $\times4$) until an acceptable fit result was obtained.
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/htof_calb_gain.png" width="70%"/>
+</div>
 
 The resulting MPV values were then used as the initial estimate of the pad-by-pad gain distribution, shown in the figure below.
