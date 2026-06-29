@@ -94,12 +94,12 @@ Parameters related to unpacker decoding.
 |NumOfTimeBucket|170||The waveform consists of 170 time buckets. With a sampling interval of 80 ns(12.5 MHz) per bin, the total time window corresponds to 13.6 μs.|
 
 **TPC Tracking**
-|parameter | value| description|
-|-|-|-|
-|MinCDeTPC| 90|[[DstTPCHelixTracking#Hit, Cluster Reconstruction]]|
-|MinLayerTPC| 5 |[[Track Search (Hough Transform)]]|
-|BeamThroughTPC|0||
-|ExclusiveTracking|0||
+|parameter | value| tuning | usage|
+|-|-|-|-|
+|MinCDeTPC| 50|[[Parameter Tuning#MinCDeTPC]]|[[DstTPCHelixTracking#Hit, Cluster Reconstruction]]|
+|MinLayerTPC| 5 |[[Gain Calibration#Beam-through Run Analysis]]|[[Track Search (Hough Transform)]]|
+|BeamThroughTPC|0|||
+|ExclusiveTracking|0|||
 
 **TPC Cluster**
 |parameter | value| description|
