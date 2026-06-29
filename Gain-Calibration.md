@@ -160,3 +160,7 @@ The resulting MPV values were then used as the initial estimate of the pad-by-pa
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gain_before_fill.png" width="45%"/>
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/gain_after_fill.png" width="45%"/>
 </div>
+
+Some pads did not yield valid gain values because of insufficient statistics or unsuccessful Landau fits. These pads appear as missing channels in the initial gain map shown in the left figure.
+
+To obtain a complete gain map for all pads, the gain values of these missing channels were replaced by the average gain of the two neighboring pads in the same layer. The resulting gain map after the interpolation procedure is shown in the right figure.
