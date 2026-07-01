@@ -161,9 +161,6 @@ Measured dE/dx < Separation Boundary
 
 This method provides cleaner pion-proton separation in regions where the two particle bands are clearly distinguishable.
 
-<div align="center">
-<img src="fig/pion_proton_separation.png" width="60%">
-</div>
 
 ## Kaon Selection
 
