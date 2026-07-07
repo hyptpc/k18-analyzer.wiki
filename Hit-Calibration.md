@@ -18,5 +18,14 @@ Detailed descriptions of the gain extraction procedure and calibration parameter
 
 
 ## Clock
+The corrected clock time is defined as:
+
+$$
+T_{\mathrm{clock}}^{\mathrm{corrected}} = T_{\mathrm{clock}} + p_0 \cdot \mathrm{Freq}\left(\frac{T_{\mathrm{clock}} - p_1}{p_2}\right)
+$$
+- $p_0$: amplitude of the clock phase shift
+- $p_1$: phase offset
+- $p_2$: time scale of the transition
+Detailed desciptions can be found in the [[Cobo Clocktime Phaseshift Correction]] page.
 
 ## Dirft Length
