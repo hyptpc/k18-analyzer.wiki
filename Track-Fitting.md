@@ -188,7 +188,6 @@ Calculate()
 
 The procedure removes at most one hit per fitting iteration. It then restarts the complete pre-fit and helix-fit sequence using the reduced hit set. This is repeated until all surviving hits satisfy the residual requirements or the iteration count exceeds `MaxIteration`.
 
----
 
 ## Initial Parameters from the Hough Search
 
@@ -206,7 +205,6 @@ These values are copied from the track object into the global fitting array `gPa
 
 The Hough result is sufficiently accurate for finding a candidate, but it is not used directly as the final track because its precision is limited by accumulator binning and hit-association windows. The pre-fit improves this seed before the nonlinear five-parameter minimization.
 
----
 
 ## Track-Quality Check before Fitting
 
