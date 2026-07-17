@@ -1,36 +1,55 @@
-# Helix Track Fitting (`TPCLocalTrackHelix`)
-
 ## Overview
 
-After a helix-track candidate is found by the Hough-transform search, the candidate still contains only approximate track parameters. The Hough parameters are therefore used as initial values for a sequence of numerical fits implemented in `TPCLocalTrackHelix`.
+After a helix-track candidate is found by the [[Track Search (Hough Transform)]], the candidate still contains only approximate track parameters. The Hough parameters are therefore used as initial values for a sequence of numerical fits.
 
 The fitting procedure first stabilizes the transverse circle and longitudinal slope, then performs a full three-dimensional helix fit. The fitted track is subsequently checked for incompatible hits, finalized, and converted into physical quantities such as charge, momentum, path length, and particle-identification information.
 
 The input helix parameters are
 
-\[
+$$
 (C_x,\ C_y,\ Z_0,\ R,\ D_z),
-\]
+$$
 
 and the trajectory is represented in the internal helix coordinate system as
 
-\[
+$$
 \begin{aligned}
-x &= C_x + R\cos\theta,\\
-y &= C_y + R\sin\theta,\\
-z &= Z_0 + D_zR\theta.
+x_{TPC} &= C_x + R\cos\theta,\\
+y_{TPC} &= C_y + R\sin\theta,\\
+z_{TPC} &= Z_0 + D_zR\theta.
 \end{aligned}
-\]
+$$
 
-The internal coordinates are related to the detector coordinates by
+The longitudinal motion is described as
 
-\[
-x=-X, \qquad y=Z-Z_{\mathrm{target}}, \qquad z=Y.
-\]
+$$
+z_{TPC} = Z_0 + D_z s
+$$
 
-Therefore, the circle fit is performed in the detector transverse plane, while the linear helix coordinate describes the motion along the detector drift direction.
+where
 
----
+```math
+
+s = R\theta
+
+```
+
+is the arc length along the fitted circle.
+```
+                         +y_local
+                    Zglobal − ZTARGET
+                              ↑
+                              │
+                    θ = π/2   │
+                              │
+        θ = π  ───────────────●──────────────  θ = 0
+        +Xglobal       circle center (Cx,Cy)       −Xglobal
+                              │
+                              │
+                    θ = −π/2  │
+                              ↓
+                         −y_local
+```
 
 ## Function Flow
 
