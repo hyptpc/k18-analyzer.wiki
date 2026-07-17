@@ -138,8 +138,6 @@ DoFit(RKpar, MinHits)
     └── finalize the track with the same iterative bad-hit removal
 ```
 
----
-
 ## Reconstruction Flow
 
 ```text
@@ -186,7 +184,7 @@ Calculate()
   └── dE/dx PID
 ```
 
-The procedure removes at most one hit per fitting iteration. It then restarts the complete pre-fit and helix-fit sequence using the reduced hit set. This is repeated until all surviving hits satisfy the residual requirements or the iteration count exceeds `MaxIteration`.
+The procedure removes at most one hit per fitting iteration. It then restarts the complete pre-fit and helix-fit sequence using the reduced hit set. This is repeated until all surviving hits satisfy the residual requirements or the iteration count exceeds `MaxIteration = 100`.
 
 
 ## Initial Parameters from the Hough Search
@@ -197,7 +195,7 @@ The preceding helix Hough search provides the five initial parameters
 |---|---|
 | `kHelixCx` | circle-center coordinate in the internal transverse plane |
 | `kHelixCy` | circle-center coordinate in the internal transverse plane |
-| `kHelixZ0` | longitudinal intercept at \(\theta=0\) |
+| `kHelixZ0` | longitudinal intercept at $\theta=0$ |
 | `kHelixR` | radius of curvature |
 | `kHelixDz` | longitudinal displacement per unit transverse arc length |
 
@@ -218,8 +216,6 @@ The current requirements are
 
 The last condition suppresses candidates produced by repeated noise hits on a single readout pad.
 
----
-
 ## Pre-fit
 
 `DoPreFit()` prepares stable initial parameters for the full three-dimensional fit. It separates the problem into transverse and longitudinal components.
@@ -230,47 +226,49 @@ The last condition suppresses candidates produced by repeated noise hits on a si
 
 The fitted trajectory satisfies
 
-\[
-(x-C_x)^2+(y-C_y)^2=R^2.
-\]
+$$
+(x_{TPC}-C_x)^2+(y_{TPC}-C_y)^2=R^2.
+$$
 
-The low-level `CircleFit()` routine uses an algebraic circle fit in a centroid frame and returns refined values of
-
-\[
-C_x,\qquad C_y,\qquad R.
-\]
+The low-level `CircleFit()` routine uses an algebraic circle fit in a centroid frame and returns refined values of $C_x, C_y, R$.
 
 The fit also evaluates the sum of squared radial residuals,
 
-\[
+$$
 \sum_i\left(\sqrt{(x_i-C_x)^2+(y_i-C_y)^2}-R\right)^2.
-\]
+$$
 
 When the direct circle fit fails and a momentum constraint is active, `DoCircleFitwMomConstraint()` is used instead. This keeps the beam-momentum information while refining the circle parameters.
 
 If the resulting circle parameters fall outside the allowed fitting range, `HoughTransformCircleXZ()` is called again as a fallback. This mainly protects the reconstruction of very high-momentum tracks, for which a small observed curvature can make the algebraic fit unstable.
 
+| Parameter | Lower limit | Upper limit | Unit |
+|---|---:|---:|---|
+| Cx | -50000 | 50000 | mm |
+| Cy | -50000 | 50000 | mm |
+| Z0 | -15000 | 15000 | mm |
+| R | 0 | 10000 | mm |
+| Dz | -15 | 15 | dimensionless |
+
 ### Helix-Angle Assignment
 
 After the transverse parameters are updated, `SetParam()` copies them into the track object and `CalcHelixTheta()` assigns a helix angle to every hit.
 
-For a hit at internal coordinates \((x_i,y_i,z_i)\), the basic angle is
+For a hit at internal coordinates $(x_i,y_i,z_i)$, the basic angle is
 
-\[
-\theta_i=\operatorname{atan2}(y_i-C_y,\ x_i-C_x).
-\]
+$$
+\theta_i=\mathrm{atan2}(y_i-C_y,\ x_i-C_x).
+$$
 
-The angular origin is therefore not the TPC center and not the target center. It is the fitted circle center \((C_x,C_y)\). The direction \(\theta=0\) is the positive internal \(x\) direction from that circle center.
-
-Because `atan2` returns values only in \((-\pi,\pi]\), the code unwraps discontinuities when neighboring hits cross the \(-\pi/\pi\) boundary. It also compares the longitudinal residuals obtained from the base angle and from a globally shifted angle \(\theta\pm2\pi\). A full-turn shift is applied only when it provides a significantly better description of the longitudinal hit positions.
+Because `atan2` returns values only in $(-\pi,\pi]$, the code unwraps discontinuities when neighboring hits cross the $-\pi/\pi$ boundary. It also compares the longitudinal residuals obtained from the base angle and from a globally shifted angle $\theta\pm2\pi$. A full-turn shift is applied only when it provides a significantly better description of the longitudinal hit positions.
 
 For a multi-loop candidate, the number of turns is estimated directly from the helix pitch,
 
-\[
+$$
 P=2\pi RD_z,
-\]
+$$
 
-and the hit angle is extended by an integer multiple of \(2\pi\).
+and the hit angle is extended by an integer multiple of $2\pi$.
 
 The smallest and largest assigned angles are stored as `m_min_t` and `m_max_t`. These values define the measured angular range of the track and are later used for hit ordering, path-length calculation, extrapolation, and local closest-point searches.
 
@@ -278,29 +276,33 @@ The smallest and largest assigned angles are stored as `m_min_t` and `m_max_t`. 
 
 Once the transverse circle is known, the helix can be unfolded by introducing the transverse arc-length coordinate
 
-\[
+$$
 s=R\theta.
-\]
+$$
 
 The longitudinal component then becomes linear:
 
-\[
-z=Z_0+D_zs=Z_0+D_zR\theta.
-\]
+$$
+z_{TPC}=Z_0+D_zs=Z_0+D_zR\theta.
+$$
 
-`DoStraightLineFit()` calls `StraightLineFit()`, which minimizes the longitudinal residuals while keeping \(C_x\), \(C_y\), and \(R\) fixed. The two fitted parameters are
+`DoStraightLineFit()` calls `StraightLineFit()`, which minimizes the longitudinal residuals while keeping $C_x$, $C_y$, and $R$ fixed. The two fitted parameters are
 
-\[
+$$
 Z_0 \quad\text{and}\quad D_z.
-\]
+$$
 
 The minimization uses the vertical hit resolution for weighting. For a low-transverse-momentum multi-loop track, this straight-line pre-fit is skipped because the simple angle ordering may not be reliable enough at this stage.
 
-If the Hough values of `Z0` or `Dz` lie outside the allowed fit range, `HoughTransformLineYTheta()` is optionally called before the straight-line fit to recover a more reasonable longitudinal seed.
+If the Hough values of $Z_0$ or $D_z$ lie outside the allowed fit range, `HoughTransformLineYTheta()` is optionally called before the straight-line fit to recover a more reasonable longitudinal seed.
+
+| Parameter | Lower limit | Upper limit | Unit |
+|---|---:|---:|---|
+| `Z0` | -15000 | 15000 | mm |
+| `Dz` | -15 | 15 | dimensionless |
 
 At the end of `DoPreFit()`, the complete parameter set is copied back to the track object and its reduced chi-square is evaluated with `CalcChi2()`.
 
----
 
 ## Full Three-Dimensional Helix Fit
 
@@ -308,9 +310,9 @@ At the end of `DoPreFit()`, the complete parameter set is copied back to the tra
 
 The fitted parameters are
 
-\[
+$$
 (C_x,\ C_y,\ Z_0,\ R,\ D_z).
-\]
+$$
 
 Unlike the pre-fit, which treats the circle and longitudinal line separately, the full fit minimizes the three-dimensional residuals of all hits simultaneously. Each hit contributes a horizontal and a vertical pull using the position-dependent detector resolution.
 
@@ -320,7 +322,6 @@ When the minimization succeeds, the fitted parameters are copied into the track 
 
 This final local search is important because the angle obtained directly from `atan2` describes only the transverse projection. The three-dimensional closest point may have a slightly different angle when the longitudinal residual is included.
 
----
 
 ## Backward-Track Classification
 
@@ -330,15 +331,15 @@ The current classification requires all of the following:
 
 1. The fitted circle must pass through the target region in the transverse plane.
 2. Both fitted track ends must remain upstream of the target position.
-3. The helix must geometrically reach the reference plane at detector \(Z=-250\ \mathrm{mm}\).
+3. The helix must geometrically reach the reference plane at detector $Z=-250\ \mathrm{mm}$.
 4. The circle branch continuous with the measured hit arc is selected.
 5. The absolute extrapolated detector \(X\) position at that plane must be smaller than `BackwardMaxAbsX = 75 mm`.
 
 For nearly straight tracks with
 
-\[
+$$
 |D_z|<0.05,
-\]
+$$
 
 if both endpoints also lie inside the beam-like hit region, the function calls `SetIsBeam()`.
 
@@ -346,7 +347,6 @@ Thus, `IsBackward()` is a topology and beam-classification function. It does not
 
 In `DoFit()`, a backward track tagged as a beam track is allowed to use `MinHitsBackwardBeam = 3` instead of the standard minimum-hit requirement.
 
----
 
 ## Residual Evaluation and Iterative Hit Removal
 
@@ -361,17 +361,15 @@ The transverse selection depends on detector region. Different absolute windows 
 
 The resolution-normalized requirements are
 
-\[
-\frac{|r_{\mathrm{horizontal}}|}{\sigma_{\mathrm{horizontal}}}
-< \texttt{ResidualWindowPullXZ},
-\]
+$$
+\frac{|r_{\mathrm{horizontal}}|}{\sigma_{\mathrm{horizontal}}}< \texttt{ResidualWindowPullXZ},
+$$
 
 and
 
-\[
-\frac{|r_{\mathrm{vertical}}|}{\sigma_{\mathrm{vertical}}}
-< \texttt{ResidualWindowPullY}.
-\]
+$$
+\frac{|r_{\mathrm{vertical}}|}{\sigma_{\mathrm{vertical}}}< \texttt{ResidualWindowPullY}.
+$$
 
 Both pull limits are currently set to 6.
 
@@ -398,7 +396,6 @@ The recursive iteration is limited by `MaxIteration = 100`.
 
 Once no explicit bad hit remains, the full helix fit is repeated with `vetoBadClusters=true`. During this final pass, clusters marked as unsuitable by the detector-resolution model are excluded from the chi-square rather than being physically removed from the track container.
 
----
 
 ## Hit Ordering and Track Path Length
 
@@ -406,42 +403,36 @@ Once no explicit bad hit remains, the full helix fit is repeated with `vetoBadCl
 
 The measured angular span is
 
-\[
+$$
 \Delta\theta=m_{\max\theta}-m_{\min\theta}.
-\]
+$$
 
 For the helix
 
-\[
-\vec r(\theta)=
-\left(
-C_x+R\cos\theta,\
-C_y+R\sin\theta,\
-Z_0+D_zR\theta
-\right),
-\]
+$$
+\vec r(\theta)=\left(C_x+R\cos\theta,\C_y+R\sin\theta,\Z_0+D_zR\theta\right),
+$$
 
 the differential path length is
 
-\[
+$$
 d\ell=|R|\sqrt{1+D_z^2}\,d\theta.
-\]
+$$
 
 The code therefore calculates
 
-\[
+$$
 L=\Delta\theta\sqrt{R^2+(RD_z)^2},
-\]
+$$
 
 and the transverse path length as
 
-\[
+$$
 L_T=\Delta\theta R.
-\]
+$$
 
 These quantities describe only the angular interval covered by the fitted hits; they are not extrapolated to the full theoretical helix.
 
----
 
 ## Charge Determination
 
@@ -452,18 +443,17 @@ The function finds
 - the theta value of the hit on the minimum layer, and
 - the theta value of the hit on the maximum layer.
 
-For the E72 magnetic-field convention, where the field points along the detector \(+Z\) direction, the charge is assigned as
+For the E72 magnetic-field convention, where the field points along the detector $+Z$ direction, the charge is assigned as
 
-\[
-\theta_{\mathrm{inner}}<\theta_{\mathrm{outer}}
-\quad\Rightarrow\quad q=-1,
-\]
+$$
+\theta_{\mathrm{inner}}<\theta_{\mathrm{outer}}\quad\Rightarrow\quad q=-1,
+$$
 
 and otherwise
 
-\[
+$$
 q=+1.
-\]
+$$
 
 The point on the fitted helix corresponding to the outermost-layer theta is stored as the track edge point.
 
@@ -471,55 +461,48 @@ For K1.8 tracking, the charge is explicitly forced to `-1` by the `m_isK18` cond
 
 This charge determination assumes that increasing TPC layer corresponds to the outward radial direction and that the magnetic-field convention remains unchanged. Any modification to the detector coordinate convention, layer ordering, or field direction must therefore be reflected in this function.
 
----
 
 ## Momentum Calculation
 
 The transverse momentum is obtained from the fitted radius and magnetic field through
 
-\[
+$$
 p_T=0.299792458\,B\,R,
-\]
+$$
 
-with the unit conversion handled by `HelixRToPt()`. The returned transverse momentum is expressed in \(\mathrm{GeV}/c\).
+with the unit conversion handled by `HelixRToPt()`. The returned transverse momentum is expressed in $\mathrm{GeV}/c$.
 
 At a given helix angle, the tangent direction in the internal helix coordinate system is proportional to
 
-\[
-\frac{d\vec r}{d\theta}
-=
-\left(
--R\sin\theta,\
-R\cos\theta,\
-RD_z
-\right).
-\]
+$$
+\frac{d\vec r}{d\theta}=\left(-R\sin\theta,\R\cos\theta,\RD_z\right).
+$$
 
 Accordingly, `CalcHelixMom()` first constructs
 
-\[
+$$
 \begin{aligned}
 p_{x,\mathrm{local}} &= -p_T\sin\theta,\\
 p_{y,\mathrm{local}} &= p_T\cos\theta,\\
 p_{z,\mathrm{local}} &= p_TD_z.
 \end{aligned}
-\]
+$$
 
 It then converts this vector back to detector coordinates using
 
-\[
+$$
 (x,y,z)_{\mathrm{local}}=(-X,\ Z-Z_{\mathrm{target}},\ Y).
-\]
+$$
 
 The detector-frame momentum components become
 
-\[
+$$
 \begin{aligned}
 p_X &= -p_{x,\mathrm{local}},\\
 p_Y &= p_{z,\mathrm{local}},\\
 p_Z &= p_{y,\mathrm{local}}.
 \end{aligned}
-\]
+$$
 
 Finally, the vector is multiplied by `-1` when the reconstructed charge is negative. This makes the stored momentum direction consistent with the assigned particle charge and magnetic-field orientation.
 
@@ -533,11 +516,10 @@ Therefore, downstream analysis should use the momentum stored after `Calculate()
 
 The total momentum magnitude follows directly from the helix slope:
 
-\[
+$$
 |\vec p|=p_T\sqrt{1+D_z^2}.
-\]
+$$
 
----
 
 ## Multi-loop Classification
 
@@ -545,9 +527,9 @@ The total momentum magnitude follows directly from the helix slope:
 
 A track is tagged as multi-loop when
 
-- the pitch \(|2\pi RD_z|\) is larger than a multiple of the vertical resolution,
+- the pitch $|2\pi RD_z|$ is larger than a multiple of the vertical resolution,
 - the radius is smaller than `250 mm`, and
-- the measured angular span exceeds \(\pi\).
+- the measured angular span exceeds $\pi$.
 
 The multi-loop flag changes how `CalcHelixTheta()` determines the number of turns and affects several residual and hit-association conditions.
 
@@ -561,7 +543,6 @@ This step checks whether a single fitted candidate contains a beam-like upstream
 
 This separation step is outside the numerical helix minimization itself, but it is part of the complete `DoFit()` workflow and must be considered when modifying target-region tracking behavior.
 
----
 
 ## Final Calculation
 
@@ -576,19 +557,12 @@ For each associated hit, it stores
 
 It then calculates the final momentum vector at \(\theta=0\) and performs particle identification using the truncated-mean energy loss:
 
-\[
-\mathrm{PID}
-=
-\mathrm{HypTPCdEdxPID}
-\left(
-\left\langle\frac{dE}{dx}\right\rangle_{80\%},
-q|\vec p|
-\right).
-\]
+$$
+\mathrm{PID}=\mathrm{HypTPCdEdxPID}\left(\left\langle\frac{dE}{dx}\right\rangle_{80\%},q|\vec p|\right).
+$$
 
-The current truncated-mean fraction is `TruncatedMeanRatio = 0.8`, meaning that the lowest 80% of the per-hit \(dE/dx\) values are retained.
+The current truncated-mean fraction is `TruncatedMeanRatio = 0.8`, meaning that the lowest 80% of the per-hit $dE/dx$ values are retained.
 
----
 
 ## Important Parameters
 
@@ -607,7 +581,6 @@ The current truncated-mean fraction is `TruncatedMeanRatio = 0.8`, meaning that 
 | `MinHitsBackwardBeam` | 3 | minimum number of hits for a backward beam track |
 | `TruncatedMeanRatio` | 0.8 | retained fraction for truncated-mean \(dE/dx\) |
 
----
 
 ## Modification Guide
 
@@ -632,21 +605,3 @@ The following table indicates the primary functions to inspect when modifying a 
 | Final per-hit values and PID | `Calculate()` |
 | Beam-momentum-constrained fitting | `DoFit(RKpar, MinHits)`, `DoHelixTrackFit(RKpar)` |
 | Target-region track splitting | `SeparateTracksAtTarget()` |
-
----
-
-## Summary
-
-The `TPCLocalTrackHelix` reconstruction is an iterative procedure rather than a single fit.
-
-1. The Hough-transform parameters provide the initial helix candidate.
-2. A transverse circle fit stabilizes \(C_x\), \(C_y\), and \(R\).
-3. Hit angles are calculated around the fitted circle center and unwrapped across turns.
-4. A straight-line fit in \((R\theta,z)\) stabilizes \(Z_0\) and \(D_z\).
-5. A full five-parameter three-dimensional fit minimizes the resolution-weighted hit residuals.
-6. The largest-residual hit is removed when necessary, and the entire fit is repeated.
-7. The surviving hits are ordered by theta, and the track path, charge, and loop topology are determined.
-8. A final resolution-aware fit is performed with unsuitable clusters excluded.
-9. `Calculate()` stores the fitted hit information and calculates the final momentum and PID.
-
-This structure allows changes to be localized: seed reconstruction is handled in `DoPreFit()`, geometric minimization in `DoHelixFit()`, track-quality decisions in `FinalizeTrack()`, direction and charge conventions in `IsBackward()` and `DetermineCharge()`, and final physics quantities in `Calculate()`.
