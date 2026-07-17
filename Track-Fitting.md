@@ -575,10 +575,10 @@ The current truncated-mean fraction is `TruncatedMeanRatio = 0.8`, meaning that 
 | `ResidualWindowUnderTgtXZ` | 5 mm | transverse residual window under the target |
 | `ResidualWindowInXZ` | 10 mm | transverse residual window for inner layers |
 | `ResidualWindowOutXZ` | 10 mm | transverse residual window for outer layers |
-| `BackwardMaxAbsX` | 75 mm | maximum extrapolated \(|X|\) for backward-track classification |
-| `BeamLikeMaxAbsDz` | 0.05 | maximum \(|D_z|\) for a straight beam-like track |
+| `BackwardMaxAbsX` | 75 mm | maximum extrapolated $|X|$ for backward-track classification |
+| `BeamLikeMaxAbsDz` | 0.05 | maximum $|D_z|$ for a straight beam-like track |
 | `MinHitsBackwardBeam` | 3 | minimum number of hits for a backward beam track |
-| `TruncatedMeanRatio` | 0.8 | retained fraction for truncated-mean \(dE/dx\) |
+| `TruncatedMeanRatio` | 0.8 | retained fraction for truncated-mean $dE/dx$ |
 
 
 ## Modification Guide
