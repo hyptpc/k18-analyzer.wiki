@@ -410,7 +410,7 @@ $$
 For the helix
 
 $$
-\vec r(\theta)=\left(C_x+R\cos\theta,\C_y+R\sin\theta,\Z_0+D_zR\theta\right),
+\vec r(\theta)=(C_x+R\cos\theta,C_y+R\sin\theta,Z_0+D_zR\theta),
 $$
 
 the differential path length is
@@ -475,7 +475,7 @@ with the unit conversion handled by `HelixRToPt()`. The returned transverse mome
 At a given helix angle, the tangent direction in the internal helix coordinate system is proportional to
 
 $$
-\frac{d\vec r}{d\theta}=\left(-R\sin\theta,\R\cos\theta,\RD_z\right).
+\frac{d\vec r}{d\theta}=\left(-R\sin\theta,R\cos\theta,RD_z\right).
 $$
 
 Accordingly, `CalcHelixMom()` first constructs
@@ -533,7 +533,6 @@ A track is tagged as multi-loop when
 
 The multi-loop flag changes how `CalcHelixTheta()` determines the number of turns and affects several residual and hit-association conditions.
 
----
 
 ## Track Separation near the Target
 
@@ -555,11 +554,11 @@ For each associated hit, it stores
 - the calculated point on the helix, and
 - the position resolution when the fit was successful.
 
-It then calculates the final momentum vector at \(\theta=0\) and performs particle identification using the truncated-mean energy loss:
+It then calculates the final momentum vector at $\theta=0$ and performs particle identification using the truncated-mean energy loss:
 
-$$
-\mathrm{PID}=\mathrm{HypTPCdEdxPID}\left(\left\langle\frac{dE}{dx}\right\rangle_{80\%},q|\vec p|\right).
-$$
+```math
+\mathrm{PID}=\mathrm{HypTPCdEdxPID}\left(\left\langle \frac{dE}{dx} \right\rangle_{80\%},q\,|\vec{p}|\right)
+```
 
 The current truncated-mean fraction is `TruncatedMeanRatio = 0.8`, meaning that the lowest 80% of the per-hit $dE/dx$ values are retained.
 
