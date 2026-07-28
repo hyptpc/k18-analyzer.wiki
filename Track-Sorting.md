@@ -142,7 +142,6 @@ Only tracks that are **not K18** are examined.
 
 There are two independent accidental tagging paths.
 
----
 
 ## 1. Helix-based Beam-through Identification
 
@@ -241,7 +240,6 @@ Consequently,
 | K18DownstreamResidualMax | 20 mm |
 | K18MinMatchedFraction | 0.7 |
 
----
 
 ## Beam Tag
 
@@ -249,7 +247,6 @@ Consequently,
 |-----------|--------:|
 | BeamLikeMaxAbsDzTPC | 0.05 |
 
----
 
 ## Accidental Extension
 
