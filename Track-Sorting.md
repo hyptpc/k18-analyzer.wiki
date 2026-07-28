@@ -66,7 +66,6 @@ A track is classified as **is_k18** when
 
 This corresponds to a normal beam entering the detector from upstream.
 
----
 
 ## Downstream-dominant Recovery
 
