@@ -37,8 +37,7 @@ To extract the timing reference for each CoBo, we use the MHTDC from the first A
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_rawsignal.png" width="80%"/>
 </div>
-As observed on the oscilloscope, the CoBo clock signal appears as a periodic LVDS waveform at the AsAd level. When this signal is recorded as TDC, the sampled timing values are distributed uniformly over one clock period, resulting in a flat distribution.
-
+As observed on the oscilloscope, the CoBo clock signal appears as a periodic LVDS waveform at the AsAd level. The signal is recorded by the MultiHit TDC, and only the earliest TDC hit is selected for the timing analysis. When this signal is recorded as TDC, the sampled timing values are distributed uniformly over one clock period, resulting in a flat distribution.
 This flat distribution reflects the random phase between the sampling clock and the trigger across events.
 
 
