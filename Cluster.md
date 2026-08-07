@@ -71,11 +71,9 @@ The cluster energy is the sum of their corrected energies,
 clusterDe = sum(CDe_i)
 ```
 
-and the 3D position is the `CDe`-weighted centroid. The `X`--`Z` components
-are averaged relative to the target center `(0, Z_TARGET)`, so the azimuth is
-handled continuously across the ring-layer boundary; `Y` is averaged with the
-same weights. The resulting azimuth is converted to the resolved mean row
-`m_mean_row` and stored in the synthetic mean hit used by tracking.
+and the 3D position is the `CDe`-weighted mean of the member-hit positions.
+The resulting position is converted to the mean row `m_mean_row` and stored in
+the synthetic mean hit used by tracking.
 
 A calculated cluster is retained only if it satisfies all configured cuts:
 
