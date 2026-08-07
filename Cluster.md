@@ -47,6 +47,16 @@ with hits already assigned to a candidate cluster.
   padLength * y / hypot(x, z - Z_TARGET)
   ```
 
+  ![Projected vertical pad length](fig/tpc_projected_vertical_pad_length.svg)
+
+  The diagram shows the expected extent in `Y` across one pad for a line
+  directed from the target. A more inclined line has a larger projected
+  vertical pad length.
+
+- Example: if `MaxYDifClusterTPC = 10` and the projected vertical pad length
+  is `15`, use `maxDY = 15`; hits with `abs(yA - yB) < 15` pass the Y
+  condition.
+
 ### Cluster decision
 
 Two hits are assigned to the same cluster only when **both** conditions pass:
