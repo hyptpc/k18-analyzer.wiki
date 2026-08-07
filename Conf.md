@@ -105,7 +105,7 @@ Parameters related to unpacker decoding.
 |parameter | value| description|
 |-|-|-|
 |MaxYDifClusterTPC| 10| |
-|MinClusterDeTPC| 90| |
+|MinClusterDeTPC| 50| |
 |MinClusterSizeTPC| 1||
 |MinClusterYPosTPC|-2500||
 |MaxClusterYPos|3000||
