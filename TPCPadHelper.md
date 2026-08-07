@@ -3,13 +3,7 @@
 **Purpose**
 * Determines whether two hits can be connected in the **row direction**.
 * Called only for hits in the same TPC layer.
-* Evaluates the row condition only. The cluster builder also requires:
-
-  ```
-  abs(yA - yB) < maxDY
-  ```
-
-  See [[Cluster#Cluster condition]] for the complete cluster condition.
+* Evaluates the row condition only.
 
 **Basic threshold**
 
@@ -17,9 +11,15 @@
 MAX_ROW_DIF_TPC = 2
 ```
 
-- Active pads with shortest row distance `0`, `1`, or `2` → **clusterable**.
-- Larger distances → **not clusterable**, unless abnormal pads increase the
-  allowance.
+When the path between the two hits contains no abnormal pad:
+
+| Shortest row distance | `IsClusterable()` |
+| --- | --- |
+| `0`, `1`, `2` | `true` (clusterable) |
+| `3` or larger | `false` (not clusterable) |
+
+The abnormal-pad allowance described below is the only exception: each abnormal
+pad on the selected path raises this limit by one row.
 
 ### Condition by layer type
 
