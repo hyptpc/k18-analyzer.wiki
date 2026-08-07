@@ -1,5 +1,3 @@
-# TPCPadHelper
-
 ## IsClusterable
 
 **Purpose**
