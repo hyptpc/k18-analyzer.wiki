@@ -1,8 +1,6 @@
 # TPC Cluster Reconstruction
 
-In `DstTPCK18HelixTracking`, clusters are reconstructed by
-`TPCAnalyzer::ReCalcTPCHits()` and `TPCAnalyzer::MakeUpTPCClusters()` before
-the helix-track search. Clustering is enabled in the current implementation
+Clusters are reconstructed by `TPCAnalyzer::ReCalcTPCHits()` and `TPCAnalyzer::MakeUpTPCClusters()` before the helix-track search. Clustering is enabled in the current implementation
 (`UseTpcCluster = 1`).
 
 ```
