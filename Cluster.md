@@ -48,14 +48,7 @@ small difference in reconstructed `Y`.
 
 ### Row condition
 
-The row condition is evaluated by `TPCPadHelper::IsClusterable()`.
-
-- `true` → the two hits pass the row condition and may be merged if their `Y`
-  condition also passes.
-- `false` → the two hits are not merged.
-
-The row-distance threshold, abnormal-pad allowance, and ring-layer
-wrap-around are described in [[TPCPadHelper#IsClusterable]].
+The row condition is evaluated by [[TPCPadHelper#IsClusterable]].
 
 ## Cluster quantities and acceptance
 
