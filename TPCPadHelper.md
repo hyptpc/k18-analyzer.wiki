@@ -1,9 +1,8 @@
 ## IsClusterable
 
 **Purpose**
-* Determines whether two hits can be connected in the **row direction**.
-* Called only for hits in the same TPC layer.
-* Evaluates the row condition only.
+
+Determines whether hits in the same TPC layer are grouped into one cluster.
 
 **Basic threshold**
 
@@ -23,22 +22,10 @@ pad on the selected path raises this limit by one row.
 
 ### Condition by layer type
 
-| Layer | Row-distance calculation | Example |
-| --- | --- | --- |
-| Sector (`layer >= 10`) | `abs(rowA - rowB)` | rows `4`, `6` → distance `2` |
-| Ring (`layer < 10`) | `min(directDistance, wrapDistance)` | row `0` and the final row → distance `1` |
-
-**Ring-layer calculation**
-
-```
-directDistance = abs(rowA - rowB)
-wrapDistance   = numberOfPads - directDistance
-distance       = min(directDistance, wrapDistance)
-```
-
-- The ring row index wraps at row `0`.
-- Use the shorter of the direct path and the boundary-crossing path.
-- A cluster crossing the row-0 boundary therefore remains connected.
+- **Sector layer (`layer >= 10`):** use `abs(rowA - rowB)`.
+- **Ring layer (`layer < 10`):** rows form a circle, so calculate the shortest
+  row distance while considering the wrap-around between row `0` and the final
+  row. Thus, those two rows are adjacent (distance `1`).
 
 ### Abnormal-pad allowance
 
