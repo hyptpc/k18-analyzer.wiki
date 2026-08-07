@@ -1,10 +1,9 @@
 ## IsClusterable
 
 **Purpose**
-
-- Determines whether two hits can be connected in the **row direction**.
-- Called only for hits in the same TPC layer.
-- Evaluates the row condition only. The cluster builder also requires:
+* Determines whether two hits can be connected in the **row direction**.
+* Called only for hits in the same TPC layer.
+* Evaluates the row condition only. The cluster builder also requires:
 
   ```
   abs(yA - yB) < maxDY
