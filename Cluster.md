@@ -1,5 +1,3 @@
-# TPC Cluster Reconstruction
-
 Clusters are reconstructed by `TPCAnalyzer::ReCalcTPCHits()` and `TPCAnalyzer::MakeUpTPCClusters()` before the helix-track search. Clustering is enabled in the current implementation
 (`UseTpcCluster = 1`).
 
