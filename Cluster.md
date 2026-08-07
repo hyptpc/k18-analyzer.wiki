@@ -24,29 +24,44 @@ clustering step only when all of the following are true:
 
 ## Cluster condition
 
-Hits are grouped only within the same TPC layer. Starting from an unassigned
-good hit, another unassigned hit is added when it is compatible with at least
-one hit already in the candidate cluster. Compatibility requires both a row
-condition and a drift-coordinate condition:
+Hits are grouped only within the same TPC layer. The algorithm starts from an
+unassigned good hit (the *seed*) and makes a candidate cluster. Each remaining
+unassigned hit is compared with every member already in that candidate. It is
+added as soon as it is compatible with one member, so a sequence of adjacent
+hits can grow into one cluster.
+
+For a pair of hits A and B, compatibility requires both a row condition and a
+drift-coordinate condition:
 
 ```
 IsClusterable(layer, rowA, rowB) && abs(yA - yB) < maxDY
 ```
 
+The first term tests whether the hits are close in pad-row (azimuthal)
+coordinate; the second prevents hits separated in the drift (`Y`) direction
+from being merged merely because their rows are adjacent.
+
 `maxDY` starts from `MaxYDifClusterTPC`. For the seed hit it is enlarged, if
 needed, to the projected vertical length of one pad toward the target,
-`padLength * y / hypot(x, z - Z_TARGET)`. This avoids splitting a signal that
-crosses a pad at an inclined angle.
+`padLength * y / hypot(x, z - Z_TARGET)`. In other words, the effective limit
+is the larger of this geometrical estimate and `MaxYDifClusterTPC`. This
+prevents a signal crossing a pad at an inclined angle from being split by a
+small difference in reconstructed `Y`.
 
 ### Row condition
 
 `TPCPadHelper::IsClusterable()` uses `MAX_ROW_DIF_TPC = 2` as the basic row
-separation. Pads with abnormal waveforms on the path between the two hits are
-counted as dead pads and increase the allowed separation by one per pad.
+separation. Thus, in an uninterrupted active region, hits with a row distance
+of `0`, `1`, or `2` pass the row condition. Pads with abnormal waveforms on the
+path between the two hits are counted as dead pads and increase the allowed
+separation by one per pad. For example, when one abnormal pad lies between two
+hits, a row distance of `3` is still allowed.
 
-- **Sector layers (10 and above):** the ordinary linear row distance is used.
-- **Ring layers (0--9):** both the direct path and the path crossing the
-  row-0 boundary are considered; the shorter path is used.
+- **Sector layers (10 and above):** the ordinary linear distance,
+  `abs(rowA - rowB)`, is used; the row index has no wrap-around.
+- **Ring layers (0--9):** the direct distance and the distance crossing the
+  row-0 boundary are both calculated; the shorter path is used. For example,
+  rows `0` and `N-1` have a wrap-around distance of `1`, not `N-1`.
 
 Consequently, hits on the two sides of a ring-layer boundary can form one
 cluster, and a known dead pad does not by itself split a cluster.
