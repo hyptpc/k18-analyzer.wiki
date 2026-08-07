@@ -50,21 +50,14 @@ small difference in reconstructed `Y`.
 
 ### Row condition
 
-`TPCPadHelper::IsClusterable()` uses `MAX_ROW_DIF_TPC = 2` as the basic row
-separation. Thus, in an uninterrupted active region, hits with a row distance
-of `0`, `1`, or `2` pass the row condition. Pads with abnormal waveforms on the
-path between the two hits are counted as dead pads and increase the allowed
-separation by one per pad. For example, when one abnormal pad lies between two
-hits, a row distance of `3` is still allowed.
+The row condition is evaluated by `TPCPadHelper::IsClusterable()`.
 
-- **Sector layers (10 and above):** the ordinary linear distance,
-  `abs(rowA - rowB)`, is used; the row index has no wrap-around.
-- **Ring layers (0--9):** the direct distance and the distance crossing the
-  row-0 boundary are both calculated; the shorter path is used. For example,
-  rows `0` and `N-1` have a wrap-around distance of `1`, not `N-1`.
+- `true` → the two hits pass the row condition and may be merged if their `Y`
+  condition also passes.
+- `false` → the two hits are not merged.
 
-Consequently, hits on the two sides of a ring-layer boundary can form one
-cluster, and a known dead pad does not by itself split a cluster.
+The row-distance threshold, abnormal-pad allowance, and ring-layer
+wrap-around are described in [[TPCPadHelper#IsClusterable]].
 
 ## Cluster quantities and acceptance
 
