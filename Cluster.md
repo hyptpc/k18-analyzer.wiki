@@ -47,23 +47,6 @@ with hits already assigned to a candidate cluster.
   padLength * y / hypot(x, z - Z_TARGET)
   ```
 
-  ```text
-                    Y
-                    ^
-                    |
-       pad edge B   o
-                    |  projected vertical pad length
-       pad edge A   o
-                     \
-                      \\  line from target
-                       \\
-  target o-------------\\\--------------> r = hypot(x, z - Z_TARGET)
-                    <--- pad length --->
-  ```
-
-  A more inclined line from the target gives a larger projected vertical pad
-  length.
-
 - Example: if `MaxYDifClusterTPC = 10` and the projected vertical pad length
   is `15`, use `maxDY = 15`; hits with `abs(yA - yB) < 15` pass the Y
   condition.
