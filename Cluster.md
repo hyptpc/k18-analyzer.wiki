@@ -22,33 +22,41 @@ clustering step only when all of the following are true:
 
 ## Cluster condition
 
-Hits are grouped only within the same TPC layer. The algorithm starts from an
-unassigned good hit (the *seed*) and makes a candidate cluster. Each remaining
-unassigned hit is compared with every member already in that candidate. It is
-added as soon as it is compatible with one member, so a sequence of adjacent
-hits can grow into one cluster.
+Hits are grouped only within the same TPC layer. A candidate hit is compared
+with hits already assigned to a candidate cluster.
 
-For a pair of hits A and B, compatibility requires both a row condition and a
-drift-coordinate condition:
+### 1. Row condition: `IsClusterable()`
+
+- [[TPCPadHelper#IsClusterable]] determines whether two hits are close enough
+  in the pad-row coordinate.
+- It includes the row-distance threshold, abnormal-pad allowance, and
+  ring-layer wrap-around.
+
+### 2. Y condition
+
+- Require:
+
+  ```
+  abs(yA - yB) < maxDY
+  ```
+
+- `maxDY` is at least `MaxYDifClusterTPC`.
+- For the seed hit, it can be increased to the projected vertical pad length:
+
+  ```
+  padLength * y / hypot(x, z - Z_TARGET)
+  ```
+
+### Cluster decision
+
+Two hits are assigned to the same cluster only when **both** conditions pass:
 
 ```
 IsClusterable(layer, rowA, rowB) && abs(yA - yB) < maxDY
 ```
 
-The first term tests whether the hits are close in pad-row (azimuthal)
-coordinate; the second prevents hits separated in the drift (`Y`) direction
-from being merged merely because their rows are adjacent.
-
-`maxDY` starts from `MaxYDifClusterTPC`. For the seed hit it is enlarged, if
-needed, to the projected vertical length of one pad toward the target,
-`padLength * y / hypot(x, z - Z_TARGET)`. In other words, the effective limit
-is the larger of this geometrical estimate and `MaxYDifClusterTPC`. This
-prevents a signal crossing a pad at an inclined angle from being split by a
-small difference in reconstructed `Y`.
-
-### Row condition
-
-The row condition is evaluated by [[TPCPadHelper#IsClusterable]].
+- Both `true` → merge into the same cluster.
+- Either `false` → do not merge.
 
 ## Cluster quantities and acceptance
 
