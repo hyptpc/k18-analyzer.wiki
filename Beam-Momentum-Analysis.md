@@ -1,11 +1,4 @@
-# Beam Momentum Analysis
-
-This page explains the tracking chain shared by `UserD5Tracking` and
-`UserK18Tracking`. BLC1 measures the beam before D5 and BLC2 measures it after
-D5. Since the magnetic deflection in D5 depends on momentum, one trajectory
-can be fitted through both chambers to reconstruct the beam momentum.
-
-## 1. Local BLC track: the starting point
+## Local BLC track: the starting point
 
 The local tracking code treats the trajectory inside either chamber as a
 straight line,
