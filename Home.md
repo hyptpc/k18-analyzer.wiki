@@ -6,6 +6,7 @@ Click here for the [PDF](https://github.com/hyptpc/k18-analyzer/wiki/wiki.pdf) v
 * [[Common]]
   * [[Conf]]
     * [[Parameter Tuning]]
+    * [[TPCPRM]]
   * [[Status]]
   * [[BeamFlag]]
   * [[TriggerFlag]]
