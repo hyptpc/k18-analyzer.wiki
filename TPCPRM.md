@@ -1,0 +1,5 @@
+## Type0 (TPC ADC)
+## Type1 (TPC TDC)
+## Type2 (TPC Y)
+## Type3 (Cobo)
+## Type4 (TPC Resolution)
