@@ -103,7 +103,7 @@ $ ./runmanager/run.py runlist/foobar.yml # First, create a root file.
 $ ./macro/tpchit-rawhist.py runlist/foobar.yml
 ```
 
-### tpchit/v3 progress
+## tpchit/v3 progress
 - E72Physics_735_5 : ~ 2426
 - E72Physics_735_6 : ongoing
 - HTOF_Calib_HSOff : done
