@@ -117,10 +117,6 @@ Its units are fixed by the matrix parameter file:
 | l | -- | fixed to 0 in this fit |
 | delta | % | fitted directly by D5Tracking |
 
-The local tracking state instead uses x,y in mm and u=dx/dz, v=dy/dz.
-Thus atan changes a slope into a physical angle, and 1000 changes radians into
-mrad before matrix multiplication. At the output the code reverses this with
-u_out=tan(theta_x_out/1000) and v_out=tan(theta_y_out/1000).
 
 
 ### First-order R matrix and dispersion
