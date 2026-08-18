@@ -37,7 +37,7 @@ The local tracks have two distinct jobs in the joint fit:
 
 The global fit recalculates every BLC1 and BLC2 wire residual while varying one common five-parameter trajectory. The fitted BLC1 state may therefore move a little from the standalone BLC1 fit to obtain the best simultaneous agreement with BLC2 through D5.
 
-## Common BLC1-D5-BLC2 fit
+## BLC1-D5-BLC2 fit
 
 For each BLC1-BLC2 pair, MIGRAD varies
 
