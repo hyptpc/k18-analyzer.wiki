@@ -8,3 +8,22 @@ This procedure provides a run-by-run assessment of the raw TPC data and serves a
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/baseline_run02278_pad1517.png" width="40%"/>
 </div>
+
+| Run | Problem | Checked run | Momentum |
+|---|---|---:|---|
+| 2263 - 2388 | AsAd 3,11 | 2264 | 735 |
+| 2408 - 2441 | AsAd 3,11 | 2408 | 735 |
+| 2447 - 2468 | - | 2449 | 735 |
+| 2485 - 2634 | - | 2487 | 735, calib,715 |
+| 2647 - 2655 | - | 2651 | 715 |
+| 2680 - 2806 | - | 2686 | 715,755 |
+| 2815 - 2828 | - | 2818 | 790 |
+| 2833 - 2837 | AsAd 3,19 | 2836 | 790 |
+| 2841 - 2875 | AsAd 3 | 2842 | 790,933 |
+| 2883 - 2935 | AsAd 19 | 2893 | 685,814 |
+| 2939 - 2952 | AsAd 11,19 | 2940 | 842,cosmic |
+| 2977 - 3044 | AsAd 11 | 2979 | 645,665,870 |
+| 3723 - 3736 | AsAd 19 | 3732 | 964 |
+| 3739 - 3746 | AsAd 19 | 3745 | 964,1144 |
+| 3753 - 3781 | - | 3777 | 735 |
+| 3829 - 3876 | - | 3835 | 902,933,814 |
