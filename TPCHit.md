@@ -104,13 +104,13 @@ $ ./macro/tpchit-rawhist.py runlist/foobar.yml
 ```
 
 ## tpchit/v3 progress
-- E72Physics_735_4 : ongoing
+- E72Physics_735_4 : done
 - E72Physics_735_5 : done
 - E72Physics_735_6 : done
 - E72Physics_735_8 : done
 - E72Physics_755_1 : ongoing
 - E72Physics_715_1 : ongoing
-- E72Physics_715_3 : ongoing
+- E72Physics_715_3 : done
 - HTOF_Calib_HSOff : done
 - HTOF_Calib_HSOn : done
 - BeamThrough : done
