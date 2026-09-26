@@ -107,6 +107,7 @@ $ ./macro/tpchit-rawhist.py runlist/foobar.yml
 - E72Physics_735_4 : done
 - E72Physics_735_5 : done
 - E72Physics_735_6 : done
+- E72Physics_735_7 : ongoing
 - E72Physics_735_8 : done
 - E72Physics_755_1 : ongoing
 - E72Physics_715_1 : done
