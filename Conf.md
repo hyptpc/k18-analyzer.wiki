@@ -98,7 +98,7 @@ Parameters related to unpacker decoding.
 |-|-|-|-|
 |MinCDeTPC| 50|[[Parameter Tuning#MinCDeTPC]]|[[DstTPCHelixTracking#Hit, Cluster Reconstruction]]|
 |MinLayerTPC| 5 |[[Gain Calibration#Beam-through Run Analysis]]|[[Track Search (Hough Transform)]]|
-|BeamThroughTPC|0|||
+|BeamThroughTPC|0||1 : Beam tracks passing through the TPC are not explicitly tagged<br>0 : K18 matching and beam/accidental track tagging are enabled|
 |ExclusiveTracking|0|||
 
 **TPC Cluster**
