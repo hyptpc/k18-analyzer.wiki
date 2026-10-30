@@ -20,7 +20,8 @@ Gain
 |-|-|-|
 |TPCParam_run02448|2447|2468|
 |TPCParam_run02570|2485|2577|
-|TPCParam_run02599|2580|2634|
+|TPCParam_run02596|2580|2596|
+|TPCParam_run02599|2599|2634|
 |TPCParam_run02682|2680|2806|
 |TPCParam_run03772|3748|3782|
 ## Type4 (TPC Resolution)
