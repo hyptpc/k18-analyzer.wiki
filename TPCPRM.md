@@ -13,7 +13,7 @@ Gain
 |-|-|-|-|
 |TPCParam_0|-|-|All 0|
 |TPCParam_e72_run02447_yoffset|2447|2468|-|
-|TPCParam_e72_run02594_yoffset|2580|2634|-|
+|TPCParam_e72_run02594_yoffset|2580|2596|-|
 |TPCParam_e72_run02682_yoffset|2680|2806|-|
 ## Type3 (Cobo)
 |Name | Run (start) | Run (end)|
