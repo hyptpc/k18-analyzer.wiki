@@ -21,3 +21,5 @@ MinCDeTPC=50,
 ```
 
 was chosen for the analysis.
+
+# Hough Window
