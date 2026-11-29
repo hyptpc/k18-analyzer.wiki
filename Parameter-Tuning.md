@@ -23,3 +23,22 @@ MinCDeTPC=50,
 was chosen for the analysis.
 
 # Hough Window
+
+MaxHoughWindow and MaxHoughWindowY define the hit gates around the Hough seed. MaxHoughWindow gates the distance $|r-R|$ of a hit from the circle seed in the XZ plane, and MaxHoughWindowY gates the distance from the seed line in the Y–$\theta$ plane. Hits outside the gates are not used for the seed, but they can still be added to the track by AddClusters after the prefit.
+
+The study used smeared Geant4 simulation ($K^{-}p$ elastic, $\Lambda\pi\pi$, $\Lambda\eta$) and run 2447. Both parameters were scanned on the full grid {3, 5, 7, 10, 15, 20, 30, 50} mm.
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/hough_window.png" width="100%"/>
+</div>
+
+The upper panels show the fraction of hits beyond a given distance from the seed, with both windows opened to 50 mm. The core is about 1–2 mm, followed by a long flat tail that reflects the seed quality, not the hit resolution. A 10 mm window contains 95 % (XZ) and 99 % (Y) of the hits of target-origin $K^{-}p$ tracks. For the $\Lambda$ daughters, about 20 % (XZ) and 4 % (Y) of the hits lie beyond 10 mm, and most of them are recovered after the prefit.
+
+- MaxHoughWindow: The tracking efficiency (purity ≥ 0.6) and the exact-track efficiency (purity and hit efficiency ≥ 0.9) are flat over 3–50 mm. A larger window only increases the fake rate ($\Lambda\pi\pi$: 0.40 % at 3 mm → 0.62 % at 50 mm), and in run 2447 it adds split tracks (more tracks per event with fewer hits per track).
+- MaxHoughWindowY: This parameter matters (lower panels). Above 20 mm the clone rate rises from about 0.2 % to 0.6–1.0 % and the exact-track efficiency drops by 1–2 %. Below 5 mm the exact-track efficiency of $K^{-}p$ decreases slightly.
+
+Both parameters sit on the plateau at 10 mm, so the current values are kept:
+
+```
+MaxHoughWindow=10, MaxHoughWindowY=10.
+```
