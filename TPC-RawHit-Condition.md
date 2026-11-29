@@ -27,3 +27,19 @@ This procedure provides a run-by-run assessment of the raw TPC data and serves a
 | 3739 - 3746 | AsAd 19 | 3745 | 964,1144 |
 | 3753 - 3781 | - | 3777 | 735 |
 | 3829 - 3876 | - | 3835 | 902,933,814 |
+
+## Single-time-bucket spikes
+Occasionally the waveform of a pad has a spike in one time bucket only (100 - 2600 ADC above the baseline, both neighbouring buckets at the baseline), independent of real signals.
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/waveform_spike.png" width="80%"/>
+</div>
+
+Spikes higher than 100 ADC (time bucket 20 - 150), 200k events per run:
+
+| Run | Events with a spike / 1000 events | AsAd |
+|---|---:|---|
+| 2447 | 6.9 | 30, 6, 18, 26, 14 (third AsAd of each CoBo) |
+| 4328 | 0.56 | mostly 30 (last AsAd) |
+
+The spikes do not become TPC hits: none of them has a hit in TPCHit at the spike time (4328: 0 / 125; 2447: 7 / 1471, all from noisy pads in AsAd 6, not from a clean spike).
