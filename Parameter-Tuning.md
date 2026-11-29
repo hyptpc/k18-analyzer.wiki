@@ -22,7 +22,7 @@ MinCDeTPC=50,
 
 was chosen for the analysis.
 
-# Hough Window
+## Hough Window
 
 MaxHoughWindow and MaxHoughWindowY define the hit gates around the Hough seed. MaxHoughWindow gates the distance $|r-R|$ of a hit from the circle seed in the XZ plane, and MaxHoughWindowY gates the distance from the seed line in the Y– $\theta$ plane. Hits outside the gates are not used for the seed, but they can still be added to the track by AddClusters after the prefit.
 
