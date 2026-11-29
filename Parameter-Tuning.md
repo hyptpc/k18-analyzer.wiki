@@ -66,15 +66,19 @@ The binning of the two Hough spaces used in the helix track search is fixed in `
 | Y– $\theta$ line | $\theta$ | 0–180° | 1080 | 1/6° |
 | | $r$ | ±5000 mm | 2000 | 5 mm |
 
-The binning was checked one axis at a time with the same samples as above (2500 events each; MaxHoughWindow = MaxHoughWindowY = 10 mm):
+The binning was checked one axis at a time with the same samples as above (2500 events each; MaxHoughWindow = MaxHoughWindowY = 10 mm). The tested points are:
 
-- $r_d$: 5, 10, 40 mm, and a range of ±210 mm
-- XZ $\theta$: 0.25°, 1°, 2°
-- $p$: 450, 225, 113 bins
-- Y– $\theta$ $\theta$ and $r$: ×2 and ×1/2
+| Hough space | Axis | Nominal | Tested | Effect | CPU, run 2447 [s/event] (nominal 1.20) |
+|---|---|---|---|---|---|
+| XZ circle | $r_d$ bin width | 20 mm (11 bins, ±110 mm) | 5 mm (45 bins), 10 mm (23 bins), 40 mm (5 bins) | none | 2.28, 1.57, 0.96 |
+| | $r_d$ range | ±110 mm | ±210 mm (21 bins of 20 mm) | none | 1.39 |
+| | $\theta$ bin width | 0.5° (720 bins) | 0.25° (1440), 1° (360), 2° (180) | 1–2°: split tracks in run 2447 (+1–2 % tracks/event) | 1.17, 1.13, 1.16 |
+| | $p$ bin width | 1.7 MeV/c (900 bins) | 3.4 (450), 6.8 (225), 13.5 MeV/c (113) | none | 0.99, 0.94, 0.86 |
+| Y– $\theta$ line | $\theta$ bin width | 1/6° (1080 bins) | 1/3° (540), 1/12° (2160) | none | 1.16, 1.18 |
+| | $r$ bin width | 5 mm (2000 bins) | 10 mm (1000), 2.5 mm (4000) | 10 mm: wider Y seed distance (95 %: 3.0 → 3.9 mm), same efficiency | 1.18, 1.15 |
 
 For all variants, the tracking efficiency, exact-track efficiency, $\Lambda$ efficiency, clone rate, fake rate and hit efficiency agree with the nominal binning within about ±0.4 %, which is the statistical precision. The Hough-seed distance of the hits (68 %: 1.4–1.9 mm in XZ) does not change even with 40 mm $r_d$ bins. The hits lie 80–250 mm from the target, so a coarse $r_d$ is compensated by $\theta$ and $p$, and the error appears only in the extrapolation to the target.
 
 Coarser XZ $\theta$ bins (1–2°) increase the number of tracks per event in run 2447 by 1–2 % while the number of hits per track decreases, a sign of split tracks. Coarser Y–$r$ bins (10 mm) widen the Y seed distance (95 %: 3.0 → 3.9 mm) without changing the efficiency.
 
-The binning mainly sets the CPU time. Run 2447 takes 1.20 s/event with the nominal binning, 0.94 s/event with 225 $p$ bins and 2.28 s/event with 5 mm $r_d$ bins. The nominal binning is on the plateau and is kept. Reducing the $p$ bins (e.g. 225) would save about 20 % CPU time with the same performance.
+The binning mainly sets the CPU time (last column). The nominal binning is on the plateau and is kept. Reducing the $p$ bins (e.g. 225) would save about 20 % CPU time with the same performance.
