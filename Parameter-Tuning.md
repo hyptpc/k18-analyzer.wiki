@@ -24,7 +24,7 @@ was chosen for the analysis.
 
 # Hough Window
 
-MaxHoughWindow and MaxHoughWindowY define the hit gates around the Hough seed. MaxHoughWindow gates the distance $|r-R|$ of a hit from the circle seed in the XZ plane, and MaxHoughWindowY gates the distance from the seed line in the Y–$\theta$ plane. Hits outside the gates are not used for the seed, but they can still be added to the track by AddClusters after the prefit.
+MaxHoughWindow and MaxHoughWindowY define the hit gates around the Hough seed. MaxHoughWindow gates the distance $|r-R|$ of a hit from the circle seed in the XZ plane, and MaxHoughWindowY gates the distance from the seed line in the Y– $\theta$ plane. Hits outside the gates are not used for the seed, but they can still be added to the track by AddClusters after the prefit.
 
 The study used smeared Geant4 simulation ($K^{-}p$ elastic, $\Lambda\pi\pi$, $\Lambda\eta$) and run 2447. Both parameters were scanned on the full grid {3, 5, 7, 10, 15, 20, 30, 50} mm.
 
