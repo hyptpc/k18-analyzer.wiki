@@ -53,3 +53,28 @@ Both parameters sit on the plateau at 10 mm, so the current values are kept:
 ```
 MaxHoughWindow=10, MaxHoughWindowY=10.
 ```
+
+## Hough binning
+
+The binning of the two Hough spaces used in the helix track search is fixed in `src/HoughTransform.cc`:
+
+| Hough space | Axis | Range | Bins | Bin width |
+|---|---|---|---|---|
+| XZ circle | $r_d$ (distance of the circle from the target) | ±110 mm | 11 | 20 mm |
+| | $\theta$ (direction of the circle center) | $-\pi$ – $\pi$ | 720 | 0.5° |
+| | $p$ | 20–1550 MeV/$c$ | 900 | 1.7 MeV/$c$ |
+| Y–$\theta$ line | $\theta$ | 0–180° | 1080 | 1/6° |
+| | $r$ | ±5000 mm | 2000 | 5 mm |
+
+The binning was checked one axis at a time with the same samples as above (2500 events each; MaxHoughWindow = MaxHoughWindowY = 10 mm):
+
+- $r_d$: 5, 10, 40 mm, and a range of ±210 mm
+- XZ $\theta$: 0.25°, 1°, 2°
+- $p$: 450, 225, 113 bins
+- Y–$\theta$ $\theta$ and $r$: ×2 and ×1/2
+
+For all variants, the tracking efficiency, exact-track efficiency, $\Lambda$ efficiency, clone rate, fake rate and hit efficiency agree with the nominal binning within about ±0.4 %, which is the statistical precision. The Hough-seed distance of the hits (68 %: 1.4–1.9 mm in XZ) does not change even with 40 mm $r_d$ bins. The hits lie 80–250 mm from the target, so a coarse $r_d$ is compensated by $\theta$ and $p$, and the error appears only in the extrapolation to the target.
+
+Coarser XZ $\theta$ bins (1–2°) increase the number of tracks per event in run 2447 by 1–2 % while the number of hits per track decreases, a sign of split tracks. Coarser Y–$r$ bins (10 mm) widen the Y seed distance (95 %: 3.0 → 3.9 mm) without changing the efficiency.
+
+The binning mainly sets the CPU time. Run 2447 takes 1.20 s/event with the nominal binning, 0.94 s/event with 225 $p$ bins and 2.28 s/event with 5 mm $r_d$ bins. The nominal binning is on the plateau and is kept. Reducing the $p$ bins (e.g. 225) would save about 20 % CPU time with the same performance.
