@@ -62,7 +62,7 @@ The binning of the two Hough spaces used in the helix track search is fixed in `
 |---|---|---|---|---|
 | XZ circle | $r_d$ (distance of the circle from the target) | ±110 mm | 11 | 20 mm |
 | | $\theta$ (direction of the circle center) | $-\pi$ – $\pi$ | 720 | 0.5° |
-| | $p$ | 20–1550 MeV/$c$ | 900 | 1.7 MeV/$c$ |
+| | $p$ | 20–1550 MeV/c | 900 | 1.7 MeV/c |
 | Y– $\theta$ line | $\theta$ | 0–180° | 1080 | 1/6° |
 | | $r$ | ±5000 mm | 2000 | 5 mm |
 
