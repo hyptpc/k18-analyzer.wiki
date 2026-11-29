@@ -111,10 +111,10 @@ Parameters related to unpacker decoding.
 |MaxClusterYPos|3000||
 
 **TPC Hough Transformation**
-|parameter | value| description|
-|-|-|-|
-|MaxHoughWindow|10|[[Track Search (Hough Transform)#Helix-track#Hit Association]]<br>[[Track Search (Hough Transform)#Helix-track#Track Construction]]|
-|MaxHoughWindowY|10|[[Track Search (Hough Transform)#Straight-track#Hit Association]]<br>[[Track Search (Hough Transform)#Helix-track#Track Construction]]|
+|parameter | value|tuning | description|
+|-|-|-|-|
+|MaxHoughWindow|10|[[Parameter Tuning#Hough Window]]|[[Track Search (Hough Transform)#Helix-track#Hit Association]]<br>[[Track Search (Hough Transform)#Helix-track#Track Construction]]|
+|MaxHoughWindowY|10|[[Parameter Tuning#Hough Window]]|[[Track Search (Hough Transform)#Straight-track#Hit Association]]<br>[[Track Search (Hough Transform)#Helix-track#Track Construction]]|
 
 **TPC Vertex**
 |parameter | value| description|
