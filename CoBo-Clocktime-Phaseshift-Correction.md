@@ -148,7 +148,7 @@ $$
 \mathrm{Freq}(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{x} e^{-t^2/2} dt
 $$
 
-$p_1$ is obtained with `cobo-clock.cc`: the peak of the residual y in each clock slice of `TPCHit_ResY_vs_ClockTime_CoBo<c>_RawClock` is fitted with $a \cdot \mathrm{Freq}((T_{\mathrm{clock}} - p_1)/p_2) + b$ (the fitted step $a$ is about 4.4 mm, consistent with the fixed $p_0$). After the correction the residual is flat over the clock time (page 3, `TPCHit_ResY_vs_ClockTime_CoBo<c>`):
+$p_1$ is obtained with [`cobo-clock.cc`](https://github.com/haeing/e72-calibration/blob/main/cobo-phase/cobo-clock.cc): the peak of the residual y in each clock slice of `TPCHit_ResY_vs_ClockTime_CoBo<c>_RawClock` is fitted with $a \cdot \mathrm{Freq}((T_{\mathrm{clock}} - p_1)/p_2) + b$ (the fitted step $a$ is about 4.4 mm, consistent with the fixed $p_0$). After the correction the residual is flat over the clock time (page 3, `TPCHit_ResY_vs_ClockTime_CoBo<c>`):
 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cobo_after_fit.png" width="100%"/>
@@ -176,4 +176,4 @@ $p_1$ can be anywhere in the 80 ns clock window (a negative value means the step
 
 ### Notes
 - **CoBo 0 two-state mixing**: the CoBo 0 step is at about 11 ns or about 21 ns event by event (2026 Nov: 13.7 / 23.5 ns), with a share that changes with the time of day. One $p_1$ per run cannot correct both; the larger state is used and the rest remains as a step of about 1-2 mm in layers 0-3.
-- $p_1$ of every initialization: [[Physics Run Calibration]]. Fit PDFs of all runs (page 1 values, page 2 raw clock + fit, page 3 after the correction), DSTs and macros: `e72-calibration/cobo-phase` (`cobo-clock.cc`, `cobo-clock-draw.cc`).
+- $p_1$ of every initialization: [[Physics Run Calibration]]. Fit PDFs of all runs (page 1 values, page 2 raw clock + fit, page 3 after the correction), DSTs and macros: [e72-calibration/cobo-phase](https://github.com/haeing/e72-calibration/tree/main/cobo-phase) (`cobo-clock.cc`, `cobo-clock-draw.cc`).
