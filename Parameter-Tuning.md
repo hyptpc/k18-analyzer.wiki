@@ -122,3 +122,30 @@ The current values are kept:
 ```
 MaxYDifClusterTPC=10, MinClusterDeTPC=50, MinClusterSizeTPC=1.
 ```
+
+## VertexScanRange
+
+The vertex of two helix tracks is the point of closest approach (`TPCVertex::Calculate`). It is searched on each helix from the first hit minus VertexScanRange to the last hit plus VertexScanRange, measured along the circle. If the true vertex lies outside this range, the vertex sticks to the edge of the range, the closest distance becomes large, and the pair is lost.
+
+The study used run 2682 (1M events, DstTPCLambdaPiPi) and the Geant4 $\Lambda\eta$ sample (50000 events, true decay vertex known), with VertexScanRange = 30, 50, 100, 200 and 300 mm. The data $\Lambda$ yield is the count in $|M - 1.1157| < 10$ MeV/ $c^2$ minus the sidebands.
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/vertex_scan_range.png" width="100%"/>
+</div>
+
+| VertexScanRange | 30 | 50 | 100 | 200 | 300 mm |
+|---|---|---|---|---|---|
+| Data: $\Lambda$ yield | 291 ± 19 | 536 ± 26 | 939 ± 33 | 1020 ± 35 | 1029 ± 35 |
+| Data: S/B | 6.4 | 7.3 | 9.8 | 8.9 | 8.8 |
+| Sim: vertex efficiency (closest distance < 10 mm) | 50.7 % | 68.8 % | 95.6 % | 97.1 % | 97.1 % |
+| Sim: $\Lambda$ candidates | 3751 | 5309 | 7707 | 7897 | 7891 |
+
+- Up to 100 mm the $\Lambda$ is lost when the decay vertex is far from the first daughter hits (right panel). With 100 mm the efficiency is 74 % when the true vertex is 100–200 mm from the nearest daughter hit; with 200 mm it is 87 %.
+- 200 mm gives 9 % more $\Lambda$ in the data and 2.5 % more in the simulation. The gain is larger in the data, where dead pads and hit inefficiency move the first hits further from the vertex.
+- 300 mm gives the same result as 200 mm. The vertex error (68 %: 3.1–3.2 mm) and the CPU time do not change with the range.
+
+The range is increased to
+
+```
+VertexScanRange=200.
+```
