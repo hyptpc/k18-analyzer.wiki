@@ -117,8 +117,6 @@ The decay daughters have lower momenta and larger angles than the beam tracks, s
 
 The yields agree within the statistical error (3 %). MaxYDifClusterTPC = 5 and 15 mm widen the $\Lambda$ peak, and 5 mm also worsens the $\pi^-$ residual. MinClusterDeTPC = 90 gives a slightly narrower peak but degrades the $dE/dx$ resolution. No setting is better overall.
 
-The current values are kept:
-
 ```
 MaxYDifClusterTPC=10, MinClusterDeTPC=50, MinClusterSizeTPC=1.
 ```
@@ -143,8 +141,6 @@ The study used run 2682 (1M events) and the Geant4 $\Lambda\eta$ sample (50000 e
 - Up to 100 mm the $\Lambda$ is lost when the decay vertex is far from the first daughter hits (right panel). With 100 mm the efficiency is 74 % when the true vertex is 100–200 mm from the nearest daughter hit; with 200 mm it is 87 %.
 - 200 mm gives 9 % more $\Lambda$ in the data and 2.5 % more in the simulation. The gain is larger in the data, where dead pads and hit inefficiency move the first hits further from the vertex.
 - 300 mm gives the same result as 200 mm. The vertex error (68 %: 3.1–3.2 mm) and the CPU time do not change with the range.
-
-The range is increased to
 
 ```
 VertexScanRange=200.
