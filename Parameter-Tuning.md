@@ -92,7 +92,7 @@ Hits in the same layer are merged into a cluster in `TPCAnalyzer::MakeUpTPCClust
 - MinClusterSizeTPC: minimum number of hits in a cluster.
 - Cluster $y$: fixed to the drift volume, $-300 \le y \le 300$ mm (`tpc::DRIFT_Y_MIN`, `tpc::DRIFT_Y_MAX` in `TPCPadHelper.hh`). Clusters above 300 mm are out-of-time hits, mostly pile-up beams.
 
-The study used run 2682 (12000 events) with the final calibration parameters. One parameter was changed at a time from MaxYDifClusterTPC = 10 mm and MinClusterDeTPC = 50. The residual and the $dE/dx$ resolution were evaluated with the K18-matched beam tracks.
+The study used run 2682 (12000 events). The residual and the $dE/dx$ resolution were evaluated with the K18-matched beam tracks.
 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cluster_param.png" width="100%"/>
