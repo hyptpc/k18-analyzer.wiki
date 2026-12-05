@@ -114,9 +114,9 @@ Parameters related to unpacker decoding.
 |MaxHoughWindowY|10|[[Parameter Tuning#Hough Window]]|[[Track Search (Hough Transform)#Straight-track#Hit Association]]<br>[[Track Search (Hough Transform)#Helix-track#Track Construction]]|
 
 **TPC Vertex**
-|parameter | value| description|
-|-|-|-|
-|VertexScanRange|100|[[Vertex Search#Closest Approach Search]]|
+|parameter | value| tuning |description|
+|-|-|-|-|
+|VertexScanRange|100|[[Parameter Tuning#VertexScanRange]]|[[Vertex Search#Closest Approach Search]]|
 
 **TPC Resolution**
 |parameter | value| description|
