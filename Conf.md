@@ -102,10 +102,10 @@ Parameters related to unpacker decoding.
 |ExclusiveTracking|0||1 : Each TPC track is refitted while excluding its own hit from the fit one at a time. The corresponding exclusive residuals and track parameters are then calculated. <br>0 : The standard inclusive fit is used.|
 
 **TPC Cluster**
-|parameter | value| description|
+|parameter | value| tuning |
 |-|-|-|
-|MaxYDifClusterTPC| 10| |
-|MinClusterDeTPC| 50| |
+|MaxYDifClusterTPC| 10|[[Parameter Tuning#Cluster parameters]]|
+|MinClusterDeTPC| 50|[[Parameter Tuning#Cluster parameters]]|
 
 **TPC Hough Transformation**
 |parameter | value|tuning | description|
