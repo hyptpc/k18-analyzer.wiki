@@ -102,6 +102,21 @@ The study used run 2682 (12000 events). The residual and the $dE/dx$ resolution 
 - MinClusterDeTPC (lower panels): a higher threshold removes small clusters and improves the residual slightly (0.719 → 0.708 mm in $y$), but it biases the $dE/dx$ upward and degrades the resolution (17.4 → 18.2 %). With MinCDeTPC = 50, MinClusterDeTPC = 50 applies no additional cut.
 - MinClusterSizeTPC: 1 applies no cut.
 
+The decay daughters have lower momenta and larger angles than the beam tracks, so the effect was also checked with $\Lambda \to p\pi^-$ in the full run 2682 (1M events). The mass was fitted with two Gaussians of a common mean and a linear background.
+
+<div align="center">
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cluster_param_lambda.png" width="80%"/>
+</div>
+
+| Setting | $\Lambda$ yield | $\sigma_{core}$ [MeV/$c^2$] | S/B ($\pm 2\sigma_{core}$) | Residual $y$ (68 %) of $\pi^-$ [mm] |
+|---|---|---|---|---|
+| Nominal (10 mm, 50) | 1216 ± 37 | 2.91 | 21.0 | 0.831 |
+| MaxYDifClusterTPC 5 mm | 1250 ± 38 | 3.18 | 23.3 | 0.862 |
+| MaxYDifClusterTPC 15 mm | 1199 ± 37 | 3.10 | 21.7 | 0.828 |
+| MinClusterDeTPC 90 | 1193 ± 37 | 2.69 | 21.9 | 0.837 |
+
+The yields agree within the statistical error (3 %). MaxYDifClusterTPC = 5 and 15 mm widen the $\Lambda$ peak, and 5 mm also worsens the $\pi^-$ residual. MinClusterDeTPC = 90 gives a slightly narrower peak but degrades the $dE/dx$ resolution. No setting is better overall.
+
 The current values are kept:
 
 ```
