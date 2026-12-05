@@ -127,7 +127,7 @@ MaxYDifClusterTPC=10, MinClusterDeTPC=50, MinClusterSizeTPC=1.
 
 The vertex of two helix tracks is the point of closest approach (`TPCVertex::Calculate`). It is searched on each helix from the first hit minus VertexScanRange to the last hit plus VertexScanRange, measured along the circle. If the true vertex lies outside this range, the vertex sticks to the edge of the range, the closest distance becomes large, and the pair is lost.
 
-The study used run 2682 (1M events, DstTPCLambdaPiPi) and the Geant4 $\Lambda\eta$ sample (50000 events, true decay vertex known), with VertexScanRange = 30, 50, 100, 200 and 300 mm. The data $\Lambda$ yield is the count in $|M - 1.1157| < 10$ MeV/ $c^2$ minus the sidebands.
+The study used run 2682 (1M events) and the Geant4 $\Lambda\eta$ sample (50000 events, true decay vertex known), with VertexScanRange = 30, 50, 100, 200 and 300 mm. The data $\Lambda$ yield is the count in $|M - 1.1157| < 10$ MeV/ $c^2$ minus the sidebands.
 
 <div align="center">
      <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/vertex_scan_range.png" width="100%"/>
