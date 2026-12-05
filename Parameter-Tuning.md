@@ -90,28 +90,20 @@ Hits in the same layer are merged into a cluster in `TPCAnalyzer::MakeUpTPCClust
 - MaxYDifClusterTPC: maximum $|\Delta y|$ between hits merged into one cluster. The applied gate is max(MaxYDifClusterTPC, pad length × track slope), so the gate opens for inclined tracks.
 - MinClusterDeTPC: minimum cluster $dE$.
 - MinClusterSizeTPC: minimum number of hits in a cluster.
-- Cluster $y$: the cluster must lie in the drift volume, $-300 \le y \le 300$ mm. This cut is fixed in the source (`tpc::DRIFT_Y_MIN`, `tpc::DRIFT_Y_MAX` in `TPCPadHelper.hh`). It replaces the former USER parameters MinClusterYPosTPC and MaxClusterYPosTPC.
+- Cluster $y$: fixed to the drift volume, $-300 \le y \le 300$ mm (`tpc::DRIFT_Y_MIN`, `tpc::DRIFT_Y_MAX` in `TPCPadHelper.hh`). Clusters above 300 mm are out-of-time hits, mostly pile-up beams.
 
-The study used run 2682 (12000 events) with the final calibration parameters. One parameter was changed at a time from MaxYDifClusterTPC = 10 mm and MinClusterDeTPC = 50. The quality was evaluated with the K18-matched beam tracks.
+The study used run 2682 (12000 events) with the final calibration parameters. One parameter was changed at a time from MaxYDifClusterTPC = 10 mm and MinClusterDeTPC = 50. The residual and the $dE/dx$ resolution were evaluated with the K18-matched beam tracks.
 
 <div align="center">
-     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cluster_ypos.png" width="70%"/>
+     <img src="https://github.com/hyptpc/k18-analyzer/wiki/fig/cluster_param.png" width="100%"/>
 </div>
 
-| Setting | Clusters / event | Beam-like tracks / event | K18 match | Residual $y$ / $x$ (68 %) [mm] | $dE/dx$ resolution |
-|---|---|---|---|---|---|
-| Nominal (10 mm, 50, no $y$ cut) | 90.4 | 3.84 | 38.7 % | 0.719 / 0.633 | 17.4 % |
-| MaxYDifClusterTPC 3 / 5 / 7 / 15 mm | 92.1 / 91.3 / 90.9 / 89.9 | 3.83–3.85 | 38.7–39.0 % | 0.720–0.726 / 0.633–0.642 | 17.3–17.8 % |
-| MinClusterDeTPC 70 / 90 / 120 | 83.9 / 81.4 / 78.7 | 3.77–3.81 | 39.1–39.2 % | 0.708–0.715 / 0.624–0.631 | 18.2 / 18.2 / 17.6 % |
-| $-300 \le y \le 300$ mm | 82.1 | 3.40 | 38.7 % | 0.719 / 0.633 | 17.5 % |
-
-- Cluster $y$: no clusters lie below $-300$ mm. Above $+300$ mm (up to the end of the time window, about 420 mm) there are 9 % of the clusters. They are out-of-time hits: 68 % belong to beam-like pile-up tracks, 26 % to no track, and 6 % to other tracks. The K18-matched beam tracks and the tracks that form a vertex with them in the target have no hits above 300 mm. The cut removes 11 % of the beam-like tracks and leaves the K18 match, residuals and $dE/dx$ unchanged.
-- MaxYDifClusterTPC: all quantities are flat over 3–15 mm. 3 mm splits clusters and gives the largest residuals; 15 mm gives the worst $dE/dx$ resolution.
-- MinClusterDeTPC: a higher threshold removes small clusters and improves the residual slightly (0.719 → 0.708 mm), but it biases the $dE/dx$ upward and degrades the resolution (17.4 → 18.2 %). With MinCDeTPC = 50, MinClusterDeTPC = 50 applies no additional cut.
+- MaxYDifClusterTPC (upper panels): all quantities are flat over 3–15 mm. 3 mm splits clusters and gives the largest residuals; 15 mm gives the worst $dE/dx$ resolution.
+- MinClusterDeTPC (lower panels): a higher threshold removes small clusters and improves the residual slightly (0.719 → 0.708 mm in $y$), but it biases the $dE/dx$ upward and degrades the resolution (17.4 → 18.2 %). With MinCDeTPC = 50, MinClusterDeTPC = 50 applies no additional cut.
 - MinClusterSizeTPC: 1 applies no cut.
 
-The values are
+The current values are kept:
 
 ```
-MaxYDifClusterTPC=10, MinClusterDeTPC=50, MinClusterSizeTPC=1, -300 <= y <= 300 mm (fixed).
+MaxYDifClusterTPC=10, MinClusterDeTPC=50, MinClusterSizeTPC=1.
 ```
