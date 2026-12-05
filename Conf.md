@@ -106,9 +106,6 @@ Parameters related to unpacker decoding.
 |-|-|-|
 |MaxYDifClusterTPC| 10| |
 |MinClusterDeTPC| 50| |
-|MinClusterSizeTPC| 1||
-|MinClusterYPosTPC|-2500||
-|MaxClusterYPos|3000||
 
 **TPC Hough Transformation**
 |parameter | value|tuning | description|
